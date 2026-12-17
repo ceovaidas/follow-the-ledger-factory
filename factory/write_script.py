@@ -23,7 +23,7 @@ outline = ask_json(BIBLE + "\nReturn JSON only.", f"""Research and outline a {mi
 JSON: {{"title": "4-7 word title, object + tension", "description": "YouTube description, 3 short paragraphs + sources list",
 "facts": [{{"claim": "...", "source": "publication/court doc + date", "confidence": "high|medium|low"}}],
 "hooks": ["three hook lines under 20 words"], "chapters": [{{"name": "...", "beats": ["..."], "money": "where the money went"}}]}}
-Use {1 if minutes < 1 else max(3, int(minutes * 1.2))} chapter(s). Mark anything you are not sure of as low confidence.""", max_tokens=12000, search=True)
+Use {1 if minutes < 1 else max(3, int(minutes * 1.2))} chapter(s). Mark anything you are not sure of as low confidence.""", max_tokens=16000, search=True, need=("title", "chapters"))
 
 facts_ok = [f for f in outline.get("facts", []) if f.get("confidence") != "low"]
 SCENE_RULES = f"""Turn narration into SCENES for a 3D cartoon set: one counting room with marks
@@ -50,7 +50,7 @@ Chapter {i+1}/{len(outline['chapters'])}: {json.dumps(ch)}
 {'Open with this cold-open hook (pick the best): ' + json.dumps(outline.get('hooks', [])) if i == 0 else 'Continue straight from: ' + (scenes[-1]['line'] if scenes else '')}
 {'End with a quotable closer under 15 words.' if i == len(outline['chapters']) - 1 else ''}
 Write ~{budget} narration words.
-JSON: {{"cast": {{...}} (only in chapter 1, keep ids stable afterwards: {json.dumps(cast) if cast else 'define it'}), "scenes": [...]}}""", max_tokens=16000)
+JSON: {{"cast": {{...}} (only in chapter 1, keep ids stable afterwards: {json.dumps(cast) if cast else 'define it'}), "scenes": [...]}}""", max_tokens=16000, need=("scenes",))
     if not cast:
         cast = part.get("cast") or {"host": {"preset": "bookkeeper", "name": "The Bookkeeper"}}
     scenes += part.get("scenes", [])

@@ -35,12 +35,28 @@ def ask(system: str, user: str, max_tokens: int = 16000, search: bool = False) -
     raise SystemExit("LLM kept failing")
 
 
-def ask_json(system: str, user: str, **kw):
-    txt = ask(system, user, **kw)
-    m = re.search(r"```(?:json)?\s*(.*?)```", txt, re.S)
-    raw = m.group(1) if m else txt[txt.find("{"): txt.rfind("}") + 1]
-    try:
-        return json.loads(raw)
-    except json.JSONDecodeError:
-        fix = ask("Return ONLY valid JSON. Fix the syntax of the JSON the user gives you; change nothing else.", raw, max_tokens=32000)
-        return json.loads(fix[fix.find("{"): fix.rfind("}") + 1])
+def _parse(txt: str):
+    """pick the JSON object in the reply: every fenced block, then the outermost braces; the largest valid one wins"""
+    cands = re.findall(r"```(?:json)?\s*(.*?)```", txt, re.S) + [txt[txt.find("{"): txt.rfind("}") + 1]]
+    best = None
+    for c in cands:
+        try:
+            v = json.loads(c)
+            if isinstance(v, dict) and (best is None or len(json.dumps(v)) > len(json.dumps(best))): best = v
+        except json.JSONDecodeError:
+            pass
+    return best
+
+
+def ask_json(system: str, user: str, need: tuple = (), **kw):
+    """ask for JSON; retries (last time without web search) until the keys in `need` are present"""
+    for attempt in range(3):
+        txt = ask(system, user + ("\n\nReturn ONE JSON object only, no prose." if attempt else ""), **{**kw, "search": kw.get("search", False) and attempt == 0})
+        v = _parse(txt)
+        if v is None:
+            fix = ask("Return ONLY valid JSON. Fix the syntax of the JSON the user gives you; change nothing else.", txt[txt.find("{"): txt.rfind("}") + 1], max_tokens=32000)
+            v = _parse(fix)
+        if v is not None and all(k in v for k in need):
+            return v
+        print(f"JSON reply missing {need} (attempt {attempt + 1}); retrying", flush=True)
+    raise SystemExit(f"The model did not return the expected JSON {need}")
