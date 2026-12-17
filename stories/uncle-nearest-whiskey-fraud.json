@@ -1,96 +1,82 @@
 {
- "title": "Uncle Nearest: The Barrels That Never Paid",
+ "title": "Uncle Nearest's $77 Million Revenue Mirage",
  "topic": "Uncle Nearest whiskey fraud",
  "minutes": 0.33,
- "description": "Uncle Nearest was sold as the best-selling Black-founded whiskey brand ever. On December 7, 2026, federal prosecutors in Manhattan unsealed an indictment alleging its founders inflated the books for years. This video covers the allegations and where the money allegedly went. These are allegations only. No one has been convicted, and Fawn Weaver says through her attorney that she is not guilty.\n\nThe story starts with one strange deal. The SEC alleges a 21,000-barrel sale worth $37.8 million went to a company that did not exist and paid nothing. Prosecutors allege the founders made up revenue to hit promised \"triple digit\" growth, and that they raised more than $250 million from investors and lenders. Meanwhile the company defaulted on its primary lender and went into receivership.\n\nFollow the money: investors and lenders put in the cash, the books allegedly said the business was booming, and the company now carries roughly $129 million in acknowledged debt. Prosecutors also allege investor funds were diverted for personal expenses.\n\nSources: U.S. Attorney's Office SDNY press release (Dec 7, 2026); CNBC (Dec 7, 2026); CBS Texas (Dec 2026); Dallas Morning News (Dec 2026); Just Drinks via Yahoo Finance (Aug 2025); Moore County Observer (Nov 2026); Farm Credit Mid-America v. Uncle Nearest, 4:25-cv-00038 (E.D. Tenn.), docket and May 2026 order; Business Model Analyst (Dec 2026).",
+ "description": "In 2023, Uncle Nearest told investors it brought in about $77 million. Prosecutors say the company's own sales records showed about $25 million. Founders Fawn and Keith Weaver are now charged with fraud in an alleged $250 million scheme.\n\nThis video follows the money: the revenue numbers, the lenders, and where prosecutors say some of the cash went. Everything here is an allegation from an indictment or a civil complaint. The Weavers are presumed innocent unless proven guilty.\n\nThe case is moving fast. The indictment was unsealed December 7, 2026, and the company is still under a court-appointed receivership.\n\nSources:\n- U.S. Attorney's Office, SDNY press release (Dec 7, 2026)\n- CNBC (Dec 7, 2026)\n- WMTW/Hearst (Dec 11, 2026)\n- Forbes (Dec 7, 2026)\n- CBS Texas (Dec 7, 2026)\n- Sequence Fraud Files blog (Dec 2026)\n- Moore County Observer (Dec 2026)\n- Farm Credit Mid-America v. Uncle Nearest, E.D. Tenn., 4:25-cv-38 (order of May 26, 2026)",
  "cast": {
   "host": {
    "preset": "bookkeeper",
    "name": "The Bookkeeper"
   },
-  "agent": {
-   "preset": "agent",
-   "name": "SEC Investigator",
-   "coat": "#2f4f6f"
+  "investor": {
+   "preset": "investor",
+   "name": "An Investor"
   },
   "prosecutor": {
    "preset": "prosecutor",
-   "name": "Prosecutor"
+   "name": "The Prosecutor"
   },
-  "founder": {
-   "preset": "founder",
-   "name": "Founder (denies charges)",
-   "coat": "#7a3b2e"
-  },
-  "banker": {
-   "preset": "banker",
-   "name": "The Lender"
-  },
-  "salesman": {
-   "preset": "salesman",
-   "name": "The Buyer?",
-   "coat": "#888888"
+  "ceo": {
+   "preset": "ceo",
+   "name": "The Founder (accused)",
+   "coat": "#6b3f1d"
   }
  },
  "scenes": [
   {
-   "line": "Twenty-one thousand barrels, eighteen hundred dollars each. Thirty-seven point eight million total.",
+   "line": "In 2023, prosecutors say, Uncle Nearest reported about seventy-seven million dollars in revenue to investors. Internal sales records showed about twenty-five.",
    "shot": {
-    "type": "desk",
+    "type": "banner",
     "a": "host"
    },
    "actors": [
     {
-     "id": "host",
-     "mark": "desk_front",
-     "acting": "count"
-    }
-   ],
-   "signs": {
-    "ledger": {
-     "rows": [
-      [
-       "Barrels",
-       "21,000"
-      ],
-      [
-       "Price each",
-       "$1,800"
-      ]
-     ],
-     "label": "ALLEGED DEAL:",
-     "big": "$37.8M"
-    }
-   }
-  },
-  {
-   "line": "The buyer, the SEC alleges, didn't exist and paid nothing.",
-   "shot": {
-    "type": "banner",
-    "a": "agent"
-   },
-   "actors": [
+     "id": "investor",
+     "mark": "center",
+     "acting": "stare"
+    },
     {
-     "id": "agent",
-     "mark": "banner",
+     "id": "prosecutor",
+     "mark": "right",
      "acting": "point"
     },
     {
      "id": "host",
      "mark": "left",
-     "acting": "shock"
+     "acting": "read"
     }
    ],
    "signs": {
     "banner": {
-     "top": "SEC ALLEGES",
-     "big": "$0 PAID",
-     "bottom": "BUYER DID NOT EXIST"
+     "top": "2023 REPORTED TO INVESTORS",
+     "big": "$77M",
+     "bottom": "internal records, per prosecutors: ~$25M"
     }
    }
   },
   {
-   "line": "Prosecutors say the books were fudged from 2018, chasing triple-digit growth.",
+   "line": "Even the angel's share doesn't evaporate that fast.",
+   "shot": {
+    "type": "hero",
+    "a": "host"
+   },
+   "actors": [
+    {
+     "id": "host",
+     "mark": "center",
+     "acting": "shrug"
+    }
+   ],
+   "signs": {
+    "chalk": [
+     "ANGEL'S SHARE",
+     "= whiskey that evaporates",
+     "from the barrel"
+    ]
+   }
+  },
+  {
+   "line": "Founders Fawn and Keith Weaver are charged with fraud and money laundering conspiracy. Prosecutors allege they raised over two hundred fifty million.",
    "shot": {
     "type": "board",
     "a": "prosecutor"
@@ -102,66 +88,25 @@
      "acting": "point"
     },
     {
-     "id": "host",
-     "mark": "left",
-     "acting": "read"
-    }
-   ],
-   "signs": {
-    "chalk": [
-     "2018: books allegedly fudged",
-     "Goal: triple-digit growth",
-     "Status: allegations only",
-     "Who believed the numbers?"
-    ]
-   }
-  },
-  {
-   "line": "They say it raised over two hundred fifty million from investors and lenders.",
-   "shot": {
-    "type": "banner",
-    "a": "prosecutor"
-   },
-   "actors": [
-    {
-     "id": "prosecutor",
-     "mark": "banner",
-     "acting": "slam"
-    },
-    {
-     "id": "banker",
+     "id": "ceo",
      "mark": "right",
      "acting": "sweat"
     }
    ],
    "signs": {
-    "banner": {
-     "top": "PROSECUTORS ALLEGE",
-     "big": "$250M+",
-     "bottom": "FROM INVESTORS AND LENDERS"
-    }
+    "chalk": [
+     "CHARGED (ALLEGED): fraud + laundering conspiracy",
+     "Raised, per prosecutors: $250M+",
+     "From: investors and lenders",
+     "Where did it go?"
+    ]
    }
   },
   {
-   "line": "Fawn Weaver denies the allegations. Nobody has been convicted.",
-   "shot": {
-    "type": "hero",
-    "a": "founder"
-   },
-   "actors": [
-    {
-     "id": "founder",
-     "mark": "center",
-     "acting": "stare"
-    }
-   ]
-  },
-  {
-   "line": "The company now owes its lender nearly one hundred twenty-nine million.",
+   "line": "Some of that cash, prosecutors say, never went into whiskey.",
    "shot": {
     "type": "desk",
-    "a": "host",
-    "b": "banker"
+    "a": "host"
    },
    "actors": [
     {
@@ -170,32 +115,34 @@
      "acting": "count"
     },
     {
-     "id": "banker",
-     "mark": "desk_back",
-     "acting": "stare"
+     "id": "ceo",
+     "mark": "door",
+     "acting": "sneak_out"
     }
    ],
    "signs": {
     "ledger": {
      "rows": [
       [
-       "Debt acknowledged",
-       "~$129M"
+       "Raised from investors & lenders",
+       "$250M+"
       ],
       [
-       "Buyer paid (SEC)",
-       "$0"
+       "Personal debts, incl. back taxes",
+       "~$1.6M"
       ]
      ],
-     "label": "OWED:",
-     "big": "$129M"
+     "label": "ALLEGED:",
+     "big": "$1.6M"
     }
    }
   },
   {
-   "line": "The whiskey was real. The customer, allegedly, wasn't.",
+   "line": "The Weavers are presumed innocent. But the numbers, as alleged, were watered down.",
    "shot": {
-    "type": "wide"
+    "type": "two",
+    "a": "host",
+    "b": "ceo"
    },
    "actors": [
     {
@@ -204,11 +151,18 @@
      "acting": "talk"
     },
     {
-     "id": "salesman",
-     "mark": "door",
-     "acting": "sneak_out"
+     "id": "ceo",
+     "mark": "right",
+     "acting": "sad"
     }
-   ]
+   ],
+   "signs": {
+    "banner": {
+     "top": "PRESUMED INNOCENT",
+     "big": "WATERED DOWN",
+     "bottom": "the numbers, as alleged"
+    }
+   }
   }
  ]
 }
