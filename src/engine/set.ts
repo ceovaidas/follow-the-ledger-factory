@@ -67,7 +67,7 @@ export const DESK = { x: 0.3, z: -1.3 }, CHALK = { x: 2.7, z: -2.4 }, BANNER = {
 export class Room {
   root = new THREE.Group(); chalkMat: THREE.MeshStandardMaterial; bannerMat!: THREE.MeshStandardMaterial; ledgerMat!: THREE.MeshStandardMaterial; signKey = ""; bagOnDesk: THREE.Group; lamps: { glow: THREE.Sprite; base: number }[] = [];
   constructor(gl: THREE.WebGLRenderer, scene: THREE.Scene) {
-    gl.toneMapping = THREE.ACESFilmicToneMapping; gl.toneMappingExposure = 1.05; gl.shadowMap.enabled = true; gl.shadowMap.type = THREE.PCFSoftShadowMap;
+    gl.toneMapping = THREE.ACESFilmicToneMapping; gl.toneMappingExposure = 0.92; gl.shadowMap.enabled = true; gl.shadowMap.type = THREE.PCFSoftShadowMap;
     const pm = new THREE.PMREMGenerator(gl); scene.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture; scene.environmentIntensity = 0.2; pm.dispose();
     scene.background = new THREE.Color("#120c08");
     const A = (o: THREE.Object3D) => { o.traverse((m) => { if ((m as THREE.Mesh).isMesh) { m.castShadow = true; m.receiveShadow = true; } }); this.root.add(o); return o; };
@@ -90,7 +90,7 @@ export class Room {
     const sUp = new THREE.Mesh(new THREE.PlaneGeometry(12, 0.6), new THREE.MeshBasicMaterial({ map: (() => { const t = strip(); t.rotation = 0; return t; })(), transparent: true, depthWrite: false })); sUp.position.set(0, 3.4, -3.98); this.root.add(sUp);
 
     // window (back right): glowing evening blue with mullions
-    const winC = textCanvas(512, 640, "#5b7fc4", (g) => { const gr = g.createLinearGradient(0, 0, 0, 640); gr.addColorStop(0, "#2b3f7a"); gr.addColorStop(0.7, "#6f8fd0"); gr.addColorStop(1, "#e0a070"); g.fillStyle = gr; g.fillRect(0, 0, 512, 640);
+    const winC = textCanvas(512, 640, "#5b7fc4", (g) => { const gr = g.createLinearGradient(0, 0, 0, 640); gr.addColorStop(0, "#0b1230"); gr.addColorStop(0.7, "#1d2f5e"); gr.addColorStop(1, "#3a3550"); g.fillStyle = gr; g.fillRect(0, 0, 512, 640);
       g.fillStyle = "#1a1a2a"; for (let i = 0; i < 9; i++) g.fillRect(i * 60, 520 - rnd() * 140, 50, 200); g.fillStyle = "#ffd27a"; for (let i = 0; i < 20; i++) g.fillRect(rnd() * 500, 420 + rnd() * 150, 8, 10); });
     const win = new THREE.Mesh(new THREE.PlaneGeometry(1.4, 1.75), new THREE.MeshBasicMaterial({ map: tex(winC) })); win.position.set(4.3 - 0.5, 2.15, -3.98); this.root.add(win);
     const mull = std({ color: "#3a2414" }); box(1.55, 0.08, 0.1, mull, 3.8, 3.05, -3.95); box(1.55, 0.08, 0.1, mull, 3.8, 1.25, -3.95); box(0.08, 1.85, 0.1, mull, 3.06, 2.15, -3.95); box(0.08, 1.85, 0.1, mull, 4.54, 2.15, -3.95); box(0.05, 1.8, 0.06, mull, 3.8, 2.15, -3.95); box(1.5, 0.05, 0.06, mull, 3.8, 2.15, -3.95);
@@ -144,8 +144,8 @@ export class Room {
       const glow = new THREE.Sprite(new THREE.SpriteMaterial({ map: gT, blending: THREE.AdditiveBlending, depthWrite: false, transparent: true, opacity: 0.85 })); glow.scale.setScalar(0.9); glow.position.set(x, h - 0.12, z); this.root.add(glow); this.lamps.push({ glow, base: 0.85 });
     };
     lamp(DESK.x, DESK.z + 0.1, 2.1, 1.0); lamp(-1.9, -2.6, 2.55, 0.9); lamp(2.8, -1.4, 2.6, 0.75);
-    const amb = new THREE.HemisphereLight("#7a8cc8", "#3a2414", 0.35); this.root.add(amb); // cold ambient
-    const winFill = new THREE.PointLight("#7f9de0", 1.6, 6, 1.5); winFill.position.set(3.8, 2.1, -3.3); this.root.add(winFill);
+    const amb = new THREE.HemisphereLight("#6a7cb8", "#2a1a10", 0.22); this.root.add(amb); // cold ambient
+    const winFill = new THREE.PointLight("#6f8dd0", 1.1, 6, 1.5); winFill.position.set(3.8, 2.1, -3.3); this.root.add(winFill);
   }
   /** in-world signs carry the numbers: repaint only when the scene's signs change */
   setSigns(s: Signs) { const k = JSON.stringify(s); if (k === this.signKey) return; this.signKey = k;

@@ -57,23 +57,30 @@ def mix(tl, job):
     for s in tl["scenes"]:
         if s.get("wav"): put(voice, read_wav(job / s["wav"]), s["start"] / FPS)
     m = lambda k: 440 * 2 ** ((k - 69) / 12)
-    mel = [74, None, 77, 76, 74, None, 72, 74, 69, None, 72, 74, 77, None, 76, None]
-    bass = [50, 50, 46, 46, 48, 48, 45, 45]; e = 60 / 92 / 2
-    for i in range(int(total / e)):
-        k = mel[i % 16]; s = i * e
-        if k and ((i // 16) % 2 == 0 or i % 2 == 0): put(mus, note(m(k), 1.2), s, 0.22)
-        if i % 4 == 0: put(mus, note(m(bass[(i // 4) % 8]), 1.0, "pluck"), s, 0.25)
-        if i % 32 == 16: put(mus, note(m(86), 1.5, "glock"), s, 0.1)
+    # dark investigative bed: low sustained pad (D minor), slow felt-piano notes, a soft heartbeat pulse
+    def pad(f, d):
+        n = int(SR * d); x = _t(n); env = np.minimum(1, x / 1.5) * np.minimum(1, (d - x) / 1.5)
+        return (np.sin(2*np.pi*f*x) + 0.5*np.sin(2*np.pi*f*1.5*x + 0.3) + 0.3*np.sin(2*np.pi*f*2*x)) * env
+    chords = [[38, 50, 53, 57], [34, 46, 50, 53], [36, 48, 52, 55], [33, 45, 49, 52]]
+    bar = 6.0
+    for i in range(int(total / bar) + 1):
+        for k in chords[i % 4]: put(mus, pad(m(k), bar + 1.5), i * bar, 0.07)
+    piano = [62, None, 65, None, 64, None, 60, None, 62, None, 57, None]
+    for i in range(int(total / 0.75)):
+        k = piano[i % 12]
+        if k and (i // 12) % 3 != 2: put(mus, note(m(k), 2.0, "pluck") * np.exp(-_t(int(SR * 2.0)) * 1.5), i * 0.75, 0.12)
+    for i in range(int(total / 1.5)):
+        x = _t(int(SR * 0.25)); put(mus, np.sin(2*np.pi*55*x) * np.exp(-x*18), i * 1.5, 0.35); put(mus, np.sin(2*np.pi*55*x) * np.exp(-x*18), i * 1.5 + 0.28, 0.2)
     for s in tl["scenes"]:
         a, n = s["start"], s["end"] - s["start"]; t0 = a / FPS
         put(sfx, whoosh(), t0 - 0.2, 0.35)
         for ac in s["actors"]:
             act = ac.get("acting")
-            if act == "present": put(sfx, note(m(93), 1.2, "glock"), hit_at(a, n) / FPS, 0.5)
+            if act == "present": put(sfx, thud() * 0.4, hit_at(a, n) / FPS, 0.4)
             if act == "slam": put(sfx, thud(), hit_at(a, n) / FPS, 0.9)
             if act == "shock": put(sfx, pop(), shock_at(a, n) / FPS, 0.8); put(sfx, thud() * 0.4, (shock_at(a, n) + 6) / FPS, 0.5)
             if act == "rage": put(sfx, hiss(), t0 + 0.3, 0.25)
-            if act == "happy": put(sfx, note(m(88), 0.8, "glock"), hit_at(a, n) / FPS, 0.3)
+            
             if act in ("walk_in", "sneak_out"):
                 for q in range(int(n / 7)): put(sfx, np.sin(2*np.pi*1200*_t(3800)) * np.exp(-_t(3800)*60), (a + q * 7) / FPS, 0.12)
     # music sits well under the voice and ducks while someone talks

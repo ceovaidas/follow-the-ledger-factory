@@ -13,7 +13,8 @@ slug = re.sub(r"[^a-z0-9]+", "-", topic.lower()).strip("-")[:48] or "story"
 BIBLE = """You write for FOLLOW THE LEDGER, an English YouTube channel of animated finance true-crime and money stories (16:9).
 Truth is the brand: only verifiable facts; legal matters as allegations ("prosecutors allege", "according to the indictment") unless there is a conviction;
 never invent numbers; if unsure, leave it out. Make it gripping: cold open hook with one strangely specific detail, open loops,
-"follow the money" (every chapter ends on where the money went), relatable numbers, one dry joke per minute, a quotable closer.
+"follow the money" (every chapter ends on where the money went), relatable numbers, at most one dry, understated line per minute (never silly), a quotable closer.
+Tone: serious investigative documentary for adults, like a premium true-crime channel. Calm authority, tension, no cartoon humour.
 Narrator voice: young American male, warm, fast (200-230 wpm), almost no pauses. Never say "did you know", "in this video", "let's dive in", "fascinating",
 never ask for likes. Short plain sentences (11-17 words average)."""
 
@@ -32,6 +33,7 @@ Each scene = 1-2 sentences of narration (5-12 s). JSON scene:
  "actors": [{{"id": "cast id", "mark": "one mark", "acting": "present|slam|read|stare|shock|rage|sweat|point|happy|sad|shrug|count|talk|walk_in|sneak_out|idle"}}],
  "signs": {{"banner": {{"top": "small line", "big": "BIG NUMBER/WORD", "bottom": "small line"}}, "chalk": ["up to 4 short lines, last one is the question"],
             "ledger": {{"rows": [["item", "amount"]], "label": "LABEL:", "big": "$25M"}}}}}}
+Acting must look adult and restrained: prefer stare, read, point, sweat, shrug, talk, walk_in, sneak_out; use shock or rage only at real turning points (max 1 per minute); avoid happy and count except once.
 Rules: signs are SHORT and big: banner big = one number or 1-2 words, banner top/bottom max 4 words, chalk lines max 4 words each, ledger rows max 2 words + amount;
 1-3 actors per scene; numbers the narrator says must be on a sign in that scene (banner, chalk or ledger) and the shot must show it
 (desk for ledger, board for chalk, banner for the banner); new visual idea every scene; vary shots (never the same shot twice in a row);

@@ -37,17 +37,17 @@ function acting(name: string, a: number, n: number): Key[] {
   const h = hitAt(a, n), s = shockAt(a, n);
   switch (name) {
     case "present": return [{ f: a, face: { eyes: "rest", mouth: "smirk" }, armL: [-110, -40] }, { f: h - 2, lean: 5, armL: [-40, 20], face: { eyes: "squint", mouth: "smirk" } },
-      { f: h, lean: -12, bodyY: 18, sq: -0.06, armL: [-230, -250], footL: -130, headRot: -6, face: { eyes: "happy", mouth: "grin" } }, { f: h + 14, lean: 4, bodyY: 0, sq: 0.05, headRot: 8 }, { f: h + 26, lean: 0, sq: 0, headRot: 0, armL: [-170, -170] }];
-    case "slam": return [{ f: a, face: { eyes: "happy", mouth: "grin" }, armR: [110, -250], bag: 1 }, { f: h - 2, lean: 6, armR: [70, -330], face: { eyes: "squint", mouth: "grin" } },
-      { f: h, lean: -12, bodyY: 24, sq: -0.08, armR: [230, 150], footR: 140, headRot: 8, face: { eyes: "happy", mouth: "grin" } }, { f: h + 1, bag: 0 }, { f: h + 14, lean: 4, bodyY: 0, sq: 0.05, headRot: -8 }, { f: h + 28, lean: 0, sq: 0, headRot: 0, armR: [120, 180], footR: 75 }];
+      { f: h, lean: -8, bodyY: 10, sq: -0.04, armL: [-230, -200], footL: -110, headRot: -4, face: { eyes: "rest", mouth: "smirk" } }, { f: h + 14, lean: 4, bodyY: 0, sq: 0.05, headRot: 8 }, { f: h + 26, lean: 0, sq: 0, headRot: 0, armL: [-170, -170] }];
+    case "slam": return [{ f: a, face: { eyes: "rest", mouth: "smirk" }, armR: [110, -250], bag: 1 }, { f: h - 2, lean: 6, armR: [70, -330], face: { eyes: "squint", mouth: "grin" } },
+      { f: h, lean: -10, bodyY: 16, sq: -0.05, armR: [230, 150], footR: 130, headRot: 6, face: { eyes: "rest", mouth: "leaf", brows: -1 } }, { f: h + 1, bag: 0 }, { f: h + 14, lean: 4, bodyY: 0, sq: 0.05, headRot: -8 }, { f: h + 28, lean: 0, sq: 0, headRot: 0, armR: [120, 180], footR: 75 }];
     case "read": return [{ f: a, face: { eyes: "rest", mouth: "leaf", look: -0.4 }, armL: [-60, 150], armR: [60, 150], headDY: 12, headRot: -6 }, { f: a + Math.round(n * 0.4), face: { eyes: "squint", mouth: "leaf", look: -0.4 } }, { f: a + Math.round(n * 0.7), face: { eyes: "open", mouth: "squiggle", brows: 1 }, headDY: 4 }];
     case "stare": return [{ f: a, face: { eyes: "rest", mouth: "leaf", look: 0 }, armL: [-60, 200], armR: [60, 200] }];
     case "shock": return [{ f: a, face: { eyes: "rest", mouth: "leaf" } }, { f: s - 10, face: { eyes: "open", mouth: "leaf" } }, { f: s - 7, face: { eyes: "squint", mouth: "leaf" } }, { f: s - 4, face: { eyes: "open", mouth: "squiggle" } },
-      { f: s, face: { eyes: "shock", mouth: "o" }, pop: 0.12, bodyY: -60, armL: [-160, -260], armR: [160, -260] }, { f: s + 6, bodyY: 20, sq: -0.08 }, { f: s + 12, bodyY: 0, sq: 0, pop: 0 }];
+      { f: s, face: { eyes: "shock", mouth: "o" }, pop: 0.05, bodyY: -18, armL: [-110, -120], armR: [110, -120] }, { f: s + 6, bodyY: 8, sq: -0.04 }, { f: s + 12, bodyY: 0, sq: 0, pop: 0 }];
     case "rage": return [{ f: a, face: { eyes: "rest", mouth: "teeth", brows: -1 }, rage: 1, armL: [-120, 60], armR: [120, 60], lean: -6 }];
     case "sweat": return [{ f: a, face: { eyes: "open", mouth: "squiggle", brows: 1 }, sweat: 1, armL: [-50, 40], armR: [50, 40] }, { f: a + Math.round(n * 0.5), face: { eyes: "squint", mouth: "squiggle", brows: 1 }, headRot: -10 }];
     case "point": return [{ f: a, face: { eyes: "rest", mouth: "smirk" } }, { f: h - 2, lean: 4 }, { f: h, armR: [250, -160], lean: -5, face: { eyes: "rest", mouth: "smirk" } }];
-    case "happy": return [{ f: a, face: { eyes: "happy", mouth: "grin" }, armL: [-150, -120], armR: [150, -120] }, { f: h, bodyY: -30, sq: 0.06 }, { f: h + 8, bodyY: 10, sq: -0.06 }, { f: h + 16, bodyY: 0, sq: 0 }];
+    case "happy": return [{ f: a, face: { eyes: "happy", mouth: "smirk" }, armL: [-90, 60], armR: [90, 60] }];
     case "sad": return [{ f: a, face: { eyes: "pain", mouth: "squiggle", brows: 1 }, lean: 6, headDY: 14, armL: [-40, 240], armR: [40, 240] }];
     case "shrug": return [{ f: a, face: { eyes: "rest", mouth: "smirk", brows: 1 } }, { f: h, armL: [-200, -40], armR: [200, -40], bodyY: 8, headRot: 8 }, { f: h + 20, bodyY: 0 }];
     case "count": return [{ f: a, face: { eyes: "happy", mouth: "grin" }, armL: [-30, 120], armR: [30, 120] }, ...Array.from({ length: Math.floor(n / 8) }, (_, i) => ({ f: a + 6 + i * 8, armR: [i % 2 ? 60 : 10, i % 2 ? 100 : 130] as [number, number] }))];
@@ -79,8 +79,8 @@ class Card {
 const FRONT = V(0.6, 0, 3.0);
 function heroCam(p: THREE.Vector3, k: number, side: number): { pos: THREE.Vector3; look: THREE.Vector3 } {
   const dir = FRONT.clone().sub(p).setY(0).normalize(), lat = V(-dir.z, 0, dir.x).multiplyScalar(side * 0.5);
-  const dist = 2.5 - 0.6 * k, pos = p.clone().add(dir.multiplyScalar(dist)).add(lat); pos.y = 1.35 + 0.05 * side;
-  pos.z = Math.min(pos.z, 3.6); pos.x = Math.max(-4.5, Math.min(4.5, pos.x)); return { pos, look: p.clone().setY(1.2) };
+  const dist = 2.9 - 0.5 * k, pos = p.clone().add(dir.multiplyScalar(dist)).add(lat); pos.y = 1.35 + 0.05 * side;
+  pos.z = Math.min(pos.z, 3.6); pos.x = Math.max(-4.5, Math.min(4.5, pos.x)); return { pos, look: p.clone().setY(1.3) };
 }
 const WIDES = [[V(2.9, 1.55, 2.6), V(1.9, 1.5, 1.3), V(-0.3, 1.2, -1.9), V(0.6, 1.3, -2.2)], [V(-3.3, 1.3, 2.4), V(-2.2, 1.45, 1.2), V(0.4, 1.1, -2.2), V(-0.4, 1.2, -2.4)], [V(0.4, 2.1, 3.4), V(0.6, 1.8, 2.4), V(0.2, 0.9, -2), V(0.3, 1.0, -2.3)]];
 type Cam = { pos: THREE.Vector3; look: THREE.Vector3; fov: number };
@@ -142,6 +142,17 @@ const useFonts = () => {
   ]).then((fs) => fs.forEach((x) => (document as unknown as { fonts: FontFaceSet }).fonts.add(x))).catch(console.error).finally(() => { setOk(true); continueRender(h); }); }, [h]);
   return ok;
 };
+const Cinema: React.FC = () => {
+  const f = useCurrentFrame(), bar = 131;
+  return (<>
+    <AbsoluteFill style={{ background: "radial-gradient(ellipse 80% 75% at 50% 50%, rgba(0,0,0,0) 58%, rgba(8,4,2,0.55) 100%)" }} />
+    <AbsoluteFill style={{ opacity: 0.09, mixBlendMode: "overlay" }}>
+      <svg width="100%" height="100%"><filter id="g"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed={f % 97} /></filter><rect width="100%" height="100%" filter="url(#g)" /></svg>
+    </AbsoluteFill>
+    <div style={{ position: "absolute", left: 0, right: 0, top: 0, height: bar, background: "#000" }} />
+    <div style={{ position: "absolute", left: 0, right: 0, bottom: 0, height: bar, background: "#000" }} />
+  </>);
+};
 export const Story: React.FC<Timeline> = (tl) => {
   const ok = useFonts();
   return (
@@ -151,6 +162,7 @@ export const Story: React.FC<Timeline> = (tl) => {
           <Inner tl={tl} />
         </ThreeCanvas>
       )}
+      <Cinema />
     </AbsoluteFill>
   );
 };
