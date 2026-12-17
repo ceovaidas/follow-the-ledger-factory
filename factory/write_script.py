@@ -1,0 +1,68 @@
+"""Topic → stories/<slug>.json (narration + shots + acting + in-world signs) and stories/<slug>_review.md.
+Usage: python factory/write_script.py "Uncle Nearest whiskey fraud" 3"""
+import json, re, sys, pathlib
+from llm import ask, ask_json
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+topic, minutes = sys.argv[1], float(sys.argv[2] if len(sys.argv) > 2 else 3)
+notes = sys.argv[3] if len(sys.argv) > 3 else ""
+WPM = 215
+words = int(minutes * WPM)
+slug = re.sub(r"[^a-z0-9]+", "-", topic.lower()).strip("-")[:48] or "story"
+
+BIBLE = """You write for FOLLOW THE LEDGER, an English YouTube channel of animated finance true-crime and money stories (16:9).
+Truth is the brand: only verifiable facts; legal matters as allegations ("prosecutors allege", "according to the indictment") unless there is a conviction;
+never invent numbers; if unsure, leave it out. Make it gripping: cold open hook with one strangely specific detail, open loops,
+"follow the money" (every chapter ends on where the money went), relatable numbers, one dry joke per minute, a quotable closer.
+Narrator voice: young American male, warm, fast (200-230 wpm), almost no pauses. Never say "did you know", "in this video", "let's dive in", "fascinating",
+never ask for likes. Short plain sentences (11-17 words average)."""
+
+outline = ask_json(BIBLE + "\nReturn JSON only.", f"""Research and outline a {minutes:g}-minute video (~{words} narration words) about: {topic}
+{('Extra notes from the creator: ' + notes) if notes else ''}
+JSON: {{"title": "4-7 word title, object + tension", "description": "YouTube description, 3 short paragraphs + sources list",
+"facts": [{{"claim": "...", "source": "publication/court doc + date", "confidence": "high|medium|low"}}],
+"hooks": ["three hook lines under 20 words"], "chapters": [{{"name": "...", "beats": ["..."], "money": "where the money went"}}]}}
+Use {max(3, int(minutes * 1.2))} chapters. Mark anything you are not sure of as low confidence.""", max_tokens=12000, search=True)
+
+facts_ok = [f for f in outline.get("facts", []) if f.get("confidence") != "low"]
+SCENE_RULES = f"""Turn narration into SCENES for a 3D cartoon set: one counting room with marks
+banner (wall banner, back left), desk_front, desk_back (behind the ledger desk), board (chalkboard on easel), center, left, right, door, window, safe.
+Each scene = 1-2 sentences of narration (5-12 s). JSON scene:
+{{"line": "narration", "shot": {{"type": "wide|hero|two|desk|board|banner", "a": "cast id", "b": "cast id"}},
+ "actors": [{{"id": "cast id", "mark": "one mark", "acting": "present|slam|read|stare|shock|rage|sweat|point|happy|sad|shrug|count|talk|walk_in|sneak_out|idle"}}],
+ "signs": {{"banner": {{"top": "small line", "big": "BIG NUMBER/WORD", "bottom": "small line"}}, "chalk": ["up to 4 short lines, last one is the question"],
+            "ledger": {{"rows": [["item", "amount"]], "label": "LABEL:", "big": "$25M"}}}}}}
+Rules: 1-3 actors per scene; numbers the narrator says must be on a sign in that scene (banner, chalk or ledger) and the shot must show it
+(desk for ledger, board for chalk, banner for the banner); new visual idea every scene; vary shots (never the same shot twice in a row);
+the host "host" (the channel's bookkeeper) appears whenever money is counted; signs may be omitted to keep the previous ones.
+Cast: up to 6 characters, each {{"preset": "bookkeeper|salesman|investor|ceo|founder|banker|prosecutor|agent|worker|reporter|farmer|victim", "name": "who", "coat": "#hex optional"}};
+always include "host": {{"preset": "bookkeeper", "name": "The Bookkeeper"}}. Real people are shown only as generic cartoon roles (no likeness)."""
+
+cast = None; scenes = []
+for i, ch in enumerate(outline["chapters"]):
+    budget = int(words / len(outline["chapters"]))
+    part = ask_json(BIBLE + "\n" + SCENE_RULES + "\nReturn JSON only.", f"""Video: {outline['title']}
+Verified facts you may use: {json.dumps(facts_ok)[:12000]}
+Chapter {i+1}/{len(outline['chapters'])}: {json.dumps(ch)}
+{'Open with this cold-open hook (pick the best): ' + json.dumps(outline.get('hooks', [])) if i == 0 else 'Continue straight from: ' + (scenes[-1]['line'] if scenes else '')}
+{'End with a quotable closer under 15 words.' if i == len(outline['chapters']) - 1 else ''}
+Write ~{budget} narration words.
+JSON: {{"cast": {{...}} (only in chapter 1, keep ids stable afterwards: {json.dumps(cast) if cast else 'define it'}), "scenes": [...]}}""", max_tokens=16000)
+    if not cast:
+        cast = part.get("cast") or {"host": {"preset": "bookkeeper", "name": "The Bookkeeper"}}
+    scenes += part.get("scenes", [])
+cast.setdefault("host", {"preset": "bookkeeper", "name": "The Bookkeeper"})
+
+check = ask(BIBLE, f"""Fact-check this narration against the facts list. List every sentence that states something not supported,
+or states an allegation as proven, as markdown bullets "- scene N: problem → fix". If all is fine say "No problems found."
+Facts: {json.dumps(outline.get('facts', []))[:14000]}
+Narration: {json.dumps([f"{i}: {s['line']}" for i, s in enumerate(scenes)])[:30000]}""", max_tokens=6000)
+
+story = {"title": outline["title"], "topic": topic, "minutes": minutes, "description": outline.get("description", ""), "cast": cast, "scenes": scenes}
+out = ROOT / "stories"; out.mkdir(exist_ok=True)
+(out / f"{slug}.json").write_text(json.dumps(story, indent=1, ensure_ascii=False))
+nw = sum(len(s["line"].split()) for s in scenes)
+(out / f"{slug}_review.md").write_text(f"# {outline['title']}\n\n{nw} words, ~{nw / WPM:.1f} min, {len(scenes)} scenes\n\n## Fact check\n{check}\n\n## Facts\n" +
+    "\n".join(f"- [{f.get('confidence')}] {f.get('claim')} — {f.get('source')}" for f in outline.get("facts", [])) +
+    "\n\n## Narration\n" + "\n".join(f"{i}. {s['line']}" for i, s in enumerate(scenes)) + f"\n\n## Description\n{outline.get('description', '')}\n")
+print(f"stories/{slug}.json")

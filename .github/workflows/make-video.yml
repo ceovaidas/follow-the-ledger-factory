@@ -1,0 +1,129 @@
+name: Make video
+
+on:
+  workflow_dispatch:
+    inputs:
+      topic:
+        description: "Tema (angliškai), pvz. Uncle Nearest whiskey fraud"
+        required: false
+        default: ""
+      minutes:
+        description: "Trukmė minutėmis"
+        type: choice
+        options: ["1", "3", "5", "8", "10", "15"]
+        default: "3"
+      mode:
+        description: "full = viskas iš karto; script = tik scenarijus peržiūrai"
+        type: choice
+        options: ["full", "script"]
+        default: "full"
+      story:
+        description: "Arba: esamo scenarijaus failas, pvz. stories/uncle-nearest.json (tada tema nereikalinga)"
+        required: false
+        default: ""
+      notes:
+        description: "Papildomos pastabos scenarijui (nebūtina)"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: make-video
+  cancel-in-progress: false
+
+jobs:
+  script:
+    runs-on: ubuntu-latest
+    outputs:
+      story: ${{ steps.out.outputs.story }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install requests
+      - name: Write the script (Claude)
+        id: out
+        env:
+          KIE_API_KEY: ${{ secrets.KIE_API_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          TOPIC: ${{ inputs.topic }}
+          MINUTES: ${{ inputs.minutes }}
+          NOTES: ${{ inputs.notes }}
+          STORY: ${{ inputs.story }}
+        run: |
+          if [ -n "$STORY" ]; then echo "story=$STORY" >> "$GITHUB_OUTPUT"; exit 0; fi
+          if [ -z "$TOPIC" ]; then echo "::error::Įrašyk temą arba scenarijaus failą"; exit 1; fi
+          S=$(cd factory && python write_script.py "$TOPIC" "$MINUTES" "$NOTES" | tail -1)
+          echo "story=$S" >> "$GITHUB_OUTPUT"
+          git config user.name "ledger-factory"; git config user.email "actions@users.noreply.github.com"
+          git add stories && git commit -m "Script: $TOPIC" && git push
+      - name: Summary
+        run: |
+          S="${{ steps.out.outputs.story }}"; R="${S%.json}_review.md"
+          [ -f "$R" ] && cat "$R" >> "$GITHUB_STEP_SUMMARY" || echo "Scenarijus: $S" >> "$GITHUB_STEP_SUMMARY"
+
+  build:
+    needs: script
+    if: inputs.mode == 'full'
+    runs-on: ubuntu-latest
+    outputs:
+      chunks: ${{ steps.c.outputs.chunks }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg && pip install requests numpy
+      - name: Voice (ElevenLabs) + timeline + sound
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+        run: python factory/build_job.py "${{ needs.script.outputs.story }}"
+      - id: c
+        run: echo "chunks=$(python -c "import json;print(json.dumps([c['i'] for c in json.load(open('public/job/chunks.json'))]))")" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        with: { name: job, path: public/job, retention-days: 3 }
+
+  render:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        chunk: ${{ fromJson(needs.build.outputs.chunks) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "22", cache: npm }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg && pip install numpy pillow
+      - run: npm ci
+      - uses: actions/download-artifact@v4
+        with: { name: job, path: public/job }
+      - name: Render chunk ${{ matrix.chunk }}
+        env: { CONCURRENCY: "4" }
+        run: node factory/render_chunk.mjs ${{ matrix.chunk }}
+      - uses: actions/upload-artifact@v4
+        with: { name: "chunk-${{ matrix.chunk }}", path: "out/chunk_*.mp4", retention-days: 3 }
+
+  assemble:
+    needs: render
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - uses: actions/download-artifact@v4
+        with: { name: job, path: public/job }
+      - uses: actions/download-artifact@v4
+        with: { pattern: "chunk-*", path: out, merge-multiple: true }
+      - id: a
+        run: echo "file=$(bash factory/assemble.sh | tail -1)" >> "$GITHUB_OUTPUT"
+      - name: Publish (Releases)
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          TAG="video-$(date +%Y%m%d-%H%M)"
+          gh release create "$TAG" "${{ steps.a.outputs.file }}" --title "$(basename "${{ steps.a.outputs.file }}" .mp4)" --notes "Gatavas video. Atsisiųsk failą žemiau."
+          echo "### ✅ Video paruoštas: Releases → $TAG" >> "$GITHUB_STEP_SUMMARY"

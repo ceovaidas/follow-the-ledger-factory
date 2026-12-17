@@ -1,0 +1,156 @@
+// THE GENERIC FILM: plays a timeline (scenes with narration timing, shot, actors with acting presets, in-world signs)
+// in the approved Follow The Ledger look. One counting-room set; cuts at scene changes plus a new set-up every ~3 s.
+import React, { useEffect, useMemo, useState } from "react";
+import * as THREE from "three";
+import { AbsoluteFill, continueRender, delayRender, useCurrentFrame, staticFile, type CalculateMetadataFunction } from "remotion";
+import { ThreeCanvas } from "@remotion/three";
+import { useThree } from "@react-three/fiber";
+import { Room, DESK, CHALK, BANNER, type Signs } from "./set";
+import { paint, W as CW, H as CH, FEET_Y, type Style, type Pose } from "./draw";
+import { poseAt, type Key } from "./motion";
+import { styleFor, type CastSpec } from "./cast";
+
+export type Actor = { id: string; mark: string; acting: string; target?: string };
+export type Shot = { type: "wide" | "hero" | "two" | "desk" | "board" | "banner"; a?: string; b?: string };
+export type Scene = { start: number; end: number; shot: Shot; actors: Actor[]; signs?: Signs; beats?: { hit?: number; shock?: number } };
+export type Timeline = { fps: number; frames: number; width: number; height: number; cast: Record<string, CastSpec>; scenes: Scene[] };
+
+export const calcMeta: CalculateMetadataFunction<Timeline> = ({ props }) => ({ durationInFrames: Math.max(1, props.frames), fps: props.fps || 30, width: props.width || 1920, height: props.height || 1080 });
+
+const ease = (t: number) => (t <= 0 ? 0 : t >= 1 ? 1 : t * t * (3 - 2 * t));
+const seg = (f: number, a: number, b: number) => ease((f - a) / Math.max(1, b - a));
+const V = (x: number, y: number, z: number) => new THREE.Vector3(x, y, z);
+const L = (a: THREE.Vector3, b: THREE.Vector3, t: number) => a.clone().lerp(b, t);
+
+// ---------- marks (metres, floor plane) ----------
+export const MARKS: Record<string, [number, number]> = {
+  banner: [-1.55, -2.75], desk_front: [-0.45, -0.5], desk_back: [DESK.x + 0.25, DESK.z - 0.75], board: [1.75, -1.55],
+  center: [0.9, 0.5], left: [-2.4, -0.6], right: [2.4, -0.2], door: [-4.2, 1.6], window: [3.3, -2.7], safe: [-3.2, -2.4],
+};
+const markPos = (m: string, k: number) => { const p = MARKS[m] ?? MARKS.center; return V(p[0] + [0, 0.6, -0.6, 1.2][k % 4], 0, p[1] + (k > 0 ? 0.25 : 0)); };
+
+// ---------- acting presets: keys relative to the scene (a = start, n = length) ----------
+const BASE: Pose = { lean: 0, bodyX: 0, bodyY: 0, sq: 0, headRot: 0, headDX: 0, headDY: 0, armL: [-70, 230], armR: [70, 230], footL: -75, footR: 75, face: { eyes: "rest", mouth: "leaf" }, sweat: 0, steam: 0, rage: 0, pop: 0, bag: 0 };
+export const hitAt = (a: number, n: number) => a + Math.min(10, Math.max(6, Math.round(n * 0.15)));
+export const shockAt = (a: number, n: number) => a + Math.max(14, Math.round(n * 0.35));
+function acting(name: string, a: number, n: number): Key[] {
+  const h = hitAt(a, n), s = shockAt(a, n);
+  switch (name) {
+    case "present": return [{ f: a, face: { eyes: "rest", mouth: "smirk" }, armL: [-110, -40] }, { f: h - 2, lean: 5, armL: [-40, 20], face: { eyes: "squint", mouth: "smirk" } },
+      { f: h, lean: -12, bodyY: 18, sq: -0.06, armL: [-230, -250], footL: -130, headRot: -6, face: { eyes: "happy", mouth: "grin" } }, { f: h + 14, lean: 4, bodyY: 0, sq: 0.05, headRot: 8 }, { f: h + 26, lean: 0, sq: 0, headRot: 0, armL: [-170, -170] }];
+    case "slam": return [{ f: a, face: { eyes: "happy", mouth: "grin" }, armR: [110, -250], bag: 1 }, { f: h - 2, lean: 6, armR: [70, -330], face: { eyes: "squint", mouth: "grin" } },
+      { f: h, lean: -12, bodyY: 24, sq: -0.08, armR: [230, 150], footR: 140, headRot: 8, face: { eyes: "happy", mouth: "grin" } }, { f: h + 1, bag: 0 }, { f: h + 14, lean: 4, bodyY: 0, sq: 0.05, headRot: -8 }, { f: h + 28, lean: 0, sq: 0, headRot: 0, armR: [120, 180], footR: 75 }];
+    case "read": return [{ f: a, face: { eyes: "rest", mouth: "leaf", look: -0.4 }, armL: [-60, 150], armR: [60, 150], headDY: 12, headRot: -6 }, { f: a + Math.round(n * 0.4), face: { eyes: "squint", mouth: "leaf", look: -0.4 } }, { f: a + Math.round(n * 0.7), face: { eyes: "open", mouth: "squiggle", brows: 1 }, headDY: 4 }];
+    case "stare": return [{ f: a, face: { eyes: "rest", mouth: "leaf", look: 0 }, armL: [-60, 200], armR: [60, 200] }];
+    case "shock": return [{ f: a, face: { eyes: "rest", mouth: "leaf" } }, { f: s - 10, face: { eyes: "open", mouth: "leaf" } }, { f: s - 7, face: { eyes: "squint", mouth: "leaf" } }, { f: s - 4, face: { eyes: "open", mouth: "squiggle" } },
+      { f: s, face: { eyes: "shock", mouth: "o" }, pop: 0.12, bodyY: -60, armL: [-160, -260], armR: [160, -260] }, { f: s + 6, bodyY: 20, sq: -0.08 }, { f: s + 12, bodyY: 0, sq: 0, pop: 0 }];
+    case "rage": return [{ f: a, face: { eyes: "rest", mouth: "teeth", brows: -1 }, rage: 1, armL: [-120, 60], armR: [120, 60], lean: -6 }];
+    case "sweat": return [{ f: a, face: { eyes: "open", mouth: "squiggle", brows: 1 }, sweat: 1, armL: [-50, 40], armR: [50, 40] }, { f: a + Math.round(n * 0.5), face: { eyes: "squint", mouth: "squiggle", brows: 1 }, headRot: -10 }];
+    case "point": return [{ f: a, face: { eyes: "rest", mouth: "smirk" } }, { f: h - 2, lean: 4 }, { f: h, armR: [250, -160], lean: -5, face: { eyes: "rest", mouth: "smirk" } }];
+    case "happy": return [{ f: a, face: { eyes: "happy", mouth: "grin" }, armL: [-150, -120], armR: [150, -120] }, { f: h, bodyY: -30, sq: 0.06 }, { f: h + 8, bodyY: 10, sq: -0.06 }, { f: h + 16, bodyY: 0, sq: 0 }];
+    case "sad": return [{ f: a, face: { eyes: "pain", mouth: "squiggle", brows: 1 }, lean: 6, headDY: 14, armL: [-40, 240], armR: [40, 240] }];
+    case "shrug": return [{ f: a, face: { eyes: "rest", mouth: "smirk", brows: 1 } }, { f: h, armL: [-200, -40], armR: [200, -40], bodyY: 8, headRot: 8 }, { f: h + 20, bodyY: 0 }];
+    case "count": return [{ f: a, face: { eyes: "happy", mouth: "grin" }, armL: [-30, 120], armR: [30, 120] }, ...Array.from({ length: Math.floor(n / 8) }, (_, i) => ({ f: a + 6 + i * 8, armR: [i % 2 ? 60 : 10, i % 2 ? 100 : 130] as [number, number] }))];
+    case "talk": return [{ f: a, face: { eyes: "open", mouth: "smirk" } }, ...Array.from({ length: Math.floor(n / 24) }, (_, i) => ({ f: a + 8 + i * 24, armR: [i % 2 ? 180 : 120, i % 2 ? -60 : 40] as [number, number], face: { eyes: (i % 3 ? "open" : "rest") as "open", mouth: (i % 2 ? "grin" : "smirk") as "grin" } }))];
+    case "walk_in": case "sneak_out": return [{ f: a, face: name === "walk_in" ? { eyes: "rest", mouth: "smirk" } : { eyes: "open", mouth: "squiggle", brows: 1 }, sweat: name === "sneak_out" ? 1 : 0, armL: [-50, 60], armR: [50, 60] }];
+    default: return [{ f: a, face: { eyes: "rest", mouth: "leaf" } }];
+  }
+}
+
+// ---------- cards ----------
+const CARD_H = 1.95, CARD_W = (CARD_H * CW) / CH, FOOT_OFF = ((CH - FEET_Y) / CH) * CARD_H;
+class Card {
+  canvas = document.createElement("canvas"); tex: THREE.CanvasTexture; mesh: THREE.Mesh; g: CanvasRenderingContext2D;
+  constructor(parent: THREE.Object3D, public style: Style) {
+    this.canvas.width = CW; this.canvas.height = CH; this.g = this.canvas.getContext("2d")!;
+    this.tex = new THREE.CanvasTexture(this.canvas); this.tex.colorSpace = THREE.SRGBColorSpace; this.tex.anisotropy = 8;
+    const geo = new THREE.PlaneGeometry(CARD_W, CARD_H); geo.translate(0, CARD_H / 2 - FOOT_OFF, 0);
+    this.mesh = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ map: this.tex, transparent: true, alphaTest: 0.4, toneMapped: false }));
+    this.mesh.castShadow = true; this.mesh.customDepthMaterial = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking, map: this.tex, alphaTest: 0.5 });
+    parent.add(this.mesh);
+  }
+  draw(p: Pose, pos: THREE.Vector3, cam: THREE.Camera, flip: boolean) {
+    paint(this.g, this.style, p); this.tex.needsUpdate = true; this.mesh.visible = true;
+    this.mesh.position.copy(pos); const d = cam.position.clone().sub(pos); this.mesh.rotation.y = Math.atan2(d.x, d.z); this.mesh.scale.x = flip ? -1 : 1;
+  }
+}
+
+// ---------- camera ----------
+const FRONT = V(0.6, 0, 3.0);
+function heroCam(p: THREE.Vector3, k: number, side: number): { pos: THREE.Vector3; look: THREE.Vector3 } {
+  const dir = FRONT.clone().sub(p).setY(0).normalize(), lat = V(-dir.z, 0, dir.x).multiplyScalar(side * 0.5);
+  const dist = 2.5 - 0.6 * k, pos = p.clone().add(dir.multiplyScalar(dist)).add(lat); pos.y = 1.35 + 0.05 * side;
+  pos.z = Math.min(pos.z, 3.6); pos.x = Math.max(-4.5, Math.min(4.5, pos.x)); return { pos, look: p.clone().setY(1.2) };
+}
+const WIDES = [[V(2.9, 1.55, 2.6), V(1.9, 1.5, 1.3), V(-0.3, 1.2, -1.9), V(0.6, 1.3, -2.2)], [V(-3.3, 1.3, 2.4), V(-2.2, 1.45, 1.2), V(0.4, 1.1, -2.2), V(-0.4, 1.2, -2.4)], [V(0.4, 2.1, 3.4), V(0.6, 1.8, 2.4), V(0.2, 0.9, -2), V(0.3, 1.0, -2.3)]];
+type Cam = { pos: THREE.Vector3; look: THREE.Vector3; fov: number };
+function shotCam(shot: Shot, k: number, var_: number, pos: Record<string, THREE.Vector3>): Cam {
+  const side = var_ % 2 ? -1 : 1;
+  switch (shot.type) {
+    case "hero": { const p = pos[shot.a ?? ""] ?? V(0.5, 0, -1); const h = heroCam(p, k, side); return { ...h, fov: 50 }; }
+    case "two": { const a = pos[shot.a ?? ""] ?? V(0, 0, -1), b = pos[shot.b ?? ""] ?? a.clone().add(V(1, 0, 0)); const m = a.clone().add(b).multiplyScalar(0.5), d = a.distanceTo(b);
+      const dir = FRONT.clone().sub(m).setY(0).normalize(); const p2 = m.clone().add(dir.multiplyScalar(2.2 + d * 0.9 - 0.4 * k)); p2.y = 1.4; p2.x += side * 0.4; p2.z = Math.min(p2.z, 3.6); return { pos: p2, look: m.setY(1.15), fov: 54 }; }
+    case "desk": return { pos: L(V(DESK.x - 0.05 + 0.15 * side, 1.55, DESK.z + 0.75), V(DESK.x + 0.1, 1.4, DESK.z + 0.6), k), look: V(DESK.x + 0.05, 0.88, DESK.z + 0.08), fov: 46 };
+    case "board": return { pos: L(V(1.35 + 0.2 * side, 1.45, -0.4), V(1.7, 1.45, -0.95), k), look: V(CHALK.x, 1.45, CHALK.z), fov: 48 };
+    case "banner": return { pos: L(V(-1.2 + 0.4 * side, 1.5, -0.6), V(-1.5, 1.6, -1.3), k), look: V(BANNER.x, BANNER.y - 0.15, BANNER.z), fov: 50 };
+    default: { const w = WIDES[var_ % WIDES.length]; return { pos: L(w[0], w[1], k), look: L(w[2], w[3], k), fov: 56 }; }
+  }
+}
+/** inside a long scene: a new set-up every ~3 s, alternating the planned shot with a wide or a hero of another actor */
+function setupAt(sc: Scene, f: number, idx: number): { shot: Shot; a: number; b: number; var_: number } {
+  const n = sc.end - sc.start, parts = Math.max(1, Math.round(n / 90)), len = n / parts, i = Math.min(parts - 1, Math.floor((f - sc.start) / len));
+  const a = Math.round(sc.start + i * len), b = Math.round(sc.start + (i + 1) * len);
+  if (i % 2 === 0) return { shot: sc.shot, a, b, var_: idx + i };
+  const others = sc.actors.filter((x) => x.id !== sc.shot.a);
+  const alt: Shot = sc.shot.type === "wide" ? (sc.actors[0] ? { type: "hero", a: sc.actors[0].id } : { type: "board" }) : others[0] ? { type: "hero", a: others[0].id } : { type: "wide" };
+  return { shot: alt, a, b, var_: idx + i + 1 };
+}
+
+const Inner: React.FC<{ tl: Timeline }> = ({ tl }) => {
+  const f = useCurrentFrame();
+  const { camera, scene, gl } = useThree(), cam = camera as THREE.PerspectiveCamera;
+  const room = useMemo(() => new Room(gl, scene), [gl, scene]);
+  const cards = useMemo(() => Object.fromEntries(Object.entries(tl.cast).map(([id, c]) => [id, new Card(room.root, styleFor(c))])), [room, tl]);
+  const si = Math.max(0, tl.scenes.findIndex((s) => f >= s.start && f < s.end)), sc = tl.scenes[si] ?? tl.scenes[tl.scenes.length - 1];
+  room.setSigns(sc.signs ?? {}); room.flicker(f); room.bagOnDesk.visible = false;
+  const n = sc.end - sc.start;
+  // actor positions (walk_in / sneak_out move between the door and the mark)
+  const pos: Record<string, THREE.Vector3> = {};
+  sc.actors.forEach((ac, i) => { const m = markPos(ac.mark, sc.actors.slice(0, i).filter((x) => x.mark === ac.mark).length), door = V(MARKS.door[0], 0, MARKS.door[1]);
+    pos[ac.id] = ac.acting === "walk_in" ? L(door, m, seg(f, sc.start, sc.start + n * 0.5)) : ac.acting === "sneak_out" ? L(m, door, seg(f, sc.start + n * 0.25, sc.end)) : m; });
+  // camera
+  const su = setupAt(sc, f, si), c = shotCam(su.shot, seg(f, su.a, su.b + 2), su.var_, pos);
+  const shockF = sc.actors.some((x) => x.acting === "shock") ? shockAt(sc.start, n) : -1, punch = shockF >= 0 && f >= shockF ? 1 + 0.2 * Math.exp(-(f - shockF) / 9) : 1;
+  const hitF = sc.actors.some((x) => x.acting === "slam") ? hitAt(sc.start, n) : -1, j = hitF >= 0 && f >= hitF && f < hitF + 4 ? [0.03, -0.025, 0.02, -0.01][f - hitF] : 0;
+  cam.position.copy(c.pos).add(V(j, -j, 0)); cam.up.set(0, 1, 0); cam.lookAt(c.look);
+  const fov = c.fov / punch; if (cam.fov !== fov) { cam.fov = fov; cam.updateProjectionMatrix(); }
+  // actors
+  Object.values(cards).forEach((cd) => (cd.mesh.visible = false));
+  sc.actors.forEach((ac, i) => { const cd = cards[ac.id]; if (!cd) return;
+    const p = poseAt(acting(ac.acting, sc.start, n), f, BASE, { a: 1, seed: i * 3 + 1 });
+    if (p.rage! > 0.5) p.steam = (f % 24) / 24;
+    const moving = ac.acting === "walk_in" ? f < sc.start + n * 0.5 : ac.acting === "sneak_out" ? f > sc.start + n * 0.25 : false; if (moving) p.bodyY += 10 * Math.abs(Math.sin(f * 0.45));
+    const flip = pos[ac.id].x > 0.6; cd.draw(p, pos[ac.id], cam, flip); });
+  return <primitive object={room.root} dispose={null} />;
+};
+
+const useFonts = () => {
+  const [ok, setOk] = useState(false), [h] = useState(() => delayRender("fonts", { timeoutInMilliseconds: 60000 }));
+  useEffect(() => { Promise.all([
+    new FontFace("Kalam", `url(${staticFile("fonts/Kalam_700Bold.ttf")})`, { weight: "bold" }).load(),
+    new FontFace("Archivo Black", `url(${staticFile("fonts/ArchivoBlack-Regular.ttf")})`).load(),
+  ]).then((fs) => fs.forEach((x) => (document as unknown as { fonts: FontFaceSet }).fonts.add(x))).catch(console.error).finally(() => { setOk(true); continueRender(h); }); }, [h]);
+  return ok;
+};
+export const Story: React.FC<Timeline> = (tl) => {
+  const ok = useFonts();
+  return (
+    <AbsoluteFill style={{ background: "#120c08" }}>
+      {ok && tl.scenes?.length > 0 && (
+        <ThreeCanvas width={tl.width || 1920} height={tl.height || 1080} shadows gl={{ antialias: true, stencil: false, powerPreference: "high-performance" }} camera={{ fov: 56, near: 0.05, far: 60 }}>
+          <Inner tl={tl} />
+        </ThreeCanvas>
+      )}
+    </AbsoluteFill>
+  );
+};

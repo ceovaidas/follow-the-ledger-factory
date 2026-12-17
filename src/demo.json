@@ -1,0 +1,7 @@
+{ "fps": 30, "frames": 300, "width": 1920, "height": 1080,
+  "cast": { "host": { "preset": "bookkeeper" }, "seller": { "preset": "salesman" }, "inv": { "preset": "investor" } },
+  "scenes": [
+    { "start": 0, "end": 90, "shot": { "type": "hero", "a": "seller" }, "actors": [ { "id": "seller", "mark": "banner", "acting": "present" } ], "signs": { "banner": { "top": "INVESTOR DAY!", "big": "$77 MILLION", "bottom": "IN SALES!" } } },
+    { "start": 90, "end": 180, "shot": { "type": "desk" }, "actors": [ { "id": "host", "mark": "desk_back", "acting": "read" } ], "signs": { "banner": { "top": "INVESTOR DAY!", "big": "$77 MILLION", "bottom": "IN SALES!" }, "ledger": { "rows": [["Barrels", "4.1"], ["Bottles", "2.6"]], "label": "REAL SALES:", "big": "$25M" } } },
+    { "start": 180, "end": 300, "shot": { "type": "two", "a": "inv", "b": "host" }, "actors": [ { "id": "inv", "mark": "desk_front", "acting": "shock" }, { "id": "host", "mark": "desk_back", "acting": "stare" } ], "signs": { "chalk": ["TOLD: $77M", "BOOKS: $25M", "WHERE'S $52M?"] } }
+  ] }
