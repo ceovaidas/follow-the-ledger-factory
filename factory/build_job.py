@@ -52,7 +52,7 @@ for i, (s, w) in enumerate(zip(story["scenes"], wavs)):
 tl = {"fps": FPS, "frames": f, "width": 1920, "height": 1080, "cast": story["cast"], "scenes": scenes, "title": story.get("title", "")}
 (JOB / "timeline.json").write_text(json.dumps(tl))
 sound.mix(tl, JOB)
-chunks = max(1, min(20, math.ceil(f / 900)))
+chunks = max(1, min(20, math.ceil(f / 300)))
 size = math.ceil(f / chunks)
 (JOB / "chunks.json").write_text(json.dumps([{"i": k, "a": k * size, "b": min(f, (k + 1) * size) - 1} for k in range(chunks) if k * size < f]))
 print(f"{len(scenes)} scenes, {f} frames ({f / FPS / 60:.1f} min), {chunks} render chunks")

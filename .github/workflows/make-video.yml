@@ -104,7 +104,7 @@ jobs:
       - uses: actions/download-artifact@v4
         with: { name: job, path: public/job }
       - name: Render chunk ${{ matrix.chunk }}
-        env: { CONCURRENCY: "4" }
+        env: { PARTS: "4" }
         run: node factory/render_chunk.mjs ${{ matrix.chunk }}
       - uses: actions/upload-artifact@v4
         with: { name: "chunk-${{ matrix.chunk }}", path: "out/chunk_*.mp4", retention-days: 3 }
