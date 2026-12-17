@@ -4,13 +4,13 @@
 import * as THREE from "three";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
 
-const HAND = "'Kalam', 'Comic Sans MS', cursive", BLOCK = "'Archivo Black', 'Arial Black', Arial";
-let seed = 7; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
-const cv = (w: number, h: number, draw: (g: CanvasRenderingContext2D) => void) => { const c = document.createElement("canvas"); c.width = w; c.height = h; draw(c.getContext("2d")!); return c; };
-const tex = (c: HTMLCanvasElement, rep = [1, 1], srgb = true) => { const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(rep[0], rep[1]); if (srgb) t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; };
+export const HAND = "'Kalam', 'Comic Sans MS', cursive", BLOCK = "'Archivo Black', 'Arial Black', Arial";
+export let seed = 7; export const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+export const cv = (w: number, h: number, draw: (g: CanvasRenderingContext2D) => void) => { const c = document.createElement("canvas"); c.width = w; c.height = h; draw(c.getContext("2d")!); return c; };
+export const tex = (c: HTMLCanvasElement, rep = [1, 1], srgb = true) => { const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(rep[0], rep[1]); if (srgb) t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; };
 
 /** wood planks with grain + seams; returns [color, bump] */
-function planks(base: [number, number, number], n: number, vertical = false) {
+export function planks(base: [number, number, number], n: number, vertical = false) {
   const S = 1024, seams: number[] = []; for (let i = 0; i <= n; i++) seams.push((i / n) * S);
   const col = cv(S, S, (g) => { for (let i = 0; i < n; i++) { const v = 0.82 + rnd() * 0.3, x0 = seams[i];
       g.fillStyle = `rgb(${base.map((c) => Math.min(255, c * v)).join(",")})`; vertical ? g.fillRect(x0, 0, S / n, S) : g.fillRect(0, x0, S, S / n);
@@ -21,13 +21,13 @@ function planks(base: [number, number, number], n: number, vertical = false) {
   const bump = cv(S, S, (g) => { g.fillStyle = "#888"; g.fillRect(0, 0, S, S); g.fillStyle = "#222"; seams.forEach((x) => (vertical ? g.fillRect(x - 3, 0, 6, S) : g.fillRect(0, x - 3, S, 6))); });
   return [col, bump] as const;
 }
-function panels(base: string, dark: string) {
+export function panels(base: string, dark: string) {
   const S = 512; const col = cv(S, S, (g) => { g.fillStyle = base; g.fillRect(0, 0, S, S); g.strokeStyle = dark; g.lineWidth = 14; g.strokeRect(60, 60, S - 120, S - 120);
     g.strokeStyle = "rgba(255,230,190,0.18)"; g.lineWidth = 4; g.strokeRect(70, 70, S - 140, S - 140); for (let k = 0; k < 40; k++) { g.strokeStyle = `rgba(30,15,5,${rnd() * 0.08})`; g.beginPath(); const y = rnd() * S; g.moveTo(0, y); g.lineTo(S, y + rnd() * 8); g.stroke(); } });
   const bump = cv(S, S, (g) => { g.fillStyle = "#999"; g.fillRect(0, 0, S, S); g.strokeStyle = "#333"; g.lineWidth = 18; g.strokeRect(60, 60, S - 120, S - 120); g.fillStyle = "#bbb"; g.fillRect(84, 84, S - 168, S - 168); });
   return [col, bump] as const;
 }
-function tin() { const S = 512;
+export function tin() { const S = 512;
   const col = cv(S, S, (g) => { g.fillStyle = "#c9b98f"; g.fillRect(0, 0, S, S); g.strokeStyle = "#8f7f58"; g.lineWidth = 6; for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) { const x = i * 128 + 64, y = j * 128 + 64; g.strokeRect(x - 54, y - 54, 108, 108); g.beginPath(); g.arc(x, y, 26, 0, Math.PI * 2); g.stroke(); } });
   const bump = cv(S, S, (g) => { g.fillStyle = "#777"; g.fillRect(0, 0, S, S); g.fillStyle = "#bbb"; for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) { const x = i * 128 + 64, y = j * 128 + 64; g.fillRect(x - 50, y - 50, 100, 100); g.fillStyle = "#555"; g.beginPath(); g.arc(x, y, 26, 0, Math.PI * 2); g.fill(); g.fillStyle = "#bbb"; } });
   return [col, bump] as const; }
@@ -36,19 +36,26 @@ const wallpaper = () => cv(512, 512, (g) => { g.fillStyle = "#2F5A4A"; g.fillRec
 
 export const textCanvas = (w: number, h: number, bg: string, draw: (g: CanvasRenderingContext2D) => void) => cv(w, h, (g) => { g.fillStyle = bg; g.fillRect(0, 0, w, h); draw(g); });
 export type Signs = { banner?: { top?: string; big?: string; bottom?: string }; chalk?: string[]; ledger?: { rows?: [string, string][]; label?: string; big?: string } };
-const fit = (g: CanvasRenderingContext2D, text: string, font: (px: number) => string, px: number, maxW: number) => { let p = px; g.font = font(p); while (g.measureText(text).width > maxW && p > 10) { p -= 4; g.font = font(p); } return p; };
-const bannerC = (s: NonNullable<Signs["banner"]>) => textCanvas(1400, 420, "#F1E4C2", (g) => {
+export const fit = (g: CanvasRenderingContext2D, text: string, font: (px: number) => string, px: number, maxW: number) => { let p = px; g.font = font(p); while (g.measureText(text).width > maxW && p > 10) { p -= 4; g.font = font(p); } return p; };
+export const bannerC = (s: NonNullable<Signs["banner"]>) => textCanvas(1400, 420, "#F1E4C2", (g) => {
   g.strokeStyle = "#8a1d1d"; g.lineWidth = 26; g.strokeRect(13, 13, 1374, 394); g.textAlign = "center";
   g.fillStyle = "#8a1d1d"; fit(g, s.top ?? "", (p) => `${p}px ${BLOCK}`, 64, 1250); g.fillText(s.top ?? "", 700, 120);
   g.fillStyle = "#1f6b3a"; fit(g, s.big ?? "", (p) => `${p}px ${BLOCK}`, 150, 1300); g.fillText(s.big ?? "", 700, 290);
   g.fillStyle = "#3a2414"; fit(g, s.bottom ?? "", (p) => `${p}px ${BLOCK}`, 54, 1250); g.fillText(s.bottom ?? "", 700, 370); });
-const ledgerC = (s: NonNullable<Signs["ledger"]>) => textCanvas(1024, 660, "#F3E6C4", (g) => {
+export const ledgerC = (s: NonNullable<Signs["ledger"]>) => textCanvas(1024, 660, "#F3E6C4", (g) => {
   g.fillStyle = "rgba(120,80,30,0.25)"; g.fillRect(500, 0, 24, 660); g.strokeStyle = "rgba(60,110,170,0.5)"; g.lineWidth = 3; for (let y = 80; y < 640; y += 52) { g.beginPath(); g.moveTo(20, y); g.lineTo(1004, y); g.stroke(); }
   g.fillStyle = "#2a2340"; (s.rows ?? []).slice(0, 9).forEach(([a, b], i) => { fit(g, a, (p) => `bold ${p}px ${HAND}`, 40, 270); g.fillText(a, 40, 120 + i * 52); g.font = `bold 40px ${HAND}`; g.fillText(b, 330, 120 + i * 52); });
   g.fillStyle = "#2a2340"; fit(g, s.label ?? "", (p) => `bold ${p}px ${HAND}`, 46, 430); g.fillText(s.label ?? "", 560, 200);
   g.fillStyle = "#c92a2a"; const px = fit(g, s.big ?? "", (p) => `bold ${p}px ${HAND}`, 130, 420); g.fillText(s.big ?? "", 570, 360);
   if (s.big) { g.strokeStyle = "#c92a2a"; g.lineWidth = 8; const w = g.measureText(s.big).width; g.beginPath(); g.ellipse(570 + w / 2, 360 - px * 0.35, w / 2 + 40, px * 0.7, -0.06, 0, Math.PI * 2); g.stroke(); } });
 const CHALK_COLS = ["#F4F1E6", "#9be39b", "#ff8a80", "#ffe066", "#8fd3ff"];
+export const screenC = (lines: string[]) => textCanvas(1600, 900, "#06121c", (g) => {
+  const gr = g.createLinearGradient(0, 0, 1600, 900); gr.addColorStop(0, "#0b2236"); gr.addColorStop(1, "#050b12"); g.fillStyle = gr; g.fillRect(0, 0, 1600, 900);
+  g.strokeStyle = "rgba(120,200,255,0.12)"; g.lineWidth = 2; for (let x = 0; x < 1600; x += 80) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, 900); g.stroke(); } for (let y = 0; y < 900; y += 80) { g.beginPath(); g.moveTo(0, y); g.lineTo(1600, y); g.stroke(); }
+  const L = lines.slice(0, 5), step = Math.min(200, 720 / Math.max(1, L.length));
+  L.forEach((t, i) => { const last = i === L.length - 1 && L.length > 1; g.fillStyle = last ? "#ffd166" : i % 2 ? "#7fe7ff" : "#eaf6ff"; g.shadowColor = g.fillStyle; g.shadowBlur = 18;
+    fit(g, t, (p) => `${p}px ${BLOCK}`, Math.min(120, step * 0.7), 1400); g.fillText(t, 100, 200 + i * step); });
+  g.shadowBlur = 0; });
 export const chalkC = (lines: string[]) => textCanvas(1200, 900, "#22302a", (g) => {
   g.strokeStyle = "#6b4a2a"; g.lineWidth = 50; g.strokeRect(0, 0, 1200, 900); g.fillStyle = "rgba(255,255,255,0.05)"; for (let i = 0; i < 30; i++) g.fillRect(rnd() * 1200, rnd() * 900, 200, 30);
   const L = lines.slice(0, 5), step = Math.min(190, 700 / Math.max(1, L.length));
@@ -59,9 +66,9 @@ const clockC = () => textCanvas(256, 256, "#F3E6C4", (g) => { g.strokeStyle = "#
   g.lineWidth = 8; g.beginPath(); g.moveTo(128, 128); g.lineTo(128 + 50, 128 + 20); g.moveTo(128, 128); g.lineTo(128 - 10, 128 - 80); g.stroke(); });
 const doorSign = () => textCanvas(512, 160, "#2a1a10", (g) => { g.fillStyle = "#E2B23C"; g.font = `64px ${BLOCK}`; g.textAlign = "center"; g.fillText("EXIT", 256, 105); });
 
-const std = (o: THREE.MeshStandardMaterialParameters) => new THREE.MeshStandardMaterial({ roughness: 0.75, ...o });
-const glowTex = () => tex(cv(128, 128, (g) => { const r = g.createRadialGradient(64, 64, 0, 64, 64, 64); r.addColorStop(0, "rgba(255,220,150,1)"); r.addColorStop(0.25, "rgba(255,190,100,0.5)"); r.addColorStop(1, "rgba(255,160,60,0)"); g.fillStyle = r; g.fillRect(0, 0, 128, 128); }));
-const strip = () => tex(cv(4, 128, (g) => { const r = g.createLinearGradient(0, 0, 0, 128); r.addColorStop(0, "rgba(10,5,2,0.75)"); r.addColorStop(1, "rgba(10,5,2,0)"); g.fillStyle = r; g.fillRect(0, 0, 4, 128); }));
+export const std = (o: THREE.MeshStandardMaterialParameters) => new THREE.MeshStandardMaterial({ roughness: 0.75, ...o });
+export const glowTex = () => tex(cv(128, 128, (g) => { const r = g.createRadialGradient(64, 64, 0, 64, 64, 64); r.addColorStop(0, "rgba(255,220,150,1)"); r.addColorStop(0.25, "rgba(255,190,100,0.5)"); r.addColorStop(1, "rgba(255,160,60,0)"); g.fillStyle = r; g.fillRect(0, 0, 128, 128); }));
+export const strip = () => tex(cv(4, 128, (g) => { const r = g.createLinearGradient(0, 0, 0, 128); r.addColorStop(0, "rgba(10,5,2,0.75)"); r.addColorStop(1, "rgba(10,5,2,0)"); g.fillStyle = r; g.fillRect(0, 0, 4, 128); }));
 
 export const DESK = { x: 0.3, z: -1.3 }, CHALK = { x: 2.7, z: -2.4 }, BANNER = { x: -1.9, y: 2.25, z: -3.93 };
 export class Room {

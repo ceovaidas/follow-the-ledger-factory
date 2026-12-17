@@ -26,20 +26,29 @@ JSON: {{"title": "4-7 word title, object + tension", "description": "YouTube des
 Use {1 if minutes < 1 else max(3, int(minutes * 1.2))} chapter(s). Mark anything you are not sure of as low confidence.""", max_tokens=16000, search=True, need=("title", "chapters"))
 
 facts_ok = [f for f in outline.get("facts", []) if f.get("confidence") != "low"]
-SCENE_RULES = f"""Turn narration into SCENES for a 3D cartoon set: one counting room with marks
-banner (wall banner, back left), desk_front, desk_back (behind the ledger desk), board (chalkboard on easel), center, left, right, door, window, safe.
+SCENE_RULES = f"""Turn narration into SCENES for a 3D cartoon film with SEVEN locations ("set"):
+- ledger: the channel's old counting room (wood desk, chalkboard, banner) - use for money math, intro and outro
+- datacenter: long cold hall of server racks with blue light, big status screen - compute, GPUs, training runs
+- fab: white chip-factory cleanroom with yellow light, lithography machines, wafers - making chips
+- boardroom: night skyline, long table, big TV - deals, acquisitions, valuations, investors
+- warehouse: steel hall, GPU crates, gas turbines, power cables - construction, power, logistics, speed of building
+- stage: keynote stage with giant LED wall, audience - announcements, promises, hype
+- office: open-plan social media HQ with monitors - users, posts, data, the social network
+Every set has the same marks: banner (sign high on the back wall), board (big screen or whiteboard), desk_front, desk_back (behind the work table with a paper), center, left, right, front, back, door, safe, window.
+THE PICTURE MUST NEVER STAY IN ONE PLACE: change "set" at least every 4-6 scenes (about every 30-50 s), pick the set that matches what the narration is about, use all 7 sets across the video, never the same set for more than 6 scenes in a row.
 Each scene = 1-2 sentences of narration (5-12 s). JSON scene:
-{{"line": "narration", "shot": {{"type": "wide|hero|two|desk|board|banner", "a": "cast id", "b": "cast id"}},
+{{"line": "narration", "set": "one set name", "shot": {{"type": "wide|hero|two|desk|board|banner", "a": "cast id", "b": "cast id"}},
  "actors": [{{"id": "cast id", "mark": "one mark", "acting": "present|slam|read|stare|shock|rage|sweat|point|happy|sad|shrug|count|talk|walk_in|sneak_out|idle"}}],
  "signs": {{"banner": {{"top": "small line", "big": "BIG NUMBER/WORD", "bottom": "small line"}}, "chalk": ["up to 4 short lines, last one is the question"],
             "ledger": {{"rows": [["item", "amount"]], "label": "LABEL:", "big": "$25M"}}}}}}
+(the "chalk" lines show on that set's board/screen, the "ledger" on the paper at the desk, the "banner" on the back-wall sign)
 Acting must look adult and restrained: prefer stare, read, point, sweat, shrug, talk, walk_in, sneak_out; use shock or rage only at real turning points (max 1 per minute); avoid happy and count except once.
 Rules: signs are SHORT and big: banner big = one number or 1-2 words, banner top/bottom max 4 words, chalk lines max 4 words each, ledger rows max 2 words + amount;
 1-3 actors per scene; numbers the narrator says must be on a sign in that scene (banner, chalk or ledger) and the shot must show it
-(desk for ledger, board for chalk, banner for the banner); new visual idea every scene; vary shots (never the same shot twice in a row);
-the host "host" (the channel's bookkeeper) appears whenever money is counted; signs may be omitted to keep the previous ones.
-Cast: up to 6 characters, each {{"preset": "bookkeeper|salesman|investor|ceo|founder|banker|prosecutor|agent|worker|reporter|farmer|victim", "name": "who", "coat": "#hex optional"}};
-always include "host": {{"preset": "bookkeeper", "name": "The Bookkeeper"}}. Real people are shown only as generic cartoon roles (no likeness)."""
+(desk for ledger, board for chalk, banner for the banner); new visual idea every scene; vary shots (never the same shot twice in a row); start a new set with a wide shot;
+the host "host" (the channel's bookkeeper) appears whenever money is counted, but mix in the other characters - each set should feel populated by people who belong there.
+Cast: 6-9 characters that look different, each {{"preset": "bookkeeper|salesman|investor|ceo|founder|banker|prosecutor|agent|worker|reporter|farmer|victim|tech_billionaire|engineer|scientist|cleanroom|executive|analyst|trader|official|investor_young|resident", "name": "who", "coat": "#hex optional"}};
+always include "host": {{"preset": "bookkeeper", "name": "The Bookkeeper"}}. Real people are shown only as generic cartoon roles (no likeness, no real logos or brand marks on signs - write words like "THE APP", "THE BIRD SITE" or the company name in plain text)."""
 
 cast = None; scenes = []
 for i, ch in enumerate(outline["chapters"]):
@@ -47,7 +56,7 @@ for i, ch in enumerate(outline["chapters"]):
     part = ask_json(BIBLE + "\n" + SCENE_RULES + "\nReturn JSON only.", f"""Video: {outline['title']}
 Verified facts you may use: {json.dumps(facts_ok)[:12000]}
 Chapter {i+1}/{len(outline['chapters'])}: {json.dumps(ch)}
-{'Open with this cold-open hook (pick the best): ' + json.dumps(outline.get('hooks', [])) if i == 0 else 'Continue straight from: ' + (scenes[-1]['line'] if scenes else '')}
+{'Open with this cold-open hook (pick the best): ' + json.dumps(outline.get('hooks', [])) if i == 0 else 'Continue straight from: ' + (scenes[-1]['line'] if scenes else '') + ' (previous set: ' + str(scenes[-1].get('set') if scenes else '') + ')'}
 {'End with a quotable closer under 15 words.' if i == len(outline['chapters']) - 1 else ''}
 Write ~{budget} narration words.
 JSON: {{"cast": {{...}} (only in chapter 1, keep ids stable afterwards: {json.dumps(cast) if cast else 'define it'}), "scenes": [...]}}""", max_tokens=16000, need=("scenes",))

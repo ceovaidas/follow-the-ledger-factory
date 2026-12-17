@@ -39,15 +39,18 @@ for i, line in enumerate(lines):
                     "-ar", "48000", "-ac", "1", str(wav)], check=True)
     wavs.append(wav)
 
+SETS = {"ledger", "datacenter", "fab", "boardroom", "warehouse", "stage", "office"}
 scenes, f = [], 0
-signs = {}
+signs = {}; cur_set = "ledger"
 for i, (s, w) in enumerate(zip(story["scenes"], wavs)):
     n = max(45, math.ceil((dur(w) + 0.08) * FPS))
     if s.get("signs"):
         signs = {**signs, **s["signs"]}
     acts = s.get("actors") or [{"id": "host", "mark": "desk_back", "acting": "idle"}]
     shot = s.get("shot") or {"type": "wide"}
-    scenes.append({"start": f, "end": f + n, "shot": shot, "actors": acts, "signs": signs, "wav": w.name})
+    if s.get("set") in SETS and s["set"] != cur_set:
+        cur_set = s["set"]
+    scenes.append({"start": f, "end": f + n, "set": cur_set, "shot": shot, "actors": acts, "signs": signs, "wav": w.name})
     f += n
 tl = {"fps": FPS, "frames": f, "width": 1920, "height": 1080, "cast": story["cast"], "scenes": scenes, "title": story.get("title", "")}
 (JOB / "timeline.json").write_text(json.dumps(tl))

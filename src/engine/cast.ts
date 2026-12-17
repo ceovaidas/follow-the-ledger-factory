@@ -12,6 +12,16 @@ export const PRESETS: Record<string, Style> = {
   worker: { head: "bean", tilt: 4, coat: "#3E6FA8", pants: "#2b4a75", shape: "barrel", hat: null, buttons: "#000" },
   reporter: { head: "egg", tilt: -2, coat: "#C98A2E", coat2: "#F1E6D0", pants: "#4a3a2a", shape: "bell", hat: null, tie: "#2E3440" },
   farmer: { head: "bean", tilt: 3, coat: "#5f7f3a", coat2: "#e8d9b0", pants: "#3e4f8a", shape: "barrel", hat: "bowler", hatColor: "#7a5a34", mustache: true },
+  tech_billionaire: { head: "bean", tilt: 2, coat: "#1b1c20", pants: "#22242a", shape: "barrel", hat: null, hair: "side", hairColor: "#3a2a20" },
+  engineer: { head: "square", tilt: -3, coat: "#3E6FA8", pants: "#2b3a55", shape: "barrel", hat: "hardhat", vest: "#ff7a1a" },
+  scientist: { head: "egg", tilt: 2, coat: "#f4f4f2", coat2: "#3a6ea5", pants: "#3a3f48", shape: "bell", hat: null, glasses: true, hair: "curly", hairColor: "#5a3a24" },
+  cleanroom: { head: "egg", tilt: 0, coat: "#f2f3f5", pants: "#e6e8ec", shape: "barrel", hat: "hood", hatColor: "#f2f3f5", mask: true },
+  executive: { head: "egg", tilt: -2, coat: "#7a2236", coat2: "#f3efe8", pants: "#2a2430", shape: "bell", hat: null, hair: "bun", hairColor: "#1e1612" },
+  analyst: { head: "square", tilt: 3, coat: "#4a5a6a", coat2: "#f3efe8", pants: "#2c333b", shape: "barrel", hat: null, glasses: true, hair: "short", hairColor: "#2a1d16", tie: "#c9a23c" },
+  trader: { head: "bean", tilt: -3, coat: "#f3efe8", pants: "#2a2c31", shape: "barrel", hat: null, hair: "swoop", hairColor: "#b0832c", vest: "#2a3a5a" },
+  official: { head: "square", tilt: 0, coat: "#3b3f46", coat2: "#f3efe8", pants: "#2a2c31", shape: "bell", hat: null, hair: "short", hairColor: "#9a9aa2", tie: "#8a1d1d", glasses: true },
+  investor_young: { head: "egg", tilt: 4, coat: "#1f4a3a", coat2: "#f3efe8", pants: "#23262c", shape: "barrel", hat: "cap", hatColor: "#111", beard: true, hairColor: "#3a2a20" },
+  resident: { head: "bean", tilt: -2, coat: "#8a5a2a", pants: "#3e4f8a", shape: "barrel", hat: "cap", hatColor: "#a33a2a", beard: true, hairColor: "#5a4a40" },
   victim: { head: "egg", tilt: -4, coat: "#8f9aa6", coat2: "#F1E6D0", pants: "#4a505a", shape: "barrel", hat: null },
 };
 export const PRESET_NAMES = Object.keys(PRESETS);

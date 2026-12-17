@@ -5,14 +5,16 @@ import * as THREE from "three";
 import { AbsoluteFill, continueRender, delayRender, useCurrentFrame, staticFile, type CalculateMetadataFunction } from "remotion";
 import { ThreeCanvas } from "@remotion/three";
 import { useThree } from "@react-three/fiber";
-import { Room, DESK, CHALK, BANNER, type Signs } from "./set";
+import { type Signs } from "./set";
+import { buildSet, type SetDef } from "./sets";
+import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
 import { paint, W as CW, H as CH, FEET_Y, type Style, type Pose } from "./draw";
 import { poseAt, type Key } from "./motion";
 import { styleFor, type CastSpec } from "./cast";
 
 export type Actor = { id: string; mark: string; acting: string; target?: string };
 export type Shot = { type: "wide" | "hero" | "two" | "desk" | "board" | "banner"; a?: string; b?: string };
-export type Scene = { start: number; end: number; shot: Shot; actors: Actor[]; signs?: Signs; beats?: { hit?: number; shock?: number } };
+export type Scene = { start: number; end: number; set?: string; shot: Shot; actors: Actor[]; signs?: Signs; beats?: { hit?: number; shock?: number } };
 export type Timeline = { fps: number; frames: number; width: number; height: number; cast: Record<string, CastSpec>; scenes: Scene[] };
 
 export const calcMeta: CalculateMetadataFunction<Timeline> = ({ props }) => ({ durationInFrames: Math.max(1, props.frames), fps: props.fps || 30, width: props.width || 1920, height: props.height || 1080 });
@@ -23,11 +25,8 @@ const V = (x: number, y: number, z: number) => new THREE.Vector3(x, y, z);
 const L = (a: THREE.Vector3, b: THREE.Vector3, t: number) => a.clone().lerp(b, t);
 
 // ---------- marks (metres, floor plane) ----------
-export const MARKS: Record<string, [number, number]> = {
-  banner: [-1.55, -2.75], desk_front: [-0.45, -0.5], desk_back: [DESK.x + 0.25, DESK.z - 0.75], board: [3.45, -1.75],
-  center: [0.9, 0.5], left: [-2.4, -0.6], right: [2.4, -0.2], door: [-4.2, 1.6], window: [3.3, -2.7], safe: [-3.2, -2.4],
-};
-const markPos = (m: string, k: number) => { const p = MARKS[m] ?? MARKS.center; return V(p[0] + [0, 0.6, -0.6, 1.2][k % 4], 0, p[1] + (k > 0 ? 0.25 : 0)); };
+let MARKS: Record<string, [number, number]> = {};
+const markPos = (m: string, k: number) => { const p = MARKS[m] ?? MARKS.center ?? [0, 0]; return V(p[0] + [0, 0.6, -0.6, 1.2][k % 4], 0, p[1] + (k > 0 ? 0.25 : 0)); };
 
 // ---------- acting presets: keys relative to the scene (a = start, n = length) ----------
 const BASE: Pose = { lean: 0, bodyX: 0, bodyY: 0, sq: 0, headRot: 0, headDX: 0, headDY: 0, armL: [-70, 230], armR: [70, 230], footL: -75, footR: 75, face: { eyes: "rest", mouth: "leaf" }, sweat: 0, steam: 0, rage: 0, pop: 0, bag: 0 };
@@ -76,24 +75,24 @@ class Card {
 }
 
 // ---------- camera ----------
-const FRONT = V(0.6, 0, 3.0);
-function heroCam(p: THREE.Vector3, k: number, side: number): { pos: THREE.Vector3; look: THREE.Vector3 } {
-  const dir = FRONT.clone().sub(p).setY(0).normalize(), lat = V(-dir.z, 0, dir.x).multiplyScalar(side * 0.5);
+const VV = (v: [number, number, number]) => V(v[0], v[1], v[2]);
+function heroCam(p: THREE.Vector3, k: number, side: number, front: THREE.Vector3): { pos: THREE.Vector3; look: THREE.Vector3 } {
+  const dir = front.clone().sub(p).setY(0).normalize(), lat = V(-dir.z, 0, dir.x).multiplyScalar(side * 0.5);
   const dist = 2.9 - 0.5 * k, pos = p.clone().add(dir.multiplyScalar(dist)).add(lat); pos.y = 1.35 + 0.05 * side;
-  pos.z = Math.min(pos.z, 3.6); pos.x = Math.max(-4.5, Math.min(4.5, pos.x)); return { pos, look: p.clone().setY(1.3) };
+  return { pos, look: p.clone().setY(1.3) };
 }
-const WIDES = [[V(2.9, 1.55, 2.6), V(1.9, 1.5, 1.3), V(-0.3, 1.2, -1.9), V(0.6, 1.3, -2.2)], [V(-3.3, 1.3, 2.4), V(-2.2, 1.45, 1.2), V(0.4, 1.1, -2.2), V(-0.4, 1.2, -2.4)], [V(0.4, 2.1, 3.4), V(0.6, 1.8, 2.4), V(0.2, 0.9, -2), V(0.3, 1.0, -2.3)]];
 type Cam = { pos: THREE.Vector3; look: THREE.Vector3; fov: number };
-function shotCam(shot: Shot, k: number, var_: number, pos: Record<string, THREE.Vector3>): Cam {
-  const side = var_ % 2 ? -1 : 1;
+function shotCam(set: SetDef, shot: Shot, k: number, var_: number, pos: Record<string, THREE.Vector3>): Cam {
+  const side = var_ % 2 ? -1 : 1, C = set.cams, w0 = C.wides[0], front = VV(w0[1]).setY(0);
+  const fixed = (c: { a: [number, number, number]; b: [number, number, number]; look: [number, number, number]; fov: number }) => ({ pos: L(VV(c.a).add(V(0.12 * side, 0, 0)), VV(c.b), k), look: VV(c.look), fov: c.fov });
   switch (shot.type) {
-    case "hero": { const p = pos[shot.a ?? ""] ?? V(0.5, 0, -1); const h = heroCam(p, k, side); return { ...h, fov: 50 }; }
-    case "two": { const a = pos[shot.a ?? ""] ?? V(0, 0, -1), b = pos[shot.b ?? ""] ?? a.clone().add(V(1, 0, 0)); const m = a.clone().add(b).multiplyScalar(0.5), d = a.distanceTo(b);
-      const dir = FRONT.clone().sub(m).setY(0).normalize(); const p2 = m.clone().add(dir.multiplyScalar(2.2 + d * 0.9 - 0.4 * k)); p2.y = 1.4; p2.x += side * 0.4; p2.z = Math.min(p2.z, 3.6); return { pos: p2, look: m.setY(1.15), fov: 54 }; }
-    case "desk": return { pos: L(V(DESK.x - 0.05 + 0.15 * side, 1.55, DESK.z + 0.75), V(DESK.x + 0.1, 1.4, DESK.z + 0.6), k), look: V(DESK.x + 0.05, 0.88, DESK.z + 0.08), fov: 46 };
-    case "board": return { pos: L(V(1.35 + 0.2 * side, 1.45, -0.4), V(1.7, 1.45, -0.95), k), look: V(CHALK.x, 1.45, CHALK.z), fov: 48 };
-    case "banner": return { pos: L(V(-1.2 + 0.4 * side, 1.5, -0.6), V(-1.5, 1.6, -1.3), k), look: V(BANNER.x, BANNER.y - 0.15, BANNER.z), fov: 50 };
-    default: { const w = WIDES[var_ % WIDES.length]; return { pos: L(w[0], w[1], k), look: L(w[2], w[3], k), fov: 56 }; }
+    case "hero": { const p = pos[shot.a ?? ""] ?? V(0, 0, 0); return { ...heroCam(p, k, side, front), fov: 50 }; }
+    case "two": { const a = pos[shot.a ?? ""] ?? V(0, 0, 0), b = pos[shot.b ?? ""] ?? a.clone().add(V(1, 0, 0)); const m = a.clone().add(b).multiplyScalar(0.5), d = a.distanceTo(b);
+      const dir = front.clone().sub(m).setY(0).normalize(); const p2 = m.clone().add(dir.multiplyScalar(2.4 + d * 0.9 - 0.4 * k)); p2.y = 1.4; p2.x += side * 0.4; return { pos: p2, look: m.setY(1.15), fov: 54 }; }
+    case "desk": return fixed(C.desk);
+    case "board": return fixed(C.board);
+    case "banner": return fixed(C.banner);
+    default: { const w = C.wides[var_ % C.wides.length]; return { pos: L(VV(w[0]), VV(w[1]), k), look: L(VV(w[2]), VV(w[3]), k), fov: 56 }; }
   }
 }
 /** inside a long scene: a new set-up every ~3 s, alternating the planned shot with a wide or a hero of another actor */
@@ -109,17 +108,26 @@ function setupAt(sc: Scene, f: number, idx: number): { shot: Shot; a: number; b:
 const Inner: React.FC<{ tl: Timeline }> = ({ tl }) => {
   const f = useCurrentFrame();
   const { camera, scene, gl } = useThree(), cam = camera as THREE.PerspectiveCamera;
-  const room = useMemo(() => new Room(gl, scene), [gl, scene]);
-  const cards = useMemo(() => Object.fromEntries(Object.entries(tl.cast).map(([id, c]) => [id, new Card(room.root, styleFor(c))])), [room, tl]);
+  const world = useMemo(() => {
+    gl.toneMapping = THREE.ACESFilmicToneMapping; gl.toneMappingExposure = 0.92; gl.shadowMap.enabled = true; gl.shadowMap.type = THREE.PCFSoftShadowMap;
+    const pm = new THREE.PMREMGenerator(gl); scene.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture; scene.environmentIntensity = 0.2; pm.dispose();
+    const g = new THREE.Group(); return { g, sets: {} as Record<string, SetDef> };
+  }, [gl, scene]);
+  const cards = useMemo(() => Object.fromEntries(Object.entries(tl.cast).map(([id, c]) => [id, new Card(world.g, styleFor(c))])), [world, tl]);
   const si = Math.max(0, tl.scenes.findIndex((s) => f >= s.start && f < s.end)), sc = tl.scenes[si] ?? tl.scenes[tl.scenes.length - 1];
-  room.setSigns(sc.signs ?? {}); room.flicker(f); room.bagOnDesk.visible = false;
+  const setName = sc.set || "ledger";
+  if (!world.sets[setName]) { world.sets[setName] = buildSet(setName, gl, scene); world.g.add(world.sets[setName].root); }
+  const room = world.sets[setName];
+  Object.values(world.sets).forEach((s2) => (s2.root.visible = s2 === room));
+  scene.background = new THREE.Color(room.bg); MARKS = room.marks;
+  room.setSigns(sc.signs ?? {}); room.flicker(f);
   const n = sc.end - sc.start;
   // actor positions (walk_in / sneak_out move between the door and the mark)
   const pos: Record<string, THREE.Vector3> = {};
   sc.actors.forEach((ac, i) => { const m = markPos(ac.mark, sc.actors.slice(0, i).filter((x) => x.mark === ac.mark).length), door = V(MARKS.door[0], 0, MARKS.door[1]);
     pos[ac.id] = ac.acting === "walk_in" ? L(door, m, seg(f, sc.start, sc.start + n * 0.5)) : ac.acting === "sneak_out" ? L(m, door, seg(f, sc.start + n * 0.25, sc.end)) : m; });
   // camera
-  const su = setupAt(sc, f, si), c = shotCam(su.shot, seg(f, su.a, su.b + 2), su.var_, pos);
+  const su = setupAt(sc, f, si), c = shotCam(room, su.shot, seg(f, su.a, su.b + 2), su.var_, pos);
   const shockF = sc.actors.some((x) => x.acting === "shock") ? shockAt(sc.start, n) : -1, punch = shockF >= 0 && f >= shockF ? 1 + 0.2 * Math.exp(-(f - shockF) / 9) : 1;
   const hitF = sc.actors.some((x) => x.acting === "slam") ? hitAt(sc.start, n) : -1, j = hitF >= 0 && f >= hitF && f < hitF + 4 ? [0.03, -0.025, 0.02, -0.01][f - hitF] : 0;
   cam.position.copy(c.pos).add(V(j, -j, 0)); cam.up.set(0, 1, 0); cam.lookAt(c.look);
@@ -131,7 +139,7 @@ const Inner: React.FC<{ tl: Timeline }> = ({ tl }) => {
     if (p.rage! > 0.5) p.steam = (f % 24) / 24;
     const moving = ac.acting === "walk_in" ? f < sc.start + n * 0.5 : ac.acting === "sneak_out" ? f > sc.start + n * 0.25 : false; if (moving) p.bodyY += 10 * Math.abs(Math.sin(f * 0.45));
     const flip = pos[ac.id].x > 0.6; cd.draw(p, pos[ac.id], cam, flip); });
-  return <primitive object={room.root} dispose={null} />;
+  return <primitive object={world.g} dispose={null} />;
 };
 
 const useFonts = () => {
