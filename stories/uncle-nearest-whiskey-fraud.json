@@ -1,0 +1,214 @@
+{
+ "title": "Uncle Nearest: The Barrels That Never Paid",
+ "topic": "Uncle Nearest whiskey fraud",
+ "minutes": 0.33,
+ "description": "Uncle Nearest was sold as the best-selling Black-founded whiskey brand ever. On December 7, 2026, federal prosecutors in Manhattan unsealed an indictment alleging its founders inflated the books for years. This video covers the allegations and where the money allegedly went. These are allegations only. No one has been convicted, and Fawn Weaver says through her attorney that she is not guilty.\n\nThe story starts with one strange deal. The SEC alleges a 21,000-barrel sale worth $37.8 million went to a company that did not exist and paid nothing. Prosecutors allege the founders made up revenue to hit promised \"triple digit\" growth, and that they raised more than $250 million from investors and lenders. Meanwhile the company defaulted on its primary lender and went into receivership.\n\nFollow the money: investors and lenders put in the cash, the books allegedly said the business was booming, and the company now carries roughly $129 million in acknowledged debt. Prosecutors also allege investor funds were diverted for personal expenses.\n\nSources: U.S. Attorney's Office SDNY press release (Dec 7, 2026); CNBC (Dec 7, 2026); CBS Texas (Dec 2026); Dallas Morning News (Dec 2026); Just Drinks via Yahoo Finance (Aug 2025); Moore County Observer (Nov 2026); Farm Credit Mid-America v. Uncle Nearest, 4:25-cv-00038 (E.D. Tenn.), docket and May 2026 order; Business Model Analyst (Dec 2026).",
+ "cast": {
+  "host": {
+   "preset": "bookkeeper",
+   "name": "The Bookkeeper"
+  },
+  "agent": {
+   "preset": "agent",
+   "name": "SEC Investigator",
+   "coat": "#2f4f6f"
+  },
+  "prosecutor": {
+   "preset": "prosecutor",
+   "name": "Prosecutor"
+  },
+  "founder": {
+   "preset": "founder",
+   "name": "Founder (denies charges)",
+   "coat": "#7a3b2e"
+  },
+  "banker": {
+   "preset": "banker",
+   "name": "The Lender"
+  },
+  "salesman": {
+   "preset": "salesman",
+   "name": "The Buyer?",
+   "coat": "#888888"
+  }
+ },
+ "scenes": [
+  {
+   "line": "Twenty-one thousand barrels, eighteen hundred dollars each. Thirty-seven point eight million total.",
+   "shot": {
+    "type": "desk",
+    "a": "host"
+   },
+   "actors": [
+    {
+     "id": "host",
+     "mark": "desk_front",
+     "acting": "count"
+    }
+   ],
+   "signs": {
+    "ledger": {
+     "rows": [
+      [
+       "Barrels",
+       "21,000"
+      ],
+      [
+       "Price each",
+       "$1,800"
+      ]
+     ],
+     "label": "ALLEGED DEAL:",
+     "big": "$37.8M"
+    }
+   }
+  },
+  {
+   "line": "The buyer, the SEC alleges, didn't exist and paid nothing.",
+   "shot": {
+    "type": "banner",
+    "a": "agent"
+   },
+   "actors": [
+    {
+     "id": "agent",
+     "mark": "banner",
+     "acting": "point"
+    },
+    {
+     "id": "host",
+     "mark": "left",
+     "acting": "shock"
+    }
+   ],
+   "signs": {
+    "banner": {
+     "top": "SEC ALLEGES",
+     "big": "$0 PAID",
+     "bottom": "BUYER DID NOT EXIST"
+    }
+   }
+  },
+  {
+   "line": "Prosecutors say the books were fudged from 2018, chasing triple-digit growth.",
+   "shot": {
+    "type": "board",
+    "a": "prosecutor"
+   },
+   "actors": [
+    {
+     "id": "prosecutor",
+     "mark": "board",
+     "acting": "point"
+    },
+    {
+     "id": "host",
+     "mark": "left",
+     "acting": "read"
+    }
+   ],
+   "signs": {
+    "chalk": [
+     "2018: books allegedly fudged",
+     "Goal: triple-digit growth",
+     "Status: allegations only",
+     "Who believed the numbers?"
+    ]
+   }
+  },
+  {
+   "line": "They say it raised over two hundred fifty million from investors and lenders.",
+   "shot": {
+    "type": "banner",
+    "a": "prosecutor"
+   },
+   "actors": [
+    {
+     "id": "prosecutor",
+     "mark": "banner",
+     "acting": "slam"
+    },
+    {
+     "id": "banker",
+     "mark": "right",
+     "acting": "sweat"
+    }
+   ],
+   "signs": {
+    "banner": {
+     "top": "PROSECUTORS ALLEGE",
+     "big": "$250M+",
+     "bottom": "FROM INVESTORS AND LENDERS"
+    }
+   }
+  },
+  {
+   "line": "Fawn Weaver denies the allegations. Nobody has been convicted.",
+   "shot": {
+    "type": "hero",
+    "a": "founder"
+   },
+   "actors": [
+    {
+     "id": "founder",
+     "mark": "center",
+     "acting": "stare"
+    }
+   ]
+  },
+  {
+   "line": "The company now owes its lender nearly one hundred twenty-nine million.",
+   "shot": {
+    "type": "desk",
+    "a": "host",
+    "b": "banker"
+   },
+   "actors": [
+    {
+     "id": "host",
+     "mark": "desk_front",
+     "acting": "count"
+    },
+    {
+     "id": "banker",
+     "mark": "desk_back",
+     "acting": "stare"
+    }
+   ],
+   "signs": {
+    "ledger": {
+     "rows": [
+      [
+       "Debt acknowledged",
+       "~$129M"
+      ],
+      [
+       "Buyer paid (SEC)",
+       "$0"
+      ]
+     ],
+     "label": "OWED:",
+     "big": "$129M"
+    }
+   }
+  },
+  {
+   "line": "The whiskey was real. The customer, allegedly, wasn't.",
+   "shot": {
+    "type": "wide"
+   },
+   "actors": [
+    {
+     "id": "host",
+     "mark": "center",
+     "acting": "talk"
+    },
+    {
+     "id": "salesman",
+     "mark": "door",
+     "acting": "sneak_out"
+    }
+   ]
+  }
+ ]
+}
