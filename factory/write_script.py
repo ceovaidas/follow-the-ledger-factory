@@ -22,7 +22,7 @@ outline = ask_json(BIBLE + "\nReturn JSON only.", f"""Research and outline a {mi
 JSON: {{"title": "4-7 word title, object + tension", "description": "YouTube description, 3 short paragraphs + sources list",
 "facts": [{{"claim": "...", "source": "publication/court doc + date", "confidence": "high|medium|low"}}],
 "hooks": ["three hook lines under 20 words"], "chapters": [{{"name": "...", "beats": ["..."], "money": "where the money went"}}]}}
-Use {max(3, int(minutes * 1.2))} chapters. Mark anything you are not sure of as low confidence.""", max_tokens=12000, search=True)
+Use {1 if minutes < 1 else max(3, int(minutes * 1.2))} chapter(s). Mark anything you are not sure of as low confidence.""", max_tokens=12000, search=True)
 
 facts_ok = [f for f in outline.get("facts", []) if f.get("confidence") != "low"]
 SCENE_RULES = f"""Turn narration into SCENES for a 3D cartoon set: one counting room with marks
