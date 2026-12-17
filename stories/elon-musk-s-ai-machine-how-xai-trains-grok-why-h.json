@@ -1,0 +1,3670 @@
+{
+ "title": "Musk's $25 Billion Chip Factory Gamble",
+ "topic": "Elon Musk's AI machine: how xAI trains Grok, why he bought X for its data, and why he is building his own chip factory",
+ "minutes": 15.0,
+ "description": "Elon Musk's AI company could not get enough Nvidia chips, so it built its own supercomputer in a former Memphis appliance factory. It also took in Twitter's data and is now promising a chip factory called Terafab. This video follows the money through each layer of that stack: data, compute, power and silicon.\n\nWe use reported figures and label the estimates. Where the story involves lawsuits, pollution complaints or company promises, we present them as allegations and plans, not as proven facts. Terafab is still being built, so everything about its chips, costs and dates is a target, not a result.\n\nThe chapters cover Colossus in Memphis, the $44B Twitter purchase and its markdown, the all-stock deal that put X inside xAI, SpaceX absorbing xAI, and the question of whether a fab can be built as fast as a data center. Information is current to December 17, 2026.\n\nSOURCES: CNBC (Mar 23, 2026, Terafab); Automotive World (Mar 2026 and Dec 3, 2026, Terafab cost and delays); EE Times (Apr 2026, Intel and Terafab); Wikipedia 'Terafab' (Texas governor's office figures, Aug 2026); Electrek (Mar 22, 2026); Bloomberg (Feb 2, 2026, SpaceX-xAI); Yahoo Finance/DCD (Feb 3, 2026); SiliconANGLE, NBC News, Entrepreneur (Mar 28-29, 2025, xAI-X deal); Wall Street Skinny (2025, deal math); Supermicro Colossus tour; R&D World (Colossus and Grok 3); Southern Environmental Law Center timeline; CNBC (Apr 10, 2025, turbines); TechCrunch (2025, SELC notice); Inside Climate News (Jul 17, 2025); DCD (Feb 17, 2026, Apr 2026, lawsuits); Gizmodo (Dec 2026); TechRadar (2023, X privacy policy); Morningstar (2026, SpaceX S-1 and xAI financials).",
+ "cast": {
+  "host": {
+   "preset": "bookkeeper",
+   "name": "The Bookkeeper"
+  },
+  "engineer": {
+   "preset": "engineer",
+   "name": "Colossus Engineer",
+   "coat": "#2f5d8a"
+  },
+  "worker": {
+   "preset": "worker",
+   "name": "Rack Technician",
+   "coat": "#c9822b"
+  },
+  "billionaire": {
+   "preset": "tech_billionaire",
+   "name": "The Founder"
+  },
+  "fund": {
+   "preset": "banker",
+   "name": "Fund Manager",
+   "coat": "#3b3b4f"
+  },
+  "analyst": {
+   "preset": "analyst",
+   "name": "Chip Analyst",
+   "coat": "#6b4e71"
+  },
+  "cleanroom": {
+   "preset": "cleanroom",
+   "name": "Fab Technician"
+  },
+  "reporter": {
+   "preset": "reporter",
+   "name": "Reporter",
+   "coat": "#8a3b3b"
+  }
+ },
+ "scenes": [
+  {
+   "line": "One flipped transistor can wreck a training run spread across 100,000 GPUs. That is how xAI's own engineers describe it.",
+   "set": "datacenter",
+   "shot": {
+    "type": "wide"
+   },
+   "actors": [
+    {
+     "id": "engineer",
+     "mark": "center",
+     "acting": "stare"
+    },
+    {
+     "id": "worker",
+     "mark": "left",
+     "acting": "idle"
+    }
+   ],
+   "signs": {
+    "banner": {
+     "top": "ONE FLIPPED TRANSISTOR",
+     "big": "100,000",
+     "bottom": "GPUs, ONE RUN"
+    },
+    "chalk": [
+     "1 BIT FLIPS",
+     "RUN GOES WRONG"
+    ]
+   }
+  },
+  {
+   "line": "The cause can be a cosmic ray, a particle from space that flips one bit inside a chip. Engineers also fought mismatched firmware and tangled cables.",
+   "set": "datacenter",
+   "shot": {
+    "type": "hero",
+    "a": "engineer"
+   },
+   "actors": [
+    {
+     "id": "engineer",
+     "mark": "center",
+     "acting": "sweat"
+    }
+   ],
+   "signs": {
+    "chalk": [
+     "COSMIC RAYS",
+     "BAD FIRMWARE",
+     "TANGLED CABLES"
+    ]
+   }
+  },
+  {
+   "line": "This is Colossus, built in a former Electrolux factory in South Memphis. Each rack holds 64 H100 GPUs. The first cluster was four halls of about 25,000 each.",
+   "set": "datacenter",
+   "shot": {
+    "type": "board",
+    "a": "engineer"
+   },
+   "actors": [
+    {
+     "id": "engineer",
+     "mark": "board",
+     "acting": "point"
+    },
+    {
+     "id": "worker",
+     "mark": "right",
+     "acting": "read"
+    }
+   ],
+   "signs": {
+    "chalk": [
+     "64 GPUs PER RACK",
+     "4 HALLS",
+     "25,000 EACH",
+     "HOW MANY TOTAL?"
+    ]
+   }
+  },
+  {
+   "line": "xAI and Nvidia say the first cluster was built in 122 days. It was reportedly doubled to 200,000 GPUs in 92 more. Those timelines come from the companies.",
+   "set": "datacenter",
+   "shot": {
+    "type": "banner",
+    "a": "reporter"
+   },
+   "actors": [
+    {
+     "id": "reporter",
+     "mark": "front",
+     "acting": "read"
+    },
+    {
+     "id": "engineer",
+     "mark": "right",
+     "acting": "talk"
+    }
+   ],
+   "signs": {
+    "banner": {
+     "top": "NEXT: 200,000 GPUs",
+     "big": "122 DAYS",
+     "bottom": "+92 DAYS LATER"
+    }
+   }
+  },
+  {
+   "line": "At about $25,000 to $40,000 per H100, our arithmetic puts the chips alone at $2.5 billion to $4 billion. For the first cluster only.",
+   "set": "datacenter",
+   "shot": {
+    "type": "desk",
+    "a": "host"
+   },
+   "actors": [
+    {
+     "id": "host",
+     "mark": "desk_front",
+     "acting": "count"
+    },
+    {
+     "id": "analyst",
+     "mark": "desk_back",
+     "acting": "read"
+    }
+   ],
+   "signs": {
+    "ledger": {
+     "rows": [
+      [
+       "Per H100",
+       "$25-40K"
+      ],
+      [
+       "100K chips",
+       "$2.5-4B"
+      ]
+     ],
+     "label": "CHIPS ALONE:",
+     "big": "$2.5-4B"
+    }
+   }
+  },
+  {
+   "line": "Now rewind. In October 2022, Musk paid $44 billion for Twitter. Fidelity's markdown later implied a value near $9.4 billion.",
+   "set": "boardroom",
+   "shot": {
+    "type": "wide"
+   },
+   "actors": [
+    {
+     "id": "billionaire",
+     "mark": "center",
+     "acting": "stare"
+    },
+    {
+     "id": "fund",
+     "mark": "right",
+     "acting": "shock"
+    }
+   ],
+   "signs": {
+    "banner": {
+     "top": "OCTOBER 2022",
+     "big": "$44B",
+     "bottom": "THE PURCHASE"
+    },
+    "chalk": [
+     "PAID: $44B",
+     "IMPLIED: $9.4B",
+     "WORTH IT?"
+    ]
+   }
+  },
+  {
+   "line": "In March 2025, xAI bought X in an all-stock deal. Musk said it combined data, models, compute, distribution and talent.",
+   "set": "boardroom",
+   "shot": {
+    "type": "banner",
+    "a": "billionaire"
+   },
+   "actors": [
+    {
+     "id": "billionaire",
+     "mark": "center",
+     "acting": "talk"
+    },
+    {
+     "id": "fund",
+     "mark": "left",
+     "acting": "read"
+    }
+   ],
+   "signs": {
+    "banner": {
+     "top": "MARCH 2025",
+     "big": "ALL STOCK",
+     "bottom": "xAI BUYS X"
+    }
+   }
+  },
+  {
+   "line": "So where does Grok learn? Public posts and Grok chats are shared with xAI by default, X's help pages say, with an opt-out outside the EU.",
+   "set": "boardroom",
+   "shot": {
+    "type": "board",
+    "a": "reporter"
+   },
+   "actors": [
+    {
+     "id": "reporter",
+     "mark": "board",
+     "acting": "point"
+    },
+    {
+     "id": "host",
+     "mark": "left",
+     "acting": "stare"
+    }
+   ],
+   "signs": {
+    "chalk": [
+     "PUBLIC POSTS",
+     "GROK CHATS",
+     "SHARED BY DEFAULT",
+     "OPT OUT?"
+    ]
+   }
+  },
+  {
+   "line": "Last, the chips themselves. In March 2026, Musk unveiled Terafab, a chip factory venture with a reported cost of $20 to $25 billion.",
+   "set": "fab",
+   "shot": {
+    "type": "wide"
+   },
+   "actors": [
+    {
+     "id": "cleanroom",
+     "mark": "left",
+     "acting": "idle"
+    },
+    {
+     "id": "billionaire",
+     "mark": "center",
+     "acting": "walk_in"
+    }
+   ],
+   "signs": {
+    "banner": {
+     "top": "TERAFAB",
+     "big": "$20-25B",
+     "bottom": "REPORTED COST"
+    }
+   }
+  },
+  {
+   "line": "His reason, in his words: \"We either build the Terafab or we don't have the chips.\"",
+   "set": "fab",
+   "shot": {
+    "type": "hero",
+    "a": "billionaire"
+   },
+   "actors": [
+    {
+     "id": "billionaire",
+     "mark": "center",
+     "acting": "talk"
+    }
+   ],
+   "signs": {
+    "chalk": [
+     "BUILD TERAFAB",
+     "OR",
+     "NO CHIPS"
+    ]
+   }
+  },
+  {
+   "line": "But the factory is mostly a plan. Delivery of its first chipmaking scanner has reportedly slipped to early 2027, and some who watch fabs for a living are doubtful.",
+   "set": "fab",
+   "shot": {
+    "type": "banner",
+    "a": "analyst"
+   },
+   "actors": [
+    {
+     "id": "analyst",
+     "mark": "front",
+     "acting": "shrug"
+    },
+    {
+     "id": "cleanroom",
+     "mark": "right",
+     "acting": "stare"
+    }
+   ],
+   "signs": {
+    "banner": {
+     "top": "FIRST SCANNER",
+     "big": "EARLY 2027",
+     "bottom": "DELIVERY SLIPS"
+    }
+   }
+  },
+  {
+   "line": "So follow the money. A $44 billion network, billions in chips, and a factory priced at up to $25 billion. Every link has a price tag.",
+   "set": "ledger",
+   "shot": {
+    "type": "wide"
+   },
+   "actors": [
+    {
+     "id": "host",
+     "mark": "desk_front",
+     "acting": "talk"
+    }
+   ],
+   "signs": {
+    "banner": {
+     "top": "FOLLOW THE LEDGER",
+     "big": "$25B",
+     "bottom": "THE FACTORY PLAN"
+    },
+    "ledger": {
+     "rows": [
+      [
+       "Twitter deal",
+       "$44B"
+      ],
+      [
+       "First chips",
+       "$2.5-4B"
+      ],
+      [
+       "Terafab",
+       "$20-25B"
+      ]
+     ],
+     "label": "THE CHAIN:",
+     "big": "$25B"
+    }
+   }
+  },
+  {
+   "line": "AI needs four things. Data, compute, power and chips. Musk's companies are now trying to own all four.",
+   "set": "boardroom",
+   "shot": {
+    "type": "wide",
+    "a": "host",
+    "b": "billionaire"
+   },
+   "actors": [
+    {
+     "id": "billionaire",
+     "mark": "center",
+     "acting": "stare"
+    },
+    {
+     "id": "host",
+     "mark": "left",
+     "acting": "talk"
+    }
+   ],
+   "signs": {
+    "banner": {
+     "top": "AI NEEDS",
+     "big": "4",
+     "bottom": "LAYERS"
+    },
+    "chalk": [
+     "DATA",
+     "COMPUTE",
+     "POWER",
+     "CHIPS"
+    ]
+   }
+  },
+  {
+   "line": "Start with the chips. Musk says he needs far more chips than suppliers can provide. Waiting was not an option.",
+   "set": "boardroom",
+   "shot": {
+    "type": "hero",
+    "a": "analyst"
+   },
+   "actors": [
+    {
+     "id": "analyst",
+     "mark": "desk_back",
+     "acting": "read"
+    }
+   ],
+   "signs": {
+    "chalk": [
+     "GPUS: SOLD OUT",
+     "LONG WAITLIST",
+     "WAIT OR BUILD?"
+    ]
+   }
+  },
+  {
+   "line": "Musk says: \"we either build the Terafab or we don't have the chips.\" Yet he keeps buying from suppliers like TSMC, Samsung and Micron.",
+   "set": "boardroom",
+   "shot": {
+    "type": "two",
+    "a": "billionaire",
+    "b": "analyst"
+   },
+   "actors": [
+    {
+     "id": "billionaire",
+     "mark": "left",
+     "acting": "point"
+    },
+    {
+     "id": "analyst",
+     "mark": "right",
+     "acting": "shrug"
+    }
+   ],
+   "signs": {
+    "chalk": [
+     "TSMC",
+     "SAMSUNG",
+     "MICRON",
+     "TOO SLOW?"
+    ]
+   }
+  },
+  {
+   "line": "So the plan is a stack, in four layers. Remember the order: data, compute, power, chips.",
+   "set": "boardroom",
+   "shot": {
+    "type": "board",
+    "a": "host"
+   },
+   "actors": [
+    {
+     "id": "host",
+     "mark": "right",
+     "acting": "point"
+    },
+    {
+     "id": "fund",
+     "mark": "desk_front",
+     "acting": "stare"
+    }
+   ],
+   "signs": {
+    "chalk": [
+     "1 DATA: X",
+     "2 COMPUTE: COLOSSUS",
+     "3 POWER: TURBINES",
+     "4 CHIPS: TERAFAB"
+    ]
+   }
+  },
+  {
+   "line": "Layer one is data. X, the old Twitter, is a firehose of public posts.",
+   "set": "office",
+   "shot": {
+    "type": "wide",
+    "a": "reporter",
+    "b": "host"
+   },
+   "actors": [
+    {
+     "id": "reporter",
+     "mark": "desk_back",
+     "acting": "read"
+    },
+    {
+     "id": "host",
+     "mark": "left",
+     "acting": "stare"
+    }
+   ],
+   "signs": {
+    "banner": {
+     "top": "LAYER ONE",
+     "big": "DATA",
+     "bottom": "THE BIRD SITE"
+    }
+   }
+  },
+  {
+   "line": "Musk says it has more than 600 million monthly users. Fuel for training Grok.",
+   "set": "office",
+   "shot": {
+    "type": "banner",
+    "a": "reporter"
+   },
+   "actors": [
+    {
+     "id": "reporter",
+     "mark": "center",
+     "acting": "point"
+    }
+   ],
+   "signs": {
+    "banner": {
+     "top": "X USERS",
+     "big": "600M",
+     "bottom": "PER MUSK'S POST"
+    }
+   }
+  },
+  {
+   "line": "Layer two is compute. Colossus, built inside a former factory in Memphis, went up in months, not years.",
+   "set": "datacenter",
+   "shot": {
+    "type": "wide",
+    "a": "engineer",
+    "b": "worker"
+   },
+   "actors": [
+    {
+     "id": "engineer",
+     "mark": "center",
+     "acting": "stare"
+    },
+    {
+     "id": "worker",
+     "mark": "left",
+     "acting": "walk_in"
+    }
+   ],
+   "signs": {
+    "banner": {
+     "top": "LAYER TWO",
+     "big": "COMPUTE",
+     "bottom": "COLOSSUS"
+    }
+   }
+  },
+  {
+   "line": "It was reported to double from 100,000 to 200,000 GPUs. Each step multiplied the chip bill.",
+   "set": "datacenter",
+   "shot": {
+    "type": "board",
+    "a": "engineer"
+   },
+   "actors": [
+    {
+     "id": "engineer",
+     "mark": "right",
+     "acting": "read"
+    },
+    {
+     "id": "host",
+     "mark": "left",
+     "acting": "stare"
+    }
+   ],
+   "signs": {
+    "chalk": [
+     "100K GPUS",
+     "200K GPUS",
+     "CHIP BILL?"
+    ]
+   }
+  },
+  {
+   "line": "Layer three is power. It is the layer people forget, and the one regulators watch.",
+   "set": "warehouse",
+   "shot": {
+    "type": "wide",
+    "a": "worker",
+    "b": "engineer"
+   },
+   "actors": [
+    {
+     "id": "worker",
+     "mark": "left",
+     "acting": "talk"
+    },
+    {
+     "id": "engineer",
+     "mark": "center",
+     "acting": "sweat"
+    }
+   ],
+   "signs": {
+    "banner": {
+     "top": "LAYER THREE",
+     "big": "POWER",
+     "bottom": "TURBINES, BATTERIES"
+    }
+   }
+  },
+  {
+   "line": "Colossus is reported to draw about 250 megawatts, so xAI leaned on gas turbines.",
+   "set": "warehouse",
+   "shot": {
+    "type": "board",
+    "a": "worker"
+   },
+   "actors": [
+    {
+     "id": "worker",
+     "mark": "right",
+     "acting": "point"
+    }
+   ],
+   "signs": {
+    "chalk": [
+     "250 MW",
+     "GAS TURBINES",
+     "MEGAPACKS"
+    ]
+   }
+  },
+  {
+   "line": "Layer four is chips. Musk wants to stop depending on suppliers he publicly thanks.",
+   "set": "fab",
+   "shot": {
+    "type": "wide",
+    "a": "cleanroom",
+    "b": "analyst"
+   },
+   "actors": [
+    {
+     "id": "cleanroom",
+     "mark": "center",
+     "acting": "idle"
+    },
+    {
+     "id": "analyst",
+     "mark": "left",
+     "acting": "stare"
+    }
+   ],
+   "signs": {
+    "banner": {
+     "top": "LAYER FOUR",
+     "big": "CHIPS",
+     "bottom": "MAKE, NOT BUY"
+    }
+   }
+  },
+  {
+   "line": "Terafab carries a reported price of $20 to $25 billion. It is the attempt to make them himself.",
+   "set": "fab",
+   "shot": {
+    "type": "banner",
+    "a": "cleanroom"
+   },
+   "actors": [
+    {
+     "id": "cleanroom",
+     "mark": "front",
+     "acting": "present"
+    }
+   ],
+   "signs": {
+    "banner": {
+     "top": "TERAFAB",
+     "big": "$25B",
+     "bottom": "REPORTED, UP TO"
+    }
+   }
+  },
+  {
+   "line": "But the first layer came first. Musk bought it for $44 billion. Fidelity's markdown two years later implied a far lower value. The shortest supply chain is the one you own. It is rarely the cheapest.",
+   "set": "ledger",
+   "shot": {
+    "type": "wide",
+    "a": "host",
+    "b": "billionaire"
+   },
+   "actors": [
+    {
+     "id": "host",
+     "mark": "desk_back",
+     "acting": "talk"
+    },
+    {
+     "id": "billionaire",
+     "mark": "right",
+     "acting": "sweat"
+    }
+   ],
+   "signs": {
+    "banner": {
+     "top": "X PURCHASE",
+     "big": "$44B",
+     "bottom": "OCTOBER 2022"
+    }
+   }
+  },
+  {
+   "line": "Follow the money. In: investor funding, plus Musk's other companies. Out: every layer. X cost $44 billion, chips an estimated $5 to $8 billion, Terafab up to $25 billion.",
+   "set": "ledger",
+   "shot": {
+    "type": "desk",
+    "a": "host"
+   },
+   "actors": [
+    {
+     "id": "host",
+     "mark": "desk_back",
+     "acting": "read"
+    }
+   ],
+   "signs": {
+    "ledger": {
+     "rows": [
+      [
+       "X purchase",
+       "$44B"
+      ],
+      [
+       "Chips (est.)",
+       "$5-8B"
+      ],
+      [
+       "Terafab",
+       "$20-25B"
+      ]
+     ],
+     "label": "TERAFAB:",
+     "big": "$25B"
+    }
+   }
+  },
+  {
+   "line": "Every layer has a price tag. The stack is not finished, and the bill is still running.",
+   "set": "ledger",
+   "shot": {
+    "type": "banner",
+    "a": "host"
+   },
+   "actors": [
+    {
+     "id": "host",
+     "mark": "front",
+     "acting": "stare"
+    }
+   ],
+   "signs": {
+    "banner": {
+     "top": "ONE STACK",
+     "big": "4 BILLS",
+     "bottom": "STILL RUNNING"
+    }
+   }
+  },
+  {
+   "line": "So where does a stack like this actually begin? In South Memphis, in a former factory.",
+   "set": "warehouse",
+   "shot": {
+    "type": "wide"
+   },
+   "actors": [
+    {
+     "id": "reporter",
+     "mark": "front",
+     "acting": "stare"
+    },
+    {
+     "id": "worker",
+     "mark": "door",
+     "acting": "idle"
+    }
+   ],
+   "signs": {
+    "banner": {
+     "top": "Former appliance plant",
+     "big": "MEMPHIS",
+     "bottom": "Dusk"
+    }
+   }
+  },
+  {
+   "line": "It was a former Electrolux factory, built to make appliances.",
+   "set": "warehouse",
+   "shot": {
+    "type": "banner"
+   },
+   "actors": [
+    {
+     "id": "engineer",
+     "mark": "center",
+     "acting": "stare"
+    }
+   ],
+   "signs": {
+    "banner": {
+     "top": "Former Electrolux plant",
+     "big": "EMPTY",
+     "bottom": "2024"
+    }
+   }
+  },
+  {
+   "line": "xAI wanted speed. A shell that already stands means no foundations to pour and no walls to raise.",
+   "set": "warehouse",
+   "shot": {
+    "type": "two",
+    "a": "billionaire",
+    "b": "engineer"
+   },
+   "actors": [
+    {
+     "id": "billionaire",
+     "mark": "left",
+     "acting": "point"
+    },
+    {
+     "id": "engineer",
+     "mark": "right",
+     "acting": "talk"
+    }
+   ],
+   "signs": {
+    "chalk": [
+     "NO FOUNDATIONS",
+     "NO NEW WALLS",
+     "FASTER?"
+    ]
+   }
+  },
+  {
+   "line": "In this business, months are money. Every week a GPU sits in a crate, it earns nothing.",
+   "set": "warehouse",
+   "shot": {
+    "type": "hero",
+    "a": "worker"
+   },
+   "actors": [
+    {
+     "id": "worker",
+     "mark": "center",
+     "acting": "sweat"
+    }
+   ],
+   "signs": {}
+  },
+  {
+   "line": "Picking the place did not take long.",
+   "set": "boardroom",
+   "shot": {
+    "type": "wide"
+   },
+   "actors": [
+    {
+     "id": "billionaire",
+     "mark": "center",
+     "acting": "walk_in"
+    },
+    {
+     "id": "fund",
+     "mark": "left",
+     "acting": "stare"
+    }
+   ],
+   "signs": {}
+  },
+  {
+   "line": "The walls were already there. That was the whole appeal.",
+   "set": "boardroom",
+   "shot": {
+    "type": "board",
+    "a": "billionaire"
+   },
+   "actors": [
+    {
+     "id": "billionaire",
+     "mark": "right",
+     "acting": "point"
+    },
+    {
+     "id": "analyst",
+     "mark": "left",
+     "acting": "read"
+    }
+   ],
+   "signs": {
+    "chalk": [
+     "7-8 OTHER SITES",
+     "ABOUT 1 WEEK",
+     "MEMPHIS"
+    ]
+   }
+  },
+  {
+   "line": "The project was announced in 2024.",
+   "set": "boardroom",
+   "shot": {
+    "type": "banner"
+   },
+   "actors": [
+    {
+     "id": "billionaire",
+     "mark": "center",
+     "acting": "talk"
+    }
+   ],
+   "signs": {
+    "banner": {
+     "top": "Project announced",
+     "big": "JUNE 2024",
+     "bottom": "Memphis"
+    }
+   }
+  },
+  {
+   "line": "Now the build could begin.",
+   "set": "boardroom",
+   "shot": {
+    "type": "two",
+    "a": "reporter",
+    "b": "analyst"
+   },
+   "actors": [
+    {
+     "id": "reporter",
+     "mark": "left",
+     "acting": "read"
+    },
+    {
+     "id": "analyst",
+     "mark": "right",
+     "acting": "stare"
+    }
+   ],
+   "signs": {}
+  },
+  {
+   "line": "Then the clock started.",
+   "set": "datacenter",
+   "shot": {
+    "type": "wide"
+   },
+   "actors": [
+    {
+     "id": "engineer",
+     "mark": "center",
+     "acting": "walk_in"
+    },
+    {
+     "id": "worker",
+     "mark": "left",
+     "acting": "idle"
+    }
+   ],
+   "signs": {}
+  },
+  {
+   "line": "xAI and Nvidia say the first cluster of 100,000 GPUs went up in 122 days.",
+   "set": "datacenter",
+   "shot": {
+    "type": "banner"
+   },
+   "actors": [
+    {
+     "id": "engineer",
+     "mark": "center",
+     "acting": "present"
+    }
+   ],
+   "signs": {
+    "banner": {
+     "top": "First cluster",
+     "big": "122 DAYS",
+     "bottom": "100,000 GPUs"
+    }
+   }
+  },
+  {
+   "line": "That figure comes from the companies, not from an independent measurement. Treat it as a claim.",
+   "set": "datacenter",
+   "shot": {
+    "type": "hero",
+    "a": "reporter"
+   },
+   "actors": [
+    {
+     "id": "reporter",
+     "mark": "center",
+     "acting": "read"
+    }
+   ],
+   "signs": {}
+  },
+  {
+   "line": "A data center normally means design, permits, concrete, then a long wait. Here the walls already stood.",
+   "set": "datacenter",
+   "shot": {
+    "type": "two",
+    "a": "engineer",
+    "b": "worker"
+   },
+   "actors": [
+    {
+     "id": "engineer",
+     "mark": "left",
+     "acting": "talk"
+    },
+    {
+     "id": "worker",
+     "mark": "right",
+     "acting": "shrug"
+    }
+   ],
+   "signs": {}
+  },
+  {
+   "line": "Inside them, each liquid-cooled Supermicro rack holds 64 H100 GPUs. The first cluster was four halls of about 25,000 each.",
+   "set": "datacenter",
+   "shot": {
+    "type": "board",
+    "a": "engineer"
+   },
+   "actors": [
+    {
+     "id": "engineer",
+     "mark": "left",
+     "acting": "point"
+    }
+   ],
+   "signs": {
+    "chalk": [
+     "64 GPUs PER RACK",
+     "4 HALLS",
+     "25,000 EACH"
+    ]
+   }
+  },
+  {
+   "line": "Follow the money.",
+   "set": "ledger",
+   "shot": {
+    "type": "wide"
+   },
+   "actors": [
+    {
+     "id": "host",
+     "mark": "desk_back",
+     "acting": "talk"
+    }
+   ],
+   "signs": {
+    "banner": {
+     "top": "Where it went",
+     "big": "THE SHELL",
+     "bottom": "Reused"
+    }
+   }
+  },
+  {
+   "line": "The building saved time. The real spend was the Nvidia hardware inside it.",
+   "set": "ledger",
+   "shot": {
+    "type": "hero",
+    "a": "host"
+   },
+   "actors": [
+    {
+     "id": "host",
+     "mark": "center",
+     "acting": "point"
+    }
+   ],
+   "signs": {}
+  },
+  {
+   "line": "By our estimate, at $25,000 to $40,000 a chip, 100,000 GPUs cost $2.5 billion to $4 billion. Chips alone.",
+   "set": "ledger",
+   "shot": {
+    "type": "desk",
+    "a": "host"
+   },
+   "actors": [
+    {
+     "id": "host",
+     "mark": "desk_front",
+     "acting": "read"
+    }
+   ],
+   "signs": {
+    "ledger": {
+     "rows": [
+      [
+       "Per chip",
+       "$25-40K"
+      ],
+      [
+       "100K GPUs",
+       "$2.5-4B"
+      ]
+     ],
+     "label": "CHIPS ALONE:",
+     "big": "$2.5-4B"
+    }
+   }
+  },
+  {
+   "line": "But the shortcut had a catch. A hall like that needs enormous power, and the grid was not ready.",
+   "set": "warehouse",
+   "shot": {
+    "type": "wide"
+   },
+   "actors": [
+    {
+     "id": "worker",
+     "mark": "left",
+     "acting": "sweat"
+    },
+    {
+     "id": "engineer",
+     "mark": "right",
+     "acting": "stare"
+    }
+   ],
+   "signs": {}
+  },
+  {
+   "line": "So how do you power a building that big before the grid shows up?",
+   "set": "warehouse",
+   "shot": {
+    "type": "board",
+    "a": "engineer"
+   },
+   "actors": [
+    {
+     "id": "engineer",
+     "mark": "center",
+     "acting": "stare"
+    }
+   ],
+   "signs": {
+    "chalk": [
+     "HUGE BUILDING",
+     "GRID NOT READY",
+     "POWER?"
+    ]
+   }
+  },
+  {
+   "line": "Hold that thought. First, someone had to fill a former Electrolux factory in South Memphis with computers. It was online by autumn 2024.",
+   "set": "datacenter",
+   "shot": {
+    "type": "wide"
+   },
+   "actors": [
+    {
+     "id": "engineer",
+     "mark": "center",
+     "acting": "talk"
+    },
+    {
+     "id": "worker",
+     "mark": "door",
+     "acting": "walk_in"
+    }
+   ],
+   "signs": {
+    "banner": {
+     "top": "Former Electrolux plant",
+     "big": "MEMPHIS",
+     "bottom": "Online autumn 2024"
+    }
+   }
+  },
+  {
+   "line": "According to xAI and Nvidia, the first 100,000 H100 GPUs went in within 122 days. From an empty shell to a working supercomputer.",
+   "set": "datacenter",
+   "shot": {
+    "type": "banner",
+    "a": "engineer"
+   },
+   "actors": [
+    {
+     "id": "engineer",
+     "mark": "center",
+     "acting": "point"
+    },
+    {
+     "id": "worker",
+     "mark": "left",
+     "acting": "idle"
+    }
+   ],
+   "signs": {
+    "banner": {
+     "top": "100,000 H100 GPUs",
+     "big": "122 DAYS",
+     "bottom": "Reported by xAI, Nvidia"
+    }
+   }
+  },
+  {
+   "line": "But that clock is theirs, not an independent audit's.",
+   "set": "datacenter",
+   "shot": {
+    "type": "board"
+   },
+   "actors": [
+    {
+     "id": "reporter",
+     "mark": "left",
+     "acting": "stare"
+    },
+    {
+     "id": "analyst",
+     "mark": "right",
+     "acting": "shrug"
+    }
+   ],
+   "signs": {
+    "chalk": [
+     "FIRST RACK",
+     "19 DAYS",
+     "TRAINING",
+     "Who audited it?"
+    ]
+   }
+  },
+  {
+   "line": "Inside, four data halls held about 25,000 GPUs each. Liquid-cooled racks packed 64 GPUs apiece.",
+   "set": "datacenter",
+   "shot": {
+    "type": "desk",
+    "a": "engineer"
+   },
+   "actors": [
+    {
+     "id": "engineer",
+     "mark": "desk_back",
+     "acting": "read"
+    },
+    {
+     "id": "worker",
+     "mark": "left",
+     "acting": "idle"
+    }
+   ],
+   "signs": {
+    "ledger": {
+     "rows": [
+      [
+       "Data halls",
+       "4"
+      ],
+      [
+       "GPUs per hall",
+       "25,000"
+      ],
+      [
+       "GPUs per rack",
+       "64"
+      ]
+     ],
+     "label": "COLOSSUS:",
+     "big": "100,000"
+    }
+   }
+  },
+  {
+   "line": "Then it doubled. Ninety-two more days, and Colossus held 200,000 GPUs. xAI's stated goal is one million.",
+   "set": "datacenter",
+   "shot": {
+    "type": "banner",
+    "a": "billionaire"
+   },
+   "actors": [
+    {
+     "id": "billionaire",
+     "mark": "center",
+     "acting": "point"
+    },
+    {
+     "id": "engineer",
+     "mark": "right",
+     "acting": "stare"
+    }
+   ],
+   "signs": {
+    "banner": {
+     "top": "92 more days",
+     "big": "200,000",
+     "bottom": "Goal: 1,000,000"
+    }
+   }
+  },
+  {
+   "line": "For scale, Grok 2 was reportedly trained on about 8,000 GPUs. Grok 3 trained on Colossus. That is the jump this money bought.",
+   "set": "datacenter",
+   "shot": {
+    "type": "board"
+   },
+   "actors": [
+    {
+     "id": "analyst",
+     "mark": "left",
+     "acting": "read"
+    },
+    {
+     "id": "engineer",
+     "mark": "right",
+     "acting": "talk"
+    }
+   ],
+   "signs": {
+    "chalk": [
+     "GROK 2: 8,000 GPUS",
+     "GROK 3: COLOSSUS",
+     "How big a jump?"
+    ]
+   }
+  },
+  {
+   "line": "Now the ledger. A warning first: every price here is our estimate, not a published invoice.",
+   "set": "ledger",
+   "shot": {
+    "type": "wide"
+   },
+   "actors": [
+    {
+     "id": "host",
+     "mark": "desk_front",
+     "acting": "read"
+    },
+    {
+     "id": "fund",
+     "mark": "left",
+     "acting": "stare"
+    }
+   ],
+   "signs": {
+    "banner": {
+     "top": "Estimates only",
+     "big": "LEDGER",
+     "bottom": "Our arithmetic"
+    }
+   }
+  },
+  {
+   "line": "An H100 runs roughly $25,000 to $40,000. Multiply by 100,000, and the first cluster is $2.5 billion to $4 billion in chips alone. That is before a single server, cable or cooling loop.",
+   "set": "ledger",
+   "shot": {
+    "type": "desk",
+    "a": "host"
+   },
+   "actors": [
+    {
+     "id": "host",
+     "mark": "desk_front",
+     "acting": "count"
+    },
+    {
+     "id": "analyst",
+     "mark": "right",
+     "acting": "stare"
+    }
+   ],
+   "signs": {
+    "ledger": {
+     "rows": [
+      [
+       "One H100",
+       "$25K-$40K"
+      ],
+      [
+       "x 100,000",
+       "$2.5B-$4B"
+      ]
+     ],
+     "label": "ESTIMATE:",
+     "big": "$2.5B-$4B"
+    }
+   }
+  },
+  {
+   "line": "After the doubling, the same math gives $5 billion to $8 billion. Chip spend is an estimate; Supermicro supplied the racks.",
+   "set": "ledger",
+   "shot": {
+    "type": "board"
+   },
+   "actors": [
+    {
+     "id": "analyst",
+     "mark": "left",
+     "acting": "point"
+    },
+    {
+     "id": "host",
+     "mark": "desk_front",
+     "acting": "read"
+    }
+   ],
+   "signs": {
+    "chalk": [
+     "200,000 GPUS",
+     "$5B-$8B",
+     "MOSTLY NVIDIA",
+     "Who got paid?"
+    ]
+   }
+  },
+  {
+   "line": "If xAI ever reaches its one million GPU goal, the same math puts the chips alone at $25 billion to $40 billion.",
+   "set": "ledger",
+   "shot": {
+    "type": "banner",
+    "a": "host"
+   },
+   "actors": [
+    {
+     "id": "host",
+     "mark": "left",
+     "acting": "point"
+    },
+    {
+     "id": "fund",
+     "mark": "center",
+     "acting": "stare"
+    }
+   ],
+   "signs": {
+    "banner": {
+     "top": "1,000,000 GPUs",
+     "big": "$25B-$40B",
+     "bottom": "Chips only, estimate"
+    }
+   }
+  },
+  {
+   "line": "Supermicro, which supplied the racks, calls it a multi-billion-dollar cluster. The chips were only one problem.",
+   "set": "datacenter",
+   "shot": {
+    "type": "wide"
+   },
+   "actors": [
+    {
+     "id": "engineer",
+     "mark": "center",
+     "acting": "talk"
+    },
+    {
+     "id": "worker",
+     "mark": "right",
+     "acting": "idle"
+    }
+   ],
+   "signs": {
+    "banner": {
+     "top": "Liquid-cooled racks",
+     "big": "COLOSSUS",
+     "bottom": "Multi-billion cluster"
+    }
+   }
+  },
+  {
+   "line": "Because 200,000 GPUs draw hundreds of megawatts. That is not a number you plug into a wall socket.",
+   "set": "datacenter",
+   "shot": {
+    "type": "board"
+   },
+   "actors": [
+    {
+     "id": "engineer",
+     "mark": "left",
+     "acting": "sweat"
+    },
+    {
+     "id": "worker",
+     "mark": "right",
+     "acting": "stare"
+    }
+   ],
+   "signs": {
+    "chalk": [
+     "200,000 GPUS",
+     "HUNDREDS OF MEGAWATTS",
+     "Where from?"
+    ]
+   }
+  },
+  {
+   "line": "Follow the money: billions went to Nvidia, and the power bill was still to come. A chip is just expensive sand until someone plugs it in.",
+   "set": "datacenter",
+   "shot": {
+    "type": "hero",
+    "a": "host"
+   },
+   "actors": [
+    {
+     "id": "host",
+     "mark": "center",
+     "acting": "stare"
+    },
+    {
+     "id": "engineer",
+     "mark": "back",
+     "acting": "idle"
+    }
+   ],
+   "signs": {}
+  },
+  {
+   "line": "Plugging it in was the hard part. The power had to come from somewhere, and fast.",
+   "set": "warehouse",
+   "shot": {
+    "type": "wide"
+   },
+   "actors": [
+    {
+     "id": "engineer",
+     "mark": "center",
+     "acting": "walk_in"
+    },
+    {
+     "id": "worker",
+     "mark": "left",
+     "acting": "point"
+    }
+   ],
+   "signs": {}
+  },
+  {
+   "line": "At the 200,000-GPU stage, Colossus was reported to draw about 250 megawatts. Estimates vary widely by source.",
+   "set": "warehouse",
+   "shot": {
+    "type": "banner"
+   },
+   "actors": [
+    {
+     "id": "engineer",
+     "mark": "desk_front",
+     "acting": "stare"
+    }
+   ],
+   "signs": {
+    "banner": {
+     "top": "AT 200,000 GPUS",
+     "big": "250 MW",
+     "bottom": "one reported figure"
+    }
+   }
+  },
+  {
+   "line": "Some reports say 50. Others say 150. Treat every figure here as a range, not a meter reading.",
+   "set": "warehouse",
+   "shot": {
+    "type": "board",
+    "a": "host"
+   },
+   "actors": [
+    {
+     "id": "host",
+     "mark": "left",
+     "acting": "point"
+    }
+   ],
+   "signs": {
+    "chalk": [
+     "50 MW",
+     "150 MW",
+     "250 MW",
+     "Which is real?"
+    ]
+   }
+  },
+  {
+   "line": "The grid connection was not ready, so xAI ran gas turbines on site. The Greater Memphis Chamber called them temporary units, used before grid connection.",
+   "set": "warehouse",
+   "shot": {
+    "type": "two",
+    "a": "engineer",
+    "b": "worker"
+   },
+   "actors": [
+    {
+     "id": "engineer",
+     "mark": "center",
+     "acting": "talk"
+    },
+    {
+     "id": "worker",
+     "mark": "right",
+     "acting": "shrug"
+    }
+   ],
+   "signs": {}
+  },
+  {
+   "line": "The turbines were a stopgap, used until the grid connection arrived.",
+   "set": "warehouse",
+   "shot": {
+    "type": "hero",
+    "a": "worker"
+   },
+   "actors": [
+    {
+     "id": "worker",
+     "mark": "front",
+     "acting": "read"
+    }
+   ],
+   "signs": {}
+  },
+  {
+   "line": "Inside the data halls, the same demand was easy to count.",
+   "set": "datacenter",
+   "shot": {
+    "type": "wide"
+   },
+   "actors": [
+    {
+     "id": "engineer",
+     "mark": "center",
+     "acting": "stare"
+    },
+    {
+     "id": "worker",
+     "mark": "right",
+     "acting": "idle"
+    }
+   ],
+   "signs": {}
+  },
+  {
+   "line": "Each rack held 64 GPUs. At 200,000 GPUs, that is roughly 3,100 racks, all hungry at once.",
+   "set": "datacenter",
+   "shot": {
+    "type": "board",
+    "a": "engineer"
+   },
+   "actors": [
+    {
+     "id": "engineer",
+     "mark": "left",
+     "acting": "point"
+    }
+   ],
+   "signs": {
+    "chalk": [
+     "64 PER RACK",
+     "200,000 GPUS",
+     "~3,100 RACKS",
+     "How much power?"
+    ]
+   }
+  },
+  {
+   "line": "Then somebody started counting. The Southern Environmental Law Center, SELC, alleged the turbines on site outnumbered what xAI had applied for.",
+   "set": "boardroom",
+   "shot": {
+    "type": "wide"
+   },
+   "actors": [
+    {
+     "id": "reporter",
+     "mark": "left",
+     "acting": "read"
+    },
+    {
+     "id": "analyst",
+     "mark": "right",
+     "acting": "stare"
+    }
+   ],
+   "signs": {}
+  },
+  {
+   "line": "In April 2025, it alleged 35 turbines were on site. xAI had applied to run only 15, temporarily.",
+   "set": "boardroom",
+   "shot": {
+    "type": "board",
+    "a": "reporter"
+   },
+   "actors": [
+    {
+     "id": "reporter",
+     "mark": "left",
+     "acting": "point"
+    }
+   ],
+   "signs": {
+    "chalk": [
+     "APRIL 2025",
+     "35 ON SITE",
+     "15 APPLIED FOR",
+     "Who counted right?"
+    ]
+   }
+  },
+  {
+   "line": "Using manufacturer data, the group said that could mean 1,200 to 2,000 tons of nitrogen oxides a year. Those are smog-forming gases.",
+   "set": "boardroom",
+   "shot": {
+    "type": "banner"
+   },
+   "actors": [
+    {
+     "id": "analyst",
+     "mark": "desk_front",
+     "acting": "sweat"
+    }
+   ],
+   "signs": {
+    "banner": {
+     "top": "SELC ALLEGES",
+     "big": "1,200-2,000",
+     "bottom": "tons of NOx yearly"
+    }
+   }
+  },
+  {
+   "line": "Reporting on its notice of intent to sue said xAI at one point had turbines capable of about 421 megawatts.",
+   "set": "boardroom",
+   "shot": {
+    "type": "board",
+    "a": "analyst"
+   },
+   "actors": [
+    {
+     "id": "analyst",
+     "mark": "right",
+     "acting": "read"
+    },
+    {
+     "id": "fund",
+     "mark": "center",
+     "acting": "stare"
+    }
+   ],
+   "signs": {
+    "chalk": [
+     "TURBINE CAPACITY",
+     "~421 MW",
+     "at one point",
+     "Temporary?"
+    ]
+   }
+  },
+  {
+   "line": "The Chamber's answer was that the temporary units were being demobilized. The argument was only starting.",
+   "set": "boardroom",
+   "shot": {
+    "type": "two",
+    "a": "fund",
+    "b": "reporter"
+   },
+   "actors": [
+    {
+     "id": "fund",
+     "mark": "left",
+     "acting": "talk"
+    },
+    {
+     "id": "reporter",
+     "mark": "right",
+     "acting": "shrug"
+    }
+   ],
+   "signs": {}
+  },
+  {
+   "line": "Residents, local officials and lawyers were all about to pull in different directions. And Colossus still needed its power.",
+   "set": "boardroom",
+   "shot": {
+    "type": "hero",
+    "a": "reporter"
+   },
+   "actors": [
+    {
+     "id": "reporter",
+     "mark": "front",
+     "acting": "stare"
+    }
+   ],
+   "signs": {}
+  },
+  {
+   "line": "Follow the money. It went into turbines and power infrastructure.",
+   "set": "ledger",
+   "shot": {
+    "type": "wide"
+   },
+   "actors": [
+    {
+     "id": "host",
+     "mark": "desk_back",
+     "acting": "read"
+    }
+   ],
+   "signs": {
+    "ledger": {
+     "rows": [
+      [
+       "Turbines",
+       "?"
+      ],
+      [
+       "Cables",
+       "?"
+      ],
+      [
+       "Megapacks",
+       "?"
+      ]
+     ],
+     "label": "POWER BILL:",
+     "big": "?"
+    }
+   }
+  },
+  {
+   "line": "xAI's capital spending hit $7.7 billion in the first quarter of 2026, per SpaceX's filing. We found no public figure for the turbine bill.",
+   "set": "ledger",
+   "shot": {
+    "type": "desk",
+    "a": "host"
+   },
+   "actors": [
+    {
+     "id": "host",
+     "mark": "desk_back",
+     "acting": "count"
+    }
+   ],
+   "signs": {
+    "ledger": {
+     "rows": [
+      [
+       "Q1 capex",
+       "$7.7B"
+      ],
+      [
+       "Turbine bill",
+       "?"
+      ]
+     ],
+     "label": "XAI Q1 2026:",
+     "big": "$7.7B"
+    }
+   }
+  },
+  {
+   "line": "Intelligence, it turns out, runs on whatever power you can find first.",
+   "set": "ledger",
+   "shot": {
+    "type": "two",
+    "a": "host",
+    "b": "analyst"
+   },
+   "actors": [
+    {
+     "id": "host",
+     "mark": "center",
+     "acting": "talk"
+    },
+    {
+     "id": "analyst",
+     "mark": "right",
+     "acting": "stare"
+    }
+   ],
+   "signs": {}
+  },
+  {
+   "line": "Then local residents and environmental groups got involved.",
+   "set": "boardroom",
+   "shot": {
+    "type": "wide"
+   },
+   "actors": [
+    {
+     "id": "reporter",
+     "mark": "left",
+     "acting": "walk_in"
+    },
+    {
+     "id": "fund",
+     "mark": "desk_back",
+     "acting": "read"
+    }
+   ],
+   "signs": {
+    "chalk": [
+     "THE COMPLAINT",
+     "Turbine exhaust",
+     "South Memphis",
+     "Who breathes it?"
+    ]
+   }
+  },
+  {
+   "line": "The Southern Environmental Law Center's April 2025 letter alleged xAI had installed 35 turbines while applying to run just 15.",
+   "set": "boardroom",
+   "shot": {
+    "type": "banner"
+   },
+   "actors": [
+    {
+     "id": "reporter",
+     "mark": "right",
+     "acting": "point"
+    }
+   ],
+   "signs": {
+    "banner": {
+     "top": "SELC ALLEGES",
+     "big": "35 vs 15",
+     "bottom": "Installed vs. applied"
+    }
+   }
+  },
+  {
+   "line": "That month, Shelby County commissioners held a hearing. Residents arrived alarmed, and they wanted to know what was in the air.",
+   "set": "boardroom",
+   "shot": {
+    "type": "two",
+    "a": "fund",
+    "b": "reporter"
+   },
+   "actors": [
+    {
+     "id": "fund",
+     "mark": "desk_back",
+     "acting": "stare"
+    },
+    {
+     "id": "reporter",
+     "mark": "front",
+     "acting": "talk"
+    }
+   ],
+   "signs": {
+    "chalk": [
+     "COUNTY HEARING",
+     "April 2025",
+     "Residents speak"
+    ]
+   }
+  },
+  {
+   "line": "The Greater Memphis Chamber answered that the temporary turbines, used before grid connection, were being demobilized. The dispute became one of timing, and of who was counting.",
+   "set": "boardroom",
+   "shot": {
+    "type": "hero",
+    "a": "engineer"
+   },
+   "actors": [
+    {
+     "id": "engineer",
+     "mark": "center",
+     "acting": "shrug"
+    }
+   ],
+   "signs": {}
+  },
+  {
+   "line": "Later, the county health department permitted 15 turbines at Colossus 1. SELC says xAI removed the unpermitted units after its notice of intent to sue.",
+   "set": "boardroom",
+   "shot": {
+    "type": "board"
+   },
+   "actors": [
+    {
+     "id": "fund",
+     "mark": "right",
+     "acting": "read"
+    },
+    {
+     "id": "reporter",
+     "mark": "left",
+     "acting": "stare"
+    }
+   ],
+   "signs": {
+    "chalk": [
+     "PERMIT: 15",
+     "Colossus 1",
+     "Despite protests",
+     "Problem solved?"
+    ]
+   }
+  },
+  {
+   "line": "Colossus 2 sits across the state line, in Southaven, Mississippi. In April 2026, the NAACP, with SELC and Earthjustice, filed suit.",
+   "set": "warehouse",
+   "shot": {
+    "type": "wide"
+   },
+   "actors": [
+    {
+     "id": "worker",
+     "mark": "left",
+     "acting": "idle"
+    },
+    {
+     "id": "reporter",
+     "mark": "front",
+     "acting": "walk_in"
+    }
+   ],
+   "signs": {
+    "banner": {
+     "top": "SOUTHAVEN, MISSISSIPPI",
+     "big": "THE SUIT",
+     "bottom": "Filed April 2026"
+    }
+   }
+  },
+  {
+   "line": "The suit alleges 27 gas turbines ran without permits, violating the Clean Air Act. The case is ongoing, and none of this is proven.",
+   "set": "warehouse",
+   "shot": {
+    "type": "banner"
+   },
+   "actors": [
+    {
+     "id": "worker",
+     "mark": "center",
+     "acting": "stare"
+    },
+    {
+     "id": "engineer",
+     "mark": "right",
+     "acting": "sweat"
+    }
+   ],
+   "signs": {
+    "banner": {
+     "top": "ALLEGED TURBINES",
+     "big": "27",
+     "bottom": "Clean Air Act suit"
+    }
+   }
+  },
+  {
+   "line": "Musk said the priority was to finish Colossus 2 and make it stable. A water recycling plant, he said, would come after that.",
+   "set": "warehouse",
+   "shot": {
+    "type": "hero",
+    "a": "billionaire"
+   },
+   "actors": [
+    {
+     "id": "billionaire",
+     "mark": "center",
+     "acting": "talk"
+    }
+   ],
+   "signs": {}
+  },
+  {
+   "line": "Compliance, legal fees and delay are real costs. The filings do not itemize any of them.",
+   "set": "ledger",
+   "shot": {
+    "type": "wide"
+   },
+   "actors": [
+    {
+     "id": "host",
+     "mark": "desk_back",
+     "acting": "read"
+    }
+   ],
+   "signs": {
+    "banner": {
+     "top": "THE UNLISTED BILL",
+     "big": "???",
+     "bottom": "Not in the filings"
+    }
+   }
+  },
+  {
+   "line": "One chamber listing puts the Memphis recycling plant near eighty million dollars. Turbines are the bridge. A bridge is cheap; living under it is not. What is the destination, and who pays for the delay?",
+   "set": "ledger",
+   "shot": {
+    "type": "desk",
+    "a": "host"
+   },
+   "actors": [
+    {
+     "id": "host",
+     "mark": "desk_back",
+     "acting": "point"
+    }
+   ],
+   "signs": {
+    "ledger": {
+     "rows": [
+      [
+       "Compliance",
+       "?"
+      ],
+      [
+       "Legal fees",
+       "?"
+      ],
+      [
+       "Delays",
+       "?"
+      ],
+      [
+       "Water plant",
+       "$80M"
+      ]
+     ],
+     "label": "WATER PLANT:",
+     "big": "$80M"
+    }
+   }
+  },
+  {
+   "line": "A language model learns patterns from enormous amounts of text. Training means billions of calculations, repeated until its guesses get better.",
+   "set": "datacenter",
+   "shot": {
+    "type": "wide"
+   },
+   "actors": [
+    {
+     "id": "engineer",
+     "mark": "center",
+     "acting": "talk"
+    },
+    {
+     "id": "worker",
+     "mark": "left",
+     "acting": "stare"
+    }
+   ],
+   "signs": {
+    "chalk": [
+     "READ TEXT",
+     "GUESS NEXT WORD",
+     "CHECK, ADJUST",
+     "REPEAT HOW OFTEN?"
+    ]
+   }
+  },
+  {
+   "line": "Grok 2 was trained on about eight thousand GPUs. Grok 3 was trained on Colossus.",
+   "set": "datacenter",
+   "shot": {
+    "type": "board",
+    "a": "engineer"
+   },
+   "actors": [
+    {
+     "id": "engineer",
+     "mark": "board",
+     "acting": "point"
+    }
+   ],
+   "signs": {
+    "chalk": [
+     "GROK 2",
+     "8,000 GPUS",
+     "GROK 3",
+     "COLOSSUS"
+    ]
+   }
+  },
+  {
+   "line": "That jump is why xAI built so fast. The reported build time for the first cluster was one hundred twenty-two days.",
+   "set": "datacenter",
+   "shot": {
+    "type": "banner"
+   },
+   "actors": [
+    {
+     "id": "billionaire",
+     "mark": "right",
+     "acting": "stare"
+    }
+   ],
+   "signs": {
+    "banner": {
+     "top": "First cluster built in",
+     "big": "122 DAYS",
+     "bottom": "xAI and Nvidia say"
+    }
+   }
+  },
+  {
+   "line": "The hard part is keeping a hundred thousand chips in sync. When they work in step, one weak link can slow the rest.",
+   "set": "datacenter",
+   "shot": {
+    "type": "board",
+    "a": "analyst"
+   },
+   "actors": [
+    {
+     "id": "analyst",
+     "mark": "board",
+     "acting": "read"
+    },
+    {
+     "id": "worker",
+     "mark": "left",
+     "acting": "sweat"
+    }
+   ],
+   "signs": {
+    "chalk": [
+     "100,000+ GPUS",
+     "ALL IN STEP",
+     "ONE WEAK LINK",
+     "WHO CATCHES IT?"
+    ]
+   }
+  },
+  {
+   "line": "Engineers described mismatched firmware, tangled cables and cosmic-ray bit flips. xAI's Jimmy Ba said one flipped transistor could throw off a giant training run.",
+   "set": "datacenter",
+   "shot": {
+    "type": "two",
+    "a": "engineer",
+    "b": "worker"
+   },
+   "actors": [
+    {
+     "id": "engineer",
+     "mark": "desk_front",
+     "acting": "shock"
+    },
+    {
+     "id": "worker",
+     "mark": "right",
+     "acting": "point"
+    }
+   ],
+   "signs": {
+    "chalk": [
+     "BAD FIRMWARE",
+     "CABLE SNARLS",
+     "BIT FLIPS",
+     "ONE FLIP?"
+    ]
+   }
+  },
+  {
+   "line": "Ba's phrase for it was a battle against entropy. Order is expensive. Disorder is free.",
+   "set": "datacenter",
+   "shot": {
+    "type": "banner"
+   },
+   "actors": [
+    {
+     "id": "engineer",
+     "mark": "center",
+     "acting": "stare"
+    }
+   ],
+   "signs": {
+    "banner": {
+     "top": "Jimmy Ba's phrase",
+     "big": "ENTROPY",
+     "bottom": "xAI staff, on record"
+    }
+   }
+  },
+  {
+   "line": "One honest limit. xAI does not publish its full training recipe, so we stay with what is on the record.",
+   "set": "ledger",
+   "shot": {
+    "type": "wide"
+   },
+   "actors": [
+    {
+     "id": "host",
+     "mark": "desk_front",
+     "acting": "talk"
+    },
+    {
+     "id": "reporter",
+     "mark": "left",
+     "acting": "read"
+    }
+   ],
+   "signs": {
+    "chalk": [
+     "ON THE RECORD",
+     "NOT THE RECIPE",
+     "STAY WITH FACTS"
+    ]
+   }
+  },
+  {
+   "line": "Follow the money. A training run turns electricity and chip time into a model. The bill arrives later.",
+   "set": "ledger",
+   "shot": {
+    "type": "board",
+    "a": "host"
+   },
+   "actors": [
+    {
+     "id": "host",
+     "mark": "board",
+     "acting": "point"
+    }
+   ],
+   "signs": {
+    "chalk": [
+     "POWER IN",
+     "CHIP TIME IN",
+     "MODEL OUT",
+     "BILL WHEN?"
+    ]
+   }
+  },
+  {
+   "line": "It shows up in xAI's losses. In 2025, SpaceX's filing shows xAI lost six point three six billion dollars on three point two billion in revenue.",
+   "set": "ledger",
+   "shot": {
+    "type": "desk",
+    "a": "host"
+   },
+   "actors": [
+    {
+     "id": "host",
+     "mark": "desk_back",
+     "acting": "read"
+    },
+    {
+     "id": "fund",
+     "mark": "front",
+     "acting": "stare"
+    }
+   ],
+   "signs": {
+    "ledger": {
+     "rows": [
+      [
+       "Revenue",
+       "$3.20B"
+      ],
+      [
+       "Loss",
+       "$6.36B"
+      ]
+     ],
+     "label": "XAI 2025:",
+     "big": "-$6.36B"
+    }
+   }
+  },
+  {
+   "line": "Early 2026 was heavier. In the first quarter, xAI spent seven point seven billion dollars on capex, against eight hundred eighteen million in revenue.",
+   "set": "ledger",
+   "shot": {
+    "type": "banner"
+   },
+   "actors": [
+    {
+     "id": "host",
+     "mark": "center",
+     "acting": "sweat"
+    }
+   ],
+   "signs": {
+    "banner": {
+     "top": "Q1 2026 capex",
+     "big": "$7.7B",
+     "bottom": "Revenue: $818M"
+    }
+   }
+  },
+  {
+   "line": "But compute is useless without data. Chips can only learn from what they are fed.",
+   "set": "office",
+   "shot": {
+    "type": "wide"
+   },
+   "actors": [
+    {
+     "id": "reporter",
+     "mark": "center",
+     "acting": "talk"
+    },
+    {
+     "id": "analyst",
+     "mark": "right",
+     "acting": "read"
+    }
+   ],
+   "signs": {
+    "chalk": [
+     "CHIPS NEED TEXT",
+     "WHOSE TEXT?"
+    ]
+   }
+  },
+  {
+   "line": "So where does Grok get the text nobody else has? The answer is sitting in a different building.",
+   "set": "office",
+   "shot": {
+    "type": "hero",
+    "a": "billionaire"
+   },
+   "actors": [
+    {
+     "id": "billionaire",
+     "mark": "center",
+     "acting": "stare"
+    },
+    {
+     "id": "host",
+     "mark": "left",
+     "acting": "shrug"
+    }
+   ],
+   "signs": {
+    "chalk": [
+     "COMPUTE: BUILT",
+     "DATA: ?",
+     "WHO HAS IT?"
+    ]
+   }
+  },
+  {
+   "line": "Colossus 1 was a converted factory shell. For Colossus 2, Musk's xAI wanted something bigger, and in March 2025 it bought a warehouse of roughly one million square feet.",
+   "set": "warehouse",
+   "shot": {
+    "type": "wide",
+    "a": "engineer",
+    "b": "billionaire"
+   },
+   "actors": [
+    {
+     "id": "billionaire",
+     "mark": "center",
+     "acting": "point"
+    },
+    {
+     "id": "engineer",
+     "mark": "left",
+     "acting": "stare"
+    }
+   ],
+   "signs": {
+    "banner": {
+     "top": "COLOSSUS 2 BOUGHT",
+     "big": "1M SQ FT",
+     "bottom": "MARCH 2025"
+    }
+   }
+  },
+  {
+   "line": "It was billed as the first gigawatt-scale AI data center. One gigawatt is a thousand megawatts. Colossus 1 was reported at about two hundred fifty.",
+   "set": "warehouse",
+   "shot": {
+    "type": "board",
+    "a": "host"
+   },
+   "actors": [
+    {
+     "id": "host",
+     "mark": "board",
+     "acting": "point"
+    },
+    {
+     "id": "worker",
+     "mark": "right",
+     "acting": "read"
+    }
+   ],
+   "signs": {
+    "chalk": [
+     "1 GW",
+     "1,000 MW",
+     "COLOSSUS 1: 250 MW",
+     "How far?"
+    ]
+   }
+  },
+  {
+   "line": "In December 2025, xAI reportedly bought a third building to push training capacity higher. More floor. More racks. More power to find.",
+   "set": "warehouse",
+   "shot": {
+    "type": "two",
+    "a": "worker",
+    "b": "engineer"
+   },
+   "actors": [
+    {
+     "id": "worker",
+     "mark": "front",
+     "acting": "talk"
+    },
+    {
+     "id": "engineer",
+     "mark": "center",
+     "acting": "read"
+    }
+   ],
+   "signs": {
+    "banner": {
+     "top": "DECEMBER 2025",
+     "big": "BUILDING 3",
+     "bottom": "REPORTED"
+    }
+   }
+  },
+  {
+   "line": "Then came Mississippi. Reports describe a planned two-gigawatt site with a price tag near twenty billion dollars.",
+   "set": "warehouse",
+   "shot": {
+    "type": "banner",
+    "a": "billionaire"
+   },
+   "actors": [
+    {
+     "id": "billionaire",
+     "mark": "front",
+     "acting": "stare"
+    }
+   ],
+   "signs": {
+    "banner": {
+     "top": "MISSISSIPPI PLAN",
+     "big": "2 GW",
+     "bottom": "~$20B REPORTED"
+    }
+   }
+  },
+  {
+   "line": "Remember the scale a year earlier. Colossus 1 reportedly doubled to two hundred thousand GPUs in ninety-two days, and that was the headline.",
+   "set": "datacenter",
+   "shot": {
+    "type": "wide",
+    "a": "engineer",
+    "b": "worker"
+   },
+   "actors": [
+    {
+     "id": "engineer",
+     "mark": "center",
+     "acting": "read"
+    },
+    {
+     "id": "worker",
+     "mark": "right",
+     "acting": "walk_in"
+    }
+   ],
+   "signs": {
+    "banner": {
+     "top": "COLOSSUS 1 DOUBLED",
+     "big": "200,000",
+     "bottom": "92 MORE DAYS"
+    }
+   }
+  },
+  {
+   "line": "By the end of 2025, xAI said Colossus 1 and 2 together passed one million H100-equivalents. Read that carefully.",
+   "set": "datacenter",
+   "shot": {
+    "type": "board",
+    "a": "analyst"
+   },
+   "actors": [
+    {
+     "id": "analyst",
+     "mark": "board",
+     "acting": "stare"
+    },
+    {
+     "id": "host",
+     "mark": "left",
+     "acting": "read"
+    }
+   ],
+   "signs": {
+    "chalk": [
+     "1M H100-EQUIV",
+     "END OF 2025",
+     "XAI'S OWN FIGURE",
+     "Real chips?"
+    ]
+   }
+  },
+  {
+   "line": "Equivalent is a unit conversion. Mixed chips, measured against one yardstick. It is not a count of physical H100s sitting in racks.",
+   "set": "datacenter",
+   "shot": {
+    "type": "two",
+    "a": "analyst",
+    "b": "engineer"
+   },
+   "actors": [
+    {
+     "id": "analyst",
+     "mark": "left",
+     "acting": "point"
+    },
+    {
+     "id": "engineer",
+     "mark": "right",
+     "acting": "shrug"
+    }
+   ],
+   "signs": {}
+  },
+  {
+   "line": "Power is the hard part. The mix is gas turbines, Megapacks and grid connections.",
+   "set": "warehouse",
+   "shot": {
+    "type": "wide",
+    "a": "worker",
+    "b": "engineer"
+   },
+   "actors": [
+    {
+     "id": "worker",
+     "mark": "left",
+     "acting": "walk_in"
+    },
+    {
+     "id": "engineer",
+     "mark": "right",
+     "acting": "stare"
+    }
+   ],
+   "signs": {
+    "banner": {
+     "top": "TURBINES AND MEGAPACKS",
+     "big": "POWER",
+     "bottom": "PLUS THE GRID"
+    }
+   }
+  },
+  {
+   "line": "In April 2026, environmental groups sued, alleging twenty-seven unpermitted turbines at the Mississippi site. That is an allegation, and the case is ongoing.",
+   "set": "warehouse",
+   "shot": {
+    "type": "banner",
+    "a": "reporter"
+   },
+   "actors": [
+    {
+     "id": "reporter",
+     "mark": "front",
+     "acting": "read"
+    }
+   ],
+   "signs": {
+    "banner": {
+     "top": "APRIL 2026 LAWSUIT",
+     "big": "27",
+     "bottom": "ALLEGED TURBINES"
+    }
+   }
+  },
+  {
+   "line": "The books tell the other half. SpaceX's filing shows xAI lost six point three six billion dollars on three point two billion in revenue in 2025.",
+   "set": "boardroom",
+   "shot": {
+    "type": "wide",
+    "a": "fund",
+    "b": "host"
+   },
+   "actors": [
+    {
+     "id": "fund",
+     "mark": "center",
+     "acting": "read"
+    },
+    {
+     "id": "host",
+     "mark": "right",
+     "acting": "stare"
+    }
+   ],
+   "signs": {
+    "banner": {
+     "top": "XAI 2025 LOSS",
+     "big": "$6.36B",
+     "bottom": "ON $3.20B SALES"
+    }
+   }
+  },
+  {
+   "line": "In the first quarter of 2026 alone, it spent seven point seven billion dollars on capital expenditure.",
+   "set": "boardroom",
+   "shot": {
+    "type": "board",
+    "a": "fund"
+   },
+   "actors": [
+    {
+     "id": "fund",
+     "mark": "board",
+     "acting": "point"
+    },
+    {
+     "id": "analyst",
+     "mark": "left",
+     "acting": "sweat"
+    }
+   ],
+   "signs": {
+    "chalk": [
+     "Q1 2026",
+     "CAPEX",
+     "$7.7B",
+     "Funded by whom?"
+    ]
+   }
+  },
+  {
+   "line": "Follow the money. About twenty billion dollars is planned for Mississippi, as reported, and the chips inside still come from outside suppliers.",
+   "set": "ledger",
+   "shot": {
+    "type": "wide",
+    "a": "host"
+   },
+   "actors": [
+    {
+     "id": "host",
+     "mark": "desk_back",
+     "acting": "talk"
+    }
+   ],
+   "signs": {
+    "banner": {
+     "top": "MISSISSIPPI PLAN",
+     "big": "$20B",
+     "bottom": "AS REPORTED"
+    }
+   }
+  },
+  {
+   "line": "Buildings can be bought in months. Chips cannot. A gigawatt of ambition still plugs into someone else's supply chain.",
+   "set": "ledger",
+   "shot": {
+    "type": "desk",
+    "a": "host"
+   },
+   "actors": [
+    {
+     "id": "host",
+     "mark": "desk_back",
+     "acting": "stare"
+    }
+   ],
+   "signs": {
+    "ledger": {
+     "rows": [
+      [
+       "Mississippi plan",
+       "$20B"
+      ],
+      [
+       "Chips",
+       "OUTSIDE"
+      ]
+     ],
+     "label": "PLANNED:",
+     "big": "$20B"
+    }
+   }
+  },
+  {
+   "line": "Chips are one shortage. Data is the other, and Musk had already bought his supply.",
+   "set": "office",
+   "shot": {
+    "type": "wide"
+   },
+   "actors": [
+    {
+     "id": "reporter",
+     "mark": "left",
+     "acting": "read"
+    },
+    {
+     "id": "host",
+     "mark": "right",
+     "acting": "talk"
+    }
+   ],
+   "signs": {}
+  },
+  {
+   "line": "In October 2022, he took Twitter private for $44 billion. The pitch was free speech, a digital town square.",
+   "set": "office",
+   "shot": {
+    "type": "banner"
+   },
+   "actors": [
+    {
+     "id": "billionaire",
+     "mark": "center",
+     "acting": "point"
+    }
+   ],
+   "signs": {
+    "banner": {
+     "top": "OCTOBER 2022",
+     "big": "$44B",
+     "bottom": "TAKEN PRIVATE"
+    }
+   }
+  },
+  {
+   "line": "The AI angle came later. Every post is text. Every reply is a training example.",
+   "set": "office",
+   "shot": {
+    "type": "board"
+   },
+   "actors": [
+    {
+     "id": "engineer",
+     "mark": "board",
+     "acting": "point"
+    }
+   ],
+   "signs": {
+    "chalk": [
+     "POST = TEXT",
+     "REPLY = EXAMPLE",
+     "WHO OWNS IT?"
+    ]
+   }
+  },
+  {
+   "line": "A language model wants fresh, human, conversational text at enormous scale. A live social network produces more of it every second.",
+   "set": "office",
+   "shot": {
+    "type": "two",
+    "a": "engineer",
+    "b": "analyst"
+   },
+   "actors": [
+    {
+     "id": "engineer",
+     "mark": "desk_front",
+     "acting": "talk"
+    },
+    {
+     "id": "analyst",
+     "mark": "desk_back",
+     "acting": "read"
+    }
+   ],
+   "signs": {}
+  },
+  {
+   "line": "In 2023, X's privacy policy added a line: public information may train AI models. Musk replied, 'Just public data, not DMs or anything private.'",
+   "set": "office",
+   "shot": {
+    "type": "banner"
+   },
+   "actors": [
+    {
+     "id": "reporter",
+     "mark": "front",
+     "acting": "read"
+    },
+    {
+     "id": "billionaire",
+     "mark": "right",
+     "acting": "talk"
+    }
+   ],
+   "signs": {
+    "banner": {
+     "top": "PRIVACY POLICY",
+     "big": "2023",
+     "bottom": "PUBLIC POSTS ONLY"
+    }
+   }
+  },
+  {
+   "line": "Musk would later say X had more than 600 million monthly users. Each one is a voice a model can learn from.",
+   "set": "office",
+   "shot": {
+    "type": "board"
+   },
+   "actors": [
+    {
+     "id": "analyst",
+     "mark": "board",
+     "acting": "stare"
+    }
+   ],
+   "signs": {
+    "chalk": [
+     "600M+",
+     "MONTHLY USERS",
+     "PER MUSK",
+     "ALL TRAINING TEXT?"
+    ]
+   }
+  },
+  {
+   "line": "Every data source has a price. This one also came with a bill.",
+   "set": "ledger",
+   "shot": {
+    "type": "wide"
+   },
+   "actors": [
+    {
+     "id": "host",
+     "mark": "desk_front",
+     "acting": "talk"
+    }
+   ],
+   "signs": {}
+  },
+  {
+   "line": "Musk paid $44 billion. About $12 billion of debt sat on X. The platform was a data source and a balance-sheet problem.",
+   "set": "ledger",
+   "shot": {
+    "type": "desk"
+   },
+   "actors": [
+    {
+     "id": "host",
+     "mark": "desk_front",
+     "acting": "read"
+    }
+   ],
+   "signs": {
+    "ledger": {
+     "rows": [
+      [
+       "PRICE",
+       "$44B"
+      ],
+      [
+       "DEBT ON X",
+       "$12B"
+      ]
+     ],
+     "label": "DEBT:",
+     "big": "$12B"
+    }
+   }
+  },
+  {
+   "line": "Then investors started valuing the platform very differently from the man who bought it.",
+   "set": "boardroom",
+   "shot": {
+    "type": "wide"
+   },
+   "actors": [
+    {
+     "id": "fund",
+     "mark": "left",
+     "acting": "stare"
+    },
+    {
+     "id": "analyst",
+     "mark": "right",
+     "acting": "read"
+    }
+   ],
+   "signs": {}
+  },
+  {
+   "line": "In October 2024, Fidelity marked down its X stake. The implied value was about $9.4 billion.",
+   "set": "boardroom",
+   "shot": {
+    "type": "board"
+   },
+   "actors": [
+    {
+     "id": "fund",
+     "mark": "board",
+     "acting": "point"
+    }
+   ],
+   "signs": {
+    "chalk": [
+     "OCT 2024",
+     "FIDELITY MARK",
+     "$9.4B IMPLIED",
+     "WAS $44B"
+    ]
+   }
+  },
+  {
+   "line": "Against $44 billion, that is roughly a 79 percent drop, by our arithmetic. Same posts, far fewer dollars.",
+   "set": "boardroom",
+   "shot": {
+    "type": "desk"
+   },
+   "actors": [
+    {
+     "id": "host",
+     "mark": "desk_front",
+     "acting": "sweat"
+    }
+   ],
+   "signs": {
+    "ledger": {
+     "rows": [
+      [
+       "PAID",
+       "$44B"
+      ],
+      [
+       "MARK",
+       "$9.4B"
+      ]
+     ],
+     "label": "DROP:",
+     "big": "-79%"
+    }
+   }
+  },
+  {
+   "line": "Musk now owned the data and the debt. One deal in March 2025 would tie X to xAI, and put a price on both.",
+   "set": "boardroom",
+   "shot": {
+    "type": "banner"
+   },
+   "actors": [
+    {
+     "id": "billionaire",
+     "mark": "center",
+     "acting": "stare"
+    },
+    {
+     "id": "fund",
+     "mark": "left",
+     "acting": "shrug"
+    }
+   ],
+   "signs": {
+    "banner": {
+     "top": "THE NEXT DEAL",
+     "big": "MARCH 2025",
+     "bottom": "X MEETS xAI"
+    }
+   }
+  },
+  {
+   "line": "October 2022. Elon Musk pays forty-four billion dollars for Twitter. Two years later, one of the funds holding a stake takes out a pencil and rewrites that number.",
+   "set": "ledger",
+   "shot": {
+    "type": "wide",
+    "a": "host",
+    "b": "fund"
+   },
+   "actors": [
+    {
+     "id": "host",
+     "mark": "desk_front",
+     "acting": "read"
+    },
+    {
+     "id": "fund",
+     "mark": "right",
+     "acting": "walk_in"
+    }
+   ],
+   "signs": {
+    "banner": {
+     "top": "OCTOBER 2022",
+     "big": "$44B",
+     "bottom": "THE PRICE TAG"
+    }
+   }
+  },
+  {
+   "line": "October 2024. Fidelity marks its X stake down, in a routine fund disclosure. The new figure implies a value of about nine point four billion dollars.",
+   "set": "ledger",
+   "shot": {
+    "type": "desk",
+    "a": "host",
+    "b": "fund"
+   },
+   "actors": [
+    {
+     "id": "host",
+     "mark": "desk_front",
+     "acting": "point"
+    },
+    {
+     "id": "fund",
+     "mark": "desk_back",
+     "acting": "stare"
+    }
+   ],
+   "signs": {
+    "ledger": {
+     "rows": [
+      [
+       "Paid 2022",
+       "$44B"
+      ],
+      [
+       "Implied 2024",
+       "$9.4B"
+      ]
+     ],
+     "label": "FIDELITY MARK:",
+     "big": "$9.4B"
+    }
+   }
+  },
+  {
+   "line": "That is roughly seventy-nine percent below the purchase price. Picture a house bought for four hundred forty thousand dollars, now valued at ninety-four thousand.",
+   "set": "ledger",
+   "shot": {
+    "type": "board",
+    "a": "host"
+   },
+   "actors": [
+    {
+     "id": "host",
+     "mark": "left",
+     "acting": "talk"
+    },
+    {
+     "id": "analyst",
+     "mark": "right",
+     "acting": "stare"
+    }
+   ],
+   "signs": {
+    "chalk": [
+     "HOUSE: $440K",
+     "NOW: $94K",
+     "DOWN 79%",
+     "SAME HOUSE?"
+    ]
+   }
+  },
+  {
+   "line": "Our arithmetic: on paper, roughly thirty-five billion dollars of value disappeared between the purchase and that markdown. Nobody wrote a check for that loss.",
+   "set": "ledger",
+   "shot": {
+    "type": "banner",
+    "a": "host"
+   },
+   "actors": [
+    {
+     "id": "host",
+     "mark": "center",
+     "acting": "sweat"
+    }
+   ],
+   "signs": {
+    "banner": {
+     "top": "ON PAPER",
+     "big": "-$35B",
+     "bottom": "OUR ARITHMETIC"
+    }
+   }
+  },
+  {
+   "line": "But a markdown is not a sale. It is an accounting estimate, one investor's view, not proof of what X was worth. An opinion with a spreadsheet attached.",
+   "set": "ledger",
+   "shot": {
+    "type": "hero",
+    "a": "fund"
+   },
+   "actors": [
+    {
+     "id": "fund",
+     "mark": "center",
+     "acting": "shrug"
+    },
+    {
+     "id": "host",
+     "mark": "left",
+     "acting": "read"
+    }
+   ],
+   "signs": {
+    "chalk": [
+     "AN ESTIMATE",
+     "NOT A SALE",
+     "ONE VIEW",
+     "PROOF?"
+    ]
+   }
+  },
+  {
+   "line": "Meanwhile, a different Musk company was heading the other way. xAI, his artificial intelligence startup, was raising money at a rising private valuation.",
+   "set": "boardroom",
+   "shot": {
+    "type": "wide",
+    "a": "billionaire",
+    "b": "fund"
+   },
+   "actors": [
+    {
+     "id": "billionaire",
+     "mark": "desk_back",
+     "acting": "talk"
+    },
+    {
+     "id": "fund",
+     "mark": "left",
+     "acting": "read"
+    },
+    {
+     "id": "analyst",
+     "mark": "right",
+     "acting": "stare"
+    }
+   ],
+   "signs": {
+    "banner": {
+     "top": "PRIVATE VALUE",
+     "big": "XAI",
+     "bottom": "RISING"
+    }
+   }
+  },
+  {
+   "line": "December 2024. BlackRock, Fidelity, Morgan Stanley and Sequoia funded xAI, with Nvidia and AMD among the backers, according to NBC News. Fidelity is on both lists.",
+   "set": "boardroom",
+   "shot": {
+    "type": "board",
+    "a": "reporter"
+   },
+   "actors": [
+    {
+     "id": "reporter",
+     "mark": "left",
+     "acting": "point"
+    },
+    {
+     "id": "fund",
+     "mark": "right",
+     "acting": "stare"
+    }
+   ],
+   "signs": {
+    "chalk": [
+     "BLACKROCK, FIDELITY",
+     "MORGAN STANLEY, SEQUOIA",
+     "NVIDIA, AMD",
+     "SAME FUND, TWO VIEWS?"
+    ]
+   }
+  },
+  {
+   "line": "So one Musk company was shrinking on paper while another swelled. One had users and their posts. The other had investors and a hunger for data.",
+   "set": "boardroom",
+   "shot": {
+    "type": "two",
+    "a": "billionaire",
+    "b": "analyst"
+   },
+   "actors": [
+    {
+     "id": "billionaire",
+     "mark": "center",
+     "acting": "stare"
+    },
+    {
+     "id": "analyst",
+     "mark": "desk_front",
+     "acting": "point"
+    }
+   ],
+   "signs": {
+    "chalk": [
+     "X: SHRINKING",
+     "XAI: RISING",
+     "BOTH NEED CASH",
+     "WHO RESCUES WHO?"
+    ]
+   }
+  },
+  {
+   "line": "The cash paid in 2022 was real, and long gone. What remained was a gap on paper, and one stubborn question.",
+   "set": "ledger",
+   "shot": {
+    "type": "wide",
+    "a": "host",
+    "b": "billionaire"
+   },
+   "actors": [
+    {
+     "id": "host",
+     "mark": "desk_front",
+     "acting": "stare"
+    },
+    {
+     "id": "billionaire",
+     "mark": "door",
+     "acting": "sneak_out"
+    }
+   ],
+   "signs": {
+    "banner": {
+     "top": "THE GAP",
+     "big": "?",
+     "bottom": "ON PAPER"
+    }
+   }
+  },
+  {
+   "line": "How do you rescue an asset worth thirty-five billion less on paper? You merge it into a growing one. A markdown is a verdict. A merger is an appeal.",
+   "set": "ledger",
+   "shot": {
+    "type": "desk",
+    "a": "host"
+   },
+   "actors": [
+    {
+     "id": "host",
+     "mark": "desk_front",
+     "acting": "talk"
+    }
+   ],
+   "signs": {
+    "ledger": {
+     "rows": [
+      [
+       "Paid 2022",
+       "$44B"
+      ],
+      [
+       "Mark 2024",
+       "$9.4B"
+      ]
+     ],
+     "label": "PAPER GAP:",
+     "big": "~$35B"
+    }
+   }
+  },
+  {
+   "line": "Here is what the money was really buying. Not an app. A live feed of people arguing, joking and reporting, all day, for free.",
+   "set": "office",
+   "shot": {
+    "type": "wide"
+   },
+   "actors": [
+    {
+     "id": "host",
+     "mark": "desk_front",
+     "acting": "talk"
+    },
+    {
+     "id": "reporter",
+     "mark": "left",
+     "acting": "read"
+    }
+   ],
+   "signs": {}
+  },
+  {
+   "line": "Musk said X had more than six hundred million monthly users. Every public post was a line of training text, and nobody sent an invoice.",
+   "set": "office",
+   "shot": {
+    "type": "banner"
+   },
+   "actors": [
+    {
+     "id": "analyst",
+     "mark": "desk_back",
+     "acting": "stare"
+    }
+   ],
+   "signs": {
+    "banner": {
+     "top": "X MONTHLY USERS",
+     "big": "600M+",
+     "bottom": "PER MUSK'S POST"
+    }
+   }
+  },
+  {
+   "line": "In 2023, X updated its privacy policy. Public information, it said, may be used to train machine-learning or AI models.",
+   "set": "office",
+   "shot": {
+    "type": "board",
+    "a": "reporter"
+   },
+   "actors": [
+    {
+     "id": "reporter",
+     "mark": "right",
+     "acting": "read"
+    }
+   ],
+   "signs": {
+    "chalk": [
+     "2023 POLICY UPDATE",
+     "PUBLIC INFORMATION",
+     "MAY TRAIN AI MODELS",
+     "WHAT'S PUBLIC?"
+    ]
+   }
+  },
+  {
+   "line": "Musk answered a user in one line. Just public data, not DMs or anything private.",
+   "set": "office",
+   "shot": {
+    "type": "two",
+    "a": "billionaire",
+    "b": "reporter"
+   },
+   "actors": [
+    {
+     "id": "billionaire",
+     "mark": "center",
+     "acting": "talk"
+    },
+    {
+     "id": "reporter",
+     "mark": "left",
+     "acting": "stare"
+    }
+   ],
+   "signs": {}
+  },
+  {
+   "line": "Today the default is wider. Public posts, profile information and Grok interactions are shared with xAI for training.",
+   "set": "office",
+   "shot": {
+    "type": "hero",
+    "a": "host"
+   },
+   "actors": [
+    {
+     "id": "host",
+     "mark": "center",
+     "acting": "point"
+    }
+   ],
+   "signs": {}
+  },
+  {
+   "line": "There is an opt-out toggle for users outside the EU. Leave it alone, and the sharing stays on.",
+   "set": "office",
+   "shot": {
+    "type": "board",
+    "a": "analyst"
+   },
+   "actors": [
+    {
+     "id": "analyst",
+     "mark": "right",
+     "acting": "shrug"
+    }
+   ],
+   "signs": {
+    "chalk": [
+     "POSTS: SHARED",
+     "GROK CHATS: SHARED",
+     "OPT-OUT: NON-EU",
+     "DEFAULT ON?"
+    ]
+   }
+  },
+  {
+   "line": "Protected accounts are excluded, according to X's own Help Center. That is a policy statement, not an independent audit.",
+   "set": "datacenter",
+   "shot": {
+    "type": "wide"
+   },
+   "actors": [
+    {
+     "id": "engineer",
+     "mark": "center",
+     "acting": "read"
+    },
+    {
+     "id": "worker",
+     "mark": "right",
+     "acting": "stare"
+    }
+   ],
+   "signs": {
+    "chalk": [
+     "PROTECTED ACCOUNTS",
+     "EXCLUDED",
+     "PER X HELP CENTER",
+     "WHO CHECKED?"
+    ]
+   }
+  },
+  {
+   "line": "Regulators are watching. In April 2025, Ireland's Data Protection Commission opened an inquiry into using EU users' public posts to train Grok.",
+   "set": "datacenter",
+   "shot": {
+    "type": "board",
+    "a": "engineer"
+   },
+   "actors": [
+    {
+     "id": "engineer",
+     "mark": "left",
+     "acting": "point"
+    }
+   ],
+   "signs": {
+    "chalk": [
+     "APRIL 2025",
+     "IRELAND INQUIRY",
+     "EU PUBLIC POSTS",
+     "TRAINING GROK?"
+    ]
+   }
+  },
+  {
+   "line": "Why does it matter? A rival lab cannot buy a live feed of this kind. It can license other data, but not this.",
+   "set": "boardroom",
+   "shot": {
+    "type": "wide"
+   },
+   "actors": [
+    {
+     "id": "fund",
+     "mark": "left",
+     "acting": "stare"
+    },
+    {
+     "id": "analyst",
+     "mark": "right",
+     "acting": "talk"
+    }
+   ],
+   "signs": {}
+  },
+  {
+   "line": "In March 2025, Musk made the link formal. His post said the merger combined data, models, compute, distribution and talent.",
+   "set": "boardroom",
+   "shot": {
+    "type": "banner"
+   },
+   "actors": [
+    {
+     "id": "billionaire",
+     "mark": "center",
+     "acting": "present"
+    }
+   ],
+   "signs": {
+    "banner": {
+     "top": "MARCH 2025",
+     "big": "DATA",
+     "bottom": "FIRST ON THE LIST"
+    }
+   }
+  },
+  {
+   "line": "Now follow the money. X users supplied the training text at no cost. Its value is not disclosed, and public filings do not separate it.",
+   "set": "ledger",
+   "shot": {
+    "type": "wide"
+   },
+   "actors": [
+    {
+     "id": "host",
+     "mark": "desk_front",
+     "acting": "read"
+    }
+   ],
+   "signs": {
+    "ledger": {
+     "rows": [
+      [
+       "Training text",
+       "No charge"
+      ],
+      [
+       "Data value",
+       "Undisclosed"
+      ]
+     ],
+     "label": "DATA VALUE:",
+     "big": "UNDISCLOSED"
+    }
+   }
+  },
+  {
+   "line": "Musk paid forty-four billion dollars for X. Fidelity's later markdown implied about nine point four. Nobody has put a price on the data inside.",
+   "set": "ledger",
+   "shot": {
+    "type": "desk",
+    "a": "host"
+   },
+   "actors": [
+    {
+     "id": "host",
+     "mark": "desk_front",
+     "acting": "talk"
+    }
+   ],
+   "signs": {
+    "ledger": {
+     "rows": [
+      [
+       "Bought 2022",
+       "$44B"
+      ],
+      [
+       "Fidelity 2024",
+       "$9.4B"
+      ],
+      [
+       "Data value",
+       "Unknown"
+      ]
+     ],
+     "label": "X VALUE:",
+     "big": "$9.4B"
+    }
+   }
+  },
+  {
+   "line": "So the real gamble is bigger than the chips. Chips can be bought. A live feed of human argument is harder.",
+   "set": "ledger",
+   "shot": {
+    "type": "hero",
+    "a": "host"
+   },
+   "actors": [
+    {
+     "id": "host",
+     "mark": "center",
+     "acting": "stare"
+    }
+   ],
+   "signs": {}
+  }
+ ]
+}
