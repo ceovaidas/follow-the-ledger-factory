@@ -58,6 +58,14 @@ or states an allegation as proven, as markdown bullets "- scene N: problem → f
 Facts: {json.dumps(outline.get('facts', []))[:14000]}
 Narration: {json.dumps([f"{i}: {s['line']}" for i, s in enumerate(scenes)])[:30000]}""", max_tokens=6000)
 
+if "no problems found" not in check.lower():
+    # apply the fact-check fixes to the narration before anything is voiced
+    fixed = ask_json(BIBLE + "\nReturn JSON only.", f"""Apply these fact-check fixes. Return {{"lines": {{"<scene number>": "corrected narration"}}}} only for scenes that change.
+Keep each line about the same length and keep the tone. Fixes:\n{check}\nNarration: {json.dumps([f"{i}: {s['line']}" for i, s in enumerate(scenes)])[:30000]}""", max_tokens=6000)
+    for k, v in (fixed.get("lines") or {}).items():
+        if str(k).isdigit() and int(k) < len(scenes) and v: scenes[int(k)]["line"] = v
+    check += "\n\n**Fixes applied automatically before voicing.**"
+
 story = {"title": outline["title"], "topic": topic, "minutes": minutes, "description": outline.get("description", ""), "cast": cast, "scenes": scenes}
 out = ROOT / "stories"; out.mkdir(exist_ok=True)
 (out / f"{slug}.json").write_text(json.dumps(story, indent=1, ensure_ascii=False))
