@@ -31,7 +31,11 @@ def ask(system: str, user: str, max_tokens: int = 16000, search: bool = False) -
         data = r.json()
         if isinstance(data, dict) and "content" not in data and "data" in data:  # some proxies wrap the reply
             data = data["data"]
-        return "".join(b.get("text", "") for b in data.get("content", []) if b.get("type") == "text")
+        txt = "".join(b.get("text", "") for b in data.get("content", []) if b.get("type") == "text")
+        if txt.strip():
+            return txt
+        print(f"empty reply (stop_reason={data.get('stop_reason')}, blocks={[b.get('type') for b in data.get('content', [])]}); retrying", flush=True)
+        body.pop("tools", None)
     raise SystemExit("LLM kept failing")
 
 
