@@ -24,7 +24,7 @@ const L = (a: THREE.Vector3, b: THREE.Vector3, t: number) => a.clone().lerp(b, t
 
 // ---------- marks (metres, floor plane) ----------
 export const MARKS: Record<string, [number, number]> = {
-  banner: [-1.55, -2.75], desk_front: [-0.45, -0.5], desk_back: [DESK.x + 0.25, DESK.z - 0.75], board: [1.75, -1.55],
+  banner: [-1.55, -2.75], desk_front: [-0.45, -0.5], desk_back: [DESK.x + 0.25, DESK.z - 0.75], board: [3.45, -1.75],
   center: [0.9, 0.5], left: [-2.4, -0.6], right: [2.4, -0.2], door: [-4.2, 1.6], window: [3.3, -2.7], safe: [-3.2, -2.4],
 };
 const markPos = (m: string, k: number) => { const p = MARKS[m] ?? MARKS.center; return V(p[0] + [0, 0.6, -0.6, 1.2][k % 4], 0, p[1] + (k > 0 ? 0.25 : 0)); };

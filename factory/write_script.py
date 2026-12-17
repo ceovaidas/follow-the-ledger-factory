@@ -32,7 +32,8 @@ Each scene = 1-2 sentences of narration (5-12 s). JSON scene:
  "actors": [{{"id": "cast id", "mark": "one mark", "acting": "present|slam|read|stare|shock|rage|sweat|point|happy|sad|shrug|count|talk|walk_in|sneak_out|idle"}}],
  "signs": {{"banner": {{"top": "small line", "big": "BIG NUMBER/WORD", "bottom": "small line"}}, "chalk": ["up to 4 short lines, last one is the question"],
             "ledger": {{"rows": [["item", "amount"]], "label": "LABEL:", "big": "$25M"}}}}}}
-Rules: 1-3 actors per scene; numbers the narrator says must be on a sign in that scene (banner, chalk or ledger) and the shot must show it
+Rules: signs are SHORT and big: banner big = one number or 1-2 words, banner top/bottom max 4 words, chalk lines max 4 words each, ledger rows max 2 words + amount;
+1-3 actors per scene; numbers the narrator says must be on a sign in that scene (banner, chalk or ledger) and the shot must show it
 (desk for ledger, board for chalk, banner for the banner); new visual idea every scene; vary shots (never the same shot twice in a row);
 the host "host" (the channel's bookkeeper) appears whenever money is counted; signs may be omitted to keep the previous ones.
 Cast: up to 6 characters, each {{"preset": "bookkeeper|salesman|investor|ceo|founder|banker|prosecutor|agent|worker|reporter|farmer|victim", "name": "who", "coat": "#hex optional"}};
