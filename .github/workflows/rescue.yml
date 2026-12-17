@@ -1,0 +1,54 @@
+name: Rescue failed chunks
+# Re-renders chunks that failed in a "Make video" run, waits for that run to finish, then assembles and publishes.
+on:
+  workflow_dispatch:
+    inputs:
+      run_id: { description: "Make video run id", required: true }
+      chunks: { description: "JSON list of chunk numbers to re-render, e.g. [3]", required: true }
+permissions:
+  contents: write
+  actions: read
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        chunk: ${{ fromJson(inputs.chunks) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "22", cache: npm }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: (sudo apt-get update -qq || true) && sudo apt-get install -y -qq ffmpeg && pip install numpy pillow
+      - run: npm ci
+      - uses: actions/download-artifact@v4
+        with: { name: job, path: public/job, run-id: "${{ inputs.run_id }}", github-token: "${{ github.token }}" }
+      - env: { PARTS: "4" }
+        run: node factory/render_chunk.mjs ${{ matrix.chunk }}
+      - uses: actions/upload-artifact@v4
+        with: { name: "chunk-${{ matrix.chunk }}", path: "out/chunk_*.mp4", retention-days: 3 }
+  assemble:
+    needs: render
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: (sudo apt-get update -qq || true) && sudo apt-get install -y -qq ffmpeg
+      - name: Wait for the original run to finish
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          for i in $(seq 1 200); do s=$(gh api repos/${{ github.repository }}/actions/runs/${{ inputs.run_id }} --jq .status); [ "$s" = "completed" ] && break; sleep 60; done
+      - uses: actions/download-artifact@v4
+        with: { name: job, path: public/job, run-id: "${{ inputs.run_id }}", github-token: "${{ github.token }}" }
+      - uses: actions/download-artifact@v4
+        with: { pattern: "chunk-*", path: out, merge-multiple: true, run-id: "${{ inputs.run_id }}", github-token: "${{ github.token }}" }
+      - uses: actions/download-artifact@v4
+        with: { pattern: "chunk-*", path: out, merge-multiple: true }
+      - id: a
+        run: ls out; echo "file=$(bash factory/assemble.sh | tail -1)" >> "$GITHUB_OUTPUT"
+      - env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          TAG="video-$(date +%Y%m%d-%H%M)"
+          gh release create "$TAG" "${{ steps.a.outputs.file }}" --title "$(basename "${{ steps.a.outputs.file }}" .mp4)" --notes "Gatavas video."
