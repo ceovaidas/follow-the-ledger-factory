@@ -21,7 +21,7 @@ const t0 = Date.now();
 await renderFrames({ serveUrl, composition, inputProps, frameRange: [a, b], outputDir: dir, imageFormat: "jpeg", jpegQuality: 92, puppeteerInstance: browser,
   chromiumOptions: opts, concurrency: Number(process.env.CONCURRENCY || 4), timeoutInMilliseconds: 300000,
   imageSequencePattern: "f[frame].[ext]",
-  onFrameUpdate: (n) => { if (n % 60 === 0) console.log(`chunk ${i}: ${n}/${b - a + 1} frames, ${((Date.now() - t0) / 1000).toFixed(0)} s`); } });
+  onFrameUpdate: (n) => { if (n % 10 === 0) console.log(`chunk ${i}: ${n}/${b - a + 1} frames, ${((Date.now() - t0) / 1000).toFixed(0)} s`); } });
 
 // renderFrames zero-pads the frame number: normalise to f<frame>.jpeg so the repair pass overwrites the same file
 for (const x of fs.readdirSync(dir)) { const m = x.match(/^f(\d+)\.jpeg$/); if (m && x !== `f${parseInt(m[1])}.jpeg`) fs.renameSync(path.join(dir, x), path.join(dir, `f${parseInt(m[1])}.jpeg`)); }
