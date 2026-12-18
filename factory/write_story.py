@@ -62,6 +62,9 @@ Chapter {i+1}/{len(chapters)}: {json.dumps(ch)}
 {'End with the closing question.' if i == len(chapters) - 1 else ''}
 Write ~{budget} narration words. JSON: {{"scenes": [{{"line": "...", "shots": [...], "hud": {{...}} optional}}]}}""", max_tokens=16000, need=("scenes",))
     for s in part.get("scenes", []):
+        if not isinstance(s, dict): continue
+        s["line"] = (s.get("line") or s.get("narration") or s.get("text") or s.get("voice") or "").strip()
+        if not s["line"]: continue
         s["chapter"] = i
         scenes.append(s)
 

@@ -53,6 +53,9 @@ Chapter {i+1}/{len(outline['chapters'])}: {json.dumps(ch)}
 {'End with the closer.' if i == len(outline['chapters']) - 1 else ''}
 Write ~{budget} narration words. JSON: {{"scenes": [{{"line": "...", "pics": [...]}}]}}""", max_tokens=16000, need=("scenes",))
     for s in part.get("scenes", []):
+        if not isinstance(s, dict): continue
+        s["line"] = (s.get("line") or s.get("narration") or s.get("text") or s.get("voice") or "").strip()
+        if not s["line"]: continue
         s["chapter"] = i; scenes.append(s)
 
 check = ask(BIBLE, f"""Check this narration against the creator notes and the facts. List every sentence with a number or claim that does not match or is unsupported,
