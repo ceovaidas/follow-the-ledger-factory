@@ -10,6 +10,18 @@ USE_KIE = bool(KIE) and not ANT
 KEY = ANT or KIE
 BASE = "https://api.kie.ai/claude" if USE_KIE else "https://api.anthropic.com"
 MODEL = CFG["kie_model"] if USE_KIE else CFG["anthropic_model"]
+# running cost of this job (official API prices per million tokens; Sonnet 5.5: $2 in, $10 out, $10 per 1,000 searches)
+PRICE_IN, PRICE_OUT = CFG.get("price_in", 2.0), CFG.get("price_out", 10.0)
+USAGE = {"in": 0, "out": 0, "search": 0, "calls": 0}
+import atexit
+def _report():
+    if USAGE["calls"]:
+        usd = USAGE["in"] / 1e6 * PRICE_IN + USAGE["out"] / 1e6 * PRICE_OUT + USAGE["search"] * 0.01
+        line = f"Claude API: {USAGE['calls']} calls, {USAGE['in']:,} input + {USAGE['out']:,} output tokens, {USAGE['search']} searches = about ${usd:.2f}"
+        print(line, flush=True)
+        if os.environ.get("GITHUB_STEP_SUMMARY"):
+            with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as f: f.write(f"\n**{line}**\n")
+atexit.register(_report)
 
 
 def ask(system: str, user: str, max_tokens: int = 16000, search: bool = False) -> str:
@@ -32,6 +44,11 @@ def ask(system: str, user: str, max_tokens: int = 16000, search: bool = False) -
         data = r.json()
         if isinstance(data, dict) and "content" not in data and "data" in data:  # some proxies wrap the reply
             data = data["data"]
+        u = data.get("usage") or {}
+        USAGE["calls"] += 1
+        USAGE["in"] += int(u.get("input_tokens") or 0) + int(u.get("cache_read_input_tokens") or 0) + int(u.get("cache_creation_input_tokens") or 0)
+        USAGE["out"] += int(u.get("output_tokens") or 0)
+        USAGE["search"] += int((u.get("server_tool_use") or {}).get("web_search_requests") or 0)
         txt = "".join(b.get("text", "") for b in data.get("content", []) if b.get("type") == "text")
         if txt.strip():
             return txt
