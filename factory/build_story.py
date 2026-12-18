@@ -13,7 +13,8 @@ FPS, SR = 30, 48000
 EL = os.environ.get("ELEVENLABS_API_KEY", "").strip()
 KIE = os.environ.get("KIE_API_KEY", "").strip()
 if not EL: raise SystemExit("Missing secret ELEVENLABS_API_KEY")
-if not KIE: raise SystemExit("Missing secret KIE_API_KEY (kie.ai) - needed for the pictures. GitHub -> Settings -> Secrets and variables -> Actions")
+TOON = story.get("format") == "toon"
+if not KIE and not TOON: raise SystemExit("Missing secret KIE_API_KEY (kie.ai) - needed for the pictures. GitHub -> Settings -> Secrets and variables -> Actions")
 scenes = story["scenes"]
 
 
@@ -59,12 +60,13 @@ for i, (s, w) in enumerate(zip(scenes, wavs)):
     s["a"] = f
     n = max(48, math.ceil((dur(w) + GAP) * FPS))
     if s.get("hud"): huds.append({"a": f, "rows": [[k, str(v)] for k, v in s["hud"].items()]})
-    shots = s.get("shots") or [{"img": "wide establishing shot", "move": "push"}]
+    shots = (s.get("pics") if TOON else s.get("shots")) or [{"img": "wide establishing shot", "move": "push", "card": s["line"][:60]}]
     if new_ch and i > 0: n += 0
     k = len(shots); size = n / k
     for j, sh in enumerate(shots):
         a = f + round(j * size); b = f + round((j + 1) * size)
-        tl_shots.append({"a": a, "b": b, "move": sh.get("move", "push"), "ov": sh.get("ov"), "img": sh.get("img", ""), "hero": bool(sh.get("hero")), "age": sh.get("age")})
+        tl_shots.append({"a": a, "b": b, "move": sh.get("move", "push"), "ov": sh.get("ov"), "img": sh.get("img", ""), "hero": bool(sh.get("hero")), "age": sh.get("age"),
+                         "svg": sh.get("svg"), "card": sh.get("card") if not sh.get("svg") else None})
     s["n"] = n
     f += n
 # the first shot of a new chapter starts in the breath before it
@@ -105,36 +107,39 @@ def save_img(url, out):
 STYLE = CFG["style"]
 hero_file = ROOT / "assets" / "hero.png"
 repo = os.environ.get("GITHUB_REPOSITORY", "ceovaidas/follow-the-ledger-factory")
-if hero_file.exists():
-    hero_url = f"https://raw.githubusercontent.com/{repo}/main/assets/hero.png"
-else:
-    hero_url = kie(CFG["image_model"], {"prompt": f"{STYLE} Character design sheet of ONE original character: {CFG['hero']}, as a 30-year-old adult. "
-                   "Three full-body views side by side (front, three-quarter, side) plus one close-up of the face, plain warm light-grey background, even soft light.",
-                   "output_format": "png", "aspect_ratio": "16:9"})
-    if not hero_url: raise SystemExit("could not create the hero design")
-    hero_file.parent.mkdir(exist_ok=True); hero_file.write_bytes(requests.get(hero_url, timeout=120).content)
-    print("hero design created: assets/hero.png", flush=True)
-
-def picture(k):
-    sh = tl_shots[k]; out = JOB / "img" / f"p{k:04d}.jpg"; sh["src"] = f"job/img/{out.name}"
-    if out.exists(): return True
-    if sh["hero"]:
-        p = (f"Use the character from the reference image as the hero (same face shape, hair, eyes, mole and the mustard-yellow item), "
-             f"shown at age {sh.get('age') or 'adult'}. Scene: {sh['img']}. {STYLE}")
-        url = kie(CFG["image_edit_model"], {"prompt": p, "image_urls": [hero_url], "output_format": "png", "aspect_ratio": "16:9"})
+hero_url = None
+if not TOON:
+    repo = os.environ.get("GITHUB_REPOSITORY", "ceovaidas/follow-the-ledger-factory")
+    if hero_file.exists():
+        hero_url = f"https://raw.githubusercontent.com/{repo}/main/assets/hero.png"
     else:
-        url = kie(CFG["image_model"], {"prompt": f"{sh['img']}. {STYLE}", "output_format": "png", "aspect_ratio": "16:9"})
-    if not url: return False
-    save_img(url, out); return True
+        hero_url = kie(CFG["image_model"], {"prompt": f"{STYLE} Character design sheet of ONE original character: {CFG['hero']}, as a 30-year-old adult. "
+                       "Three full-body views side by side (front, three-quarter, side) plus one close-up of the face, plain warm light-grey background, even soft light.",
+                       "output_format": "png", "aspect_ratio": "16:9"})
+        if not hero_url: raise SystemExit("could not create the hero design")
+        hero_file.parent.mkdir(exist_ok=True); hero_file.write_bytes(requests.get(hero_url, timeout=120).content)
+        print("hero design created: assets/hero.png", flush=True)
 
-t0 = time.time()
-with ThreadPoolExecutor(8) as ex: ok = list(ex.map(picture, range(len(tl_shots))))
-for k, good in enumerate(ok):  # a picture that failed borrows its neighbour
-    if not good:
-        src = next((tl_shots[j]["src"] for j in list(range(k - 1, -1, -1)) + list(range(k + 1, len(tl_shots))) if ok[j]), None)
-        if not src: raise SystemExit("no pictures could be made")
-        tl_shots[k]["src"] = src
-print(f"pictures: {sum(ok)}/{len(ok)} in {(time.time() - t0) / 60:.1f} min", flush=True)
+    def picture(k):
+        sh = tl_shots[k]; out = JOB / "img" / f"p{k:04d}.jpg"; sh["src"] = f"job/img/{out.name}"
+        if out.exists(): return True
+        if sh["hero"]:
+            p = (f"Use the character from the reference image as the hero (same face shape, hair, eyes, mole and the mustard-yellow item), "
+                 f"shown at age {sh.get('age') or 'adult'}. Scene: {sh['img']}. {STYLE}")
+            url = kie(CFG["image_edit_model"], {"prompt": p, "image_urls": [hero_url], "output_format": "png", "aspect_ratio": "16:9"})
+        else:
+            url = kie(CFG["image_model"], {"prompt": f"{sh['img']}. {STYLE}", "output_format": "png", "aspect_ratio": "16:9"})
+        if not url: return False
+        save_img(url, out); return True
+
+    t0 = time.time()
+    with ThreadPoolExecutor(8) as ex: ok = list(ex.map(picture, range(len(tl_shots))))
+    for k, good in enumerate(ok):  # a picture that failed borrows its neighbour
+        if not good:
+            src = next((tl_shots[j]["src"] for j in list(range(k - 1, -1, -1)) + list(range(k + 1, len(tl_shots))) if ok[j]), None)
+            if not src: raise SystemExit("no pictures could be made")
+            tl_shots[k]["src"] = src
+    print(f"pictures: {sum(ok)}/{len(ok)} in {(time.time() - t0) / 60:.1f} min", flush=True)
 
 # ---------------- 4. music (ElevenLabs Music) ----------------
 acts = story.get("acts") or [{"chapters": list(range(len(chapters))), "music": "cinematic orchestral film score, warm strings, piano, slow build"}]
@@ -193,10 +198,24 @@ m = re.search(r"SERIES_JSON=(\[\[.*?\]\])", story.get("notes", ""), re.S)
 if m:
     try: series = json.loads(m.group(1))
     except json.JSONDecodeError: series = None
-tl = {"fps": FPS, "frames": total, "width": 1920, "height": 1080, "title": story.get("title", ""),
-      "shots": [{k: sh[k] for k in ("a", "b", "src", "move", "ov")} for sh in tl_shots], "huds": huds, "chapters": chapters, "series": series}
+if TOON:
+    CAMS = [([960, 540, 1.0], [960, 540, 1.08]), ([960, 540, 1.1], [960, 540, 1.0]), ([820, 560, 1.02], [700, 600, 1.14]),
+            ([1100, 560, 1.02], [1220, 600, 1.14]), ([960, 620, 1.12], [960, 520, 1.04]), ([880, 540, 1.06], [1040, 540, 1.06])]
+    out_shots = []
+    for k, sh in enumerate(tl_shots):
+        c = CAMS[(k * 5 + 1) % len(CAMS)]
+        x = {"a": sh["a"], "b": sh["b"], "cam": {"from": c[0], "to": c[1]}}
+        if sh.get("svg"): x["svg"] = sh["svg"]
+        else: x["card"] = sh.get("card") or ""
+        out_shots.append(x)
+    tl = {"fps": FPS, "frames": total, "width": 1920, "height": 1080, "title": story.get("title", ""), "shots": out_shots}
+    (JOB / "comp.txt").write_text("Toon")
+else:
+    tl = {"fps": FPS, "frames": total, "width": 1920, "height": 1080, "title": story.get("title", ""),
+          "shots": [{k: sh[k] for k in ("a", "b", "src", "move", "ov")} for sh in tl_shots], "huds": huds, "chapters": chapters, "series": series}
+    (JOB / "comp.txt").write_text("Film")
 (JOB / "timeline.json").write_text(json.dumps(tl))
-chunks = max(1, min(20, math.ceil(total / 1200)))
+chunks = max(1, min(20, math.ceil(total / (900 if TOON else 1200))))
 size = math.ceil(total / chunks)
 (JOB / "chunks.json").write_text(json.dumps([{"i": k, "a": k * size, "b": min(total, (k + 1) * size) - 1} for k in range(chunks) if k * size < total]))
 print(f"{len(scenes)} scenes, {len(tl_shots)} pictures, {total} frames ({total / FPS / 60:.1f} min), {chunks} render chunks")
