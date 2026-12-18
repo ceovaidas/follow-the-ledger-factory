@@ -8,7 +8,7 @@ from llm import ask, ask_json
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 topic, minutes = sys.argv[1], float(sys.argv[2] if len(sys.argv) > 2 else 3)
 notes = sys.argv[3] if len(sys.argv) > 3 else ""
-WPM = 160
+WPM = 135   # measured: numbers make the narration slower; 135 words = 1 minute of finished video
 words = int(minutes * WPM)
 n_ch = 1 if minutes < 1.5 else max(3, round(minutes * 1.3))
 slug = re.sub(r"[^a-z0-9]+", "-", topic.lower()).strip("-")[:48] or "story"
@@ -95,7 +95,7 @@ def draw(batch):
 
 idx = list(enumerate(pics)); batches = [idx[i:i + 4] for i in range(0, len(idx), 4)]
 results = {}
-with ThreadPoolExecutor(4) as ex:
+with ThreadPoolExecutor(6) as ex:
     for r in ex.map(draw, batches): results.update(r)
 bad = [(k, x) for k, x in idx if not valid(results.get(k, ""))]
 if bad:  # one more try for broken drawings, one picture per call
