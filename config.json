@@ -3,5 +3,10 @@
   "voice_name": "Alex Carter - Storytelling Voice (ElevenLabs library)",
   "eleven_model": "eleven_multilingual_v2",
   "kie_model": "claude-sonnet-4-6",
-  "anthropic_model": "claude-sonnet-5-5"
+  "anthropic_model": "claude-sonnet-5-5",
+  "hero": "a slim person with a round, friendly face, short messy chestnut-brown hair, big dark expressive eyes, a small mole under the left eye, and always something mustard-yellow on (a knit scarf, sweater or jacket; a yellow blanket as a baby)",
+  "style": "Hand-painted 2D animated feature film still, soft painterly brushwork, clean expressive line art, cinematic lighting with warm and cool contrast, atmospheric depth, rich muted film palette, widescreen 16:9 composition. No text, no letters, no numbers, no logos, no watermark.",
+  "image_model": "google/nano-banana",
+  "image_edit_model": "google/nano-banana-edit",
+  "music_model": "music_v1"
 }

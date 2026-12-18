@@ -14,7 +14,7 @@ const inputProps = JSON.parse(fs.readFileSync("public/job/timeline.json", "utf8"
 
 async function open(serveUrl) {
   const browser = await openBrowser("chrome", { browserExecutable: CHROME, chromiumOptions: opts });
-  const composition = await selectComposition({ serveUrl, id: "Story", inputProps, puppeteerInstance: browser, chromiumOptions: opts, browserExecutable: CHROME });
+  const composition = await selectComposition({ serveUrl, id: process.env.COMP || "Story", inputProps, puppeteerInstance: browser, chromiumOptions: opts, browserExecutable: CHROME });
   return { browser, composition };
 }
 
@@ -49,7 +49,7 @@ console.log(`chunk ${i}: frames ${a}-${b} rendered in ${((Date.now() - t0) / 600
 
 // renderFrames zero-pads the frame number: normalise to f<frame>.jpeg so repairs overwrite the same file
 for (const x of fs.readdirSync(dir)) { const m = x.match(/^f(\d+)\.jpeg$/); if (m && x !== `f${parseInt(m[1])}.jpeg`) fs.renameSync(path.join(dir, x), path.join(dir, `f${parseInt(m[1])}.jpeg`)); }
-let bad = JSON.parse(execFileSync("python3", ["factory/find_mosaic.py", dir]).toString());
+let bad = process.env.COMP === "Film" ? [] : JSON.parse(execFileSync("python3", ["factory/find_mosaic.py", dir]).toString());
 console.log(`chunk ${i}: ${bad.length} mosaic frames to repair`);
 if (bad.length) {
   const { browser, composition } = await open(serveUrl);

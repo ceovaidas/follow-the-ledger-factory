@@ -5,10 +5,11 @@ import pathlib
 CFG = json.loads((pathlib.Path(__file__).resolve().parent.parent / "config.json").read_text())
 KIE = os.environ.get("KIE_API_KEY", "").strip()
 ANT = os.environ.get("ANTHROPIC_API_KEY", "").strip()
-# kie.ai key wins if both are set (cheaper); otherwise the official Anthropic API
-KEY = KIE or ANT
-BASE = "https://api.kie.ai/claude" if KIE else "https://api.anthropic.com"
-MODEL = CFG["kie_model"] if KIE else CFG["anthropic_model"]
+# the official Anthropic API wins if both are set (it has web search); kie.ai is the fallback for text
+USE_KIE = bool(KIE) and not ANT
+KEY = ANT or KIE
+BASE = "https://api.kie.ai/claude" if USE_KIE else "https://api.anthropic.com"
+MODEL = CFG["kie_model"] if USE_KIE else CFG["anthropic_model"]
 
 
 def ask(system: str, user: str, max_tokens: int = 16000, search: bool = False) -> str:
@@ -16,7 +17,7 @@ def ask(system: str, user: str, max_tokens: int = 16000, search: bool = False) -
         raise SystemExit("Missing secret: add KIE_API_KEY (or ANTHROPIC_API_KEY) in GitHub → Settings → Secrets and variables → Actions")
     body = {"model": MODEL, "max_tokens": max_tokens, "system": system, "stream": False,
             "messages": [{"role": "user", "content": user}]}
-    if search and not KIE:  # web search tool: official API only
+    if search and not USE_KIE:  # web search tool: official API only
         body["tools"] = [{"type": "web_search_20250305", "name": "web_search", "max_uses": 8}]
     headers = {"content-type": "application/json", "anthropic-version": "2023-06-01",
                "x-api-key": KEY, "authorization": f"Bearer {KEY}"}
