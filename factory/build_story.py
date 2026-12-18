@@ -215,6 +215,10 @@ else:
           "shots": [{k: sh[k] for k in ("a", "b", "src", "move", "ov")} for sh in tl_shots], "huds": huds, "chapters": chapters, "series": series}
     (JOB / "comp.txt").write_text("Film")
 (JOB / "timeline.json").write_text(json.dumps(tl))
+# real chapter times + the YouTube text, for the release notes
+ch_lines = "\n".join(f"{int(c['a'] / FPS // 60)}:{int(c['a'] / FPS % 60):02d} {c['title']}" for c in chapters if c.get("title"))
+desc = re.sub(r"(?is)\n*CHAPTERS.*?(?=\n\s*\n(?:Assumptions|Sources)|\Z)", "", story.get("description", "")).strip()
+(JOB / "notes.md").write_text(f"## {story.get('title', '')}\n\n{desc}\n\nCHAPTERS\n{ch_lines}\n")
 chunks = max(1, min(20, math.ceil(total / (900 if TOON else 1200))))
 size = math.ceil(total / chunks)
 (JOB / "chunks.json").write_text(json.dumps([{"i": k, "a": k * size, "b": min(total, (k + 1) * size) - 1} for k in range(chunks) if k * size < total]))

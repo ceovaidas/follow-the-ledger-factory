@@ -136,5 +136,5 @@ jobs:
         env: { GH_TOKEN: "${{ github.token }}" }
         run: |
           TAG="story-$(date +%Y%m%d-%H%M)"
-          gh release create "$TAG" "${{ steps.a.outputs.file }}" --title "$(basename "${{ steps.a.outputs.file }}" .mp4)" --notes "Gatavas video. Atsisiųsk failą žemiau."
+          gh release create "$TAG" "${{ steps.a.outputs.file }}" --title "$(basename "${{ steps.a.outputs.file }}" .mp4)" --notes-file public/job/notes.md
           echo "### ✅ Video paruoštas: Releases → $TAG" >> "$GITHUB_STEP_SUMMARY"
