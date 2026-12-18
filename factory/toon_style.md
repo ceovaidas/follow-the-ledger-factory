@@ -9,6 +9,8 @@ LOOK (2D flat cartoon documentary, dark and cinematic):
   cold office blue-grey (#c9d3dc -> #8e9cab), paper cream for top-down desk shots (#efe6d2), red danger (#3a0b0b -> #7a1616).
 - Light: pools of light (radialGradient circles, white/yellow, opacity .15-.45), glowing screens and lamps, light cones (polygons with low opacity), long soft shadows.
 - Ink: outlines stroke="#17171f" stroke-width="5" or "6", stroke-linecap/linejoin="round". Flat fills, at most one simple highlight per object.
+- Never cover the frame with a dark overlay or a big semi-transparent dark shape; the subject and the people are always well lit and clearly visible.
+- Keep people and key objects at least 120 px inside the frame edges (the camera moves a little).
 - Everything stands on something: an ellipse shadow (fill #000, opacity .25-.35) under people and objects.
 - Simple, bold, readable shapes; one idea per picture; big subject (fills 40-70% of the frame); leave the top 8% and bottom 10% calm. Keep every text at least 80 px inside the frame edges, and make every label fit inside its sign:
   a Block character is ~0.62 x font-size wide, a Hand character ~0.5 x font-size wide.

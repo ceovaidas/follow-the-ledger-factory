@@ -181,9 +181,9 @@ voice = voice / max(vr, 1e-4) * 0.2
 mr = np.sqrt(np.mean(music[np.abs(music) > 0.005] ** 2)) if np.any(np.abs(music) > 0.005) else 1
 music = music / max(mr, 1e-4) * 0.2
 talk = np.convolve((np.abs(voice) > 0.02).astype(np.float32), np.ones(SR // 3, np.float32) / (SR // 3), "same")
-gain = 0.30 - 0.17 * np.clip(talk * 2.5, 0, 1)            # ~-13 dB under the voice, ~-10 dB in the gaps
+gain = 0.55 - 0.25 * np.clip(talk * 2.5, 0, 1)            # music clearly present: ~-10 dB under the voice, ~-5 dB in the gaps
 for c in chapters[1:]:                                     # music swells for a moment between chapters
-    c0 = int(c["a"] / FPS * SR); gain[max(0, c0 - SR): c0] = np.maximum(gain[max(0, c0 - SR): c0], 0.42)
+    c0 = int(c["a"] / FPS * SR); gain[max(0, c0 - SR): c0] = np.maximum(gain[max(0, c0 - SR): c0], 0.7)
 out = voice + music * gain
 out = out[: int(total / FPS * SR)]
 out = np.tanh(out * 1.15) / np.tanh(1.15)
@@ -199,8 +199,8 @@ if m:
     try: series = json.loads(m.group(1))
     except json.JSONDecodeError: series = None
 if TOON:
-    CAMS = [([960, 540, 1.0], [960, 540, 1.08]), ([960, 540, 1.1], [960, 540, 1.0]), ([820, 560, 1.02], [700, 600, 1.14]),
-            ([1100, 560, 1.02], [1220, 600, 1.14]), ([960, 620, 1.12], [960, 520, 1.04]), ([880, 540, 1.06], [1040, 540, 1.06])]
+    CAMS = [([960, 540, 1.0], [960, 540, 1.06]), ([960, 540, 1.06], [960, 540, 1.0]), ([930, 550, 1.01], [900, 560, 1.06]),
+            ([990, 550, 1.01], [1020, 560, 1.06]), ([960, 570, 1.05], [960, 530, 1.02]), ([930, 540, 1.04], [990, 540, 1.04])]
     out_shots = []
     for k, sh in enumerate(tl_shots):
         c = CAMS[(k * 5 + 1) % len(CAMS)]
