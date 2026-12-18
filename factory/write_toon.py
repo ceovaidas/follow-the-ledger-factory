@@ -8,7 +8,7 @@ from llm import ask, ask_json
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 topic, minutes = sys.argv[1], float(sys.argv[2] if len(sys.argv) > 2 else 3)
 notes = sys.argv[3] if len(sys.argv) > 3 else ""
-WPM = 135   # measured: numbers make the narration slower; 135 words = 1 minute of finished video
+WPM = 155   # asks for 155 words per minute; the writer delivers ~10% fewer, and the finished video runs ~141 words per minute
 words = int(minutes * WPM)
 n_ch = 1 if minutes < 1.5 else max(3, round(minutes * 1.3))
 slug = re.sub(r"[^a-z0-9]+", "-", topic.lower()).strip("-")[:48] or "story"
