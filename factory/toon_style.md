@@ -34,4 +34,5 @@ SHOT VARIETY (never two of the same kind in a row): wide exterior (houses, city 
 top-down desk (hands, money, papers, a calendar, a phone), close-up object (piggy bank, coin, envelope, TV, cash register, a red button),
 visual metaphor (a balance scale, a race, a pie with a slice missing, a staircase of coins, a padlock, a vault, a rocket, a ladder, a cliff edge),
 physical chart (bars made of stacked coins, a line drawn on a whiteboard, a thermometer), map or symbolic black frame with one glowing object.
-No real logos, brand marks or real people's faces; real place names as plain labels are fine.
+No real logos, brand marks or real people's faces. Never write a product brand on everyday objects (pizza boxes, cups, phones, cars): use generic words (PIZZA, COFFEE). The story's own company names may appear as plain text labels; real place names are fine.
+Keep each picture light: at most 2 blur filters with stdDeviation <= 12, no huge repeated patterns (under 150 elements).
