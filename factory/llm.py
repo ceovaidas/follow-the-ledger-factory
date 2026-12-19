@@ -1,5 +1,5 @@
 """Claude Messages API client for kie.ai (KIE_API_KEY) or the official Anthropic API (ANTHROPIC_API_KEY). Models in config.json."""
-import json, os, re, time, requests
+import json, os, re, sys, time, requests
 
 import pathlib
 CFG = json.loads((pathlib.Path(__file__).resolve().parent.parent / "config.json").read_text())
@@ -18,7 +18,7 @@ def _report():
     if USAGE["calls"]:
         usd = USAGE["in"] / 1e6 * PRICE_IN + USAGE["out"] / 1e6 * PRICE_OUT + USAGE["search"] * 0.01
         line = f"Claude API: {USAGE['calls']} calls, {USAGE['in']:,} input + {USAGE['out']:,} output tokens, {USAGE['search']} searches = about ${usd:.2f}"
-        print(line, flush=True)
+        print(line, file=sys.stderr, flush=True)
         if os.environ.get("GITHUB_STEP_SUMMARY"):
             with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as f: f.write(f"\n**{line}**\n")
 atexit.register(_report)
