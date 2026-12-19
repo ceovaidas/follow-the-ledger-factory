@@ -13,6 +13,11 @@ words = int(minutes * WPM)
 n_ch = 1 if minutes < 1.5 else max(3, round(minutes * 1.3))
 slug = re.sub(r"[^a-z0-9]+", "-", topic.lower()).strip("-")[:48] or "story"
 STYLE = (ROOT / "factory" / "toon_style.md").read_text()
+# progress is saved after every step, so a run that stops (no credits, a crash) resumes here without paying twice
+STATE = ROOT / "stories" / f"{slug}.state.json"; STATE.parent.mkdir(exist_ok=True)
+st = json.loads(STATE.read_text()) if STATE.exists() else {}
+def save(): STATE.write_text(json.dumps(st, ensure_ascii=False))
+if st: print(f"resuming saved progress: {', '.join(k for k in st)}", flush=True)
 
 BIBLE = """You write for FOLLOW THE LEDGER, an English YouTube channel of animated money stories (16:9): dark, cinematic 2D cartoon documentaries.
 Truth is the brand: every number is real or exactly computed from the creator's notes; never invent statistics; allegations stay allegations; state assumptions plainly once.
@@ -21,7 +26,7 @@ make the viewer FEEL the money (what it buys, fear, temptation); concrete period
 If the topic is a "What if you..." scenario, tell it in second person, present tense, following one hero through time.
 Never say "did you know", "in this video", "let's dive in", "fascinating"; never ask for likes. Short plain sentences (9-15 words)."""
 
-outline = ask_json(BIBLE + "\nReturn JSON only.", f"""Outline a {minutes:g}-minute video (~{words} narration words) about: {topic}
+outline = st.get("outline") or ask_json(BIBLE + "\nReturn JSON only.", f"""Outline a {minutes:g}-minute video (~{words} narration words) about: {topic}
 {('Creator notes (exact numbers to use): ' + notes) if notes else ''}
 JSON: {{"title": "max 60 characters", "description": "YouTube description: 2 short paragraphs, chapter list, 'Assumptions:' if any, 'Sources:'",
 "facts": [{{"claim": "...", "source": "...", "confidence": "high|medium|low"}}],
@@ -30,6 +35,7 @@ JSON: {{"title": "max 60 characters", "description": "YouTube description: 2 sho
 "acts": [{{"chapters": [chapter indexes], "music": "instrumental film-score prompt: mood, instruments, tempo, no vocals"}}] (3 acts),
 "chapters": [{{"title": "2-4 words", "beats": ["..."], "hook": "how it ends"}}]}}
 Use exactly {n_ch} chapters.""", max_tokens=16000, search=True, need=("title", "chapters"))
+st["outline"] = outline; save()
 
 facts_ok = [f for f in outline.get("facts", []) if f.get("confidence") != "low"]
 cast = outline.get("cast", [])
@@ -41,8 +47,9 @@ a vault, a padlock, a cliff edge, a rocket, a pie with a slice gone, a ladder, a
 Vary the kind of shot every time (wide exterior / interior with people / top-down desk / close-up object / metaphor / physical chart / map / symbolic dark frame).
 Optional per scene: none. Keep cast ids stable."""
 
-scenes = []
+scenes = st.get("scenes", [])
 for i, ch in enumerate(outline["chapters"]):
+    if i < st.get("chapters_done", 0): continue
     budget = max(40, int(words / len(outline["chapters"])))
     part = ask_json(BIBLE + "\n" + PIC_RULES + "\nReturn JSON only.", f"""Video: {outline['title']}
 Creator notes (exact numbers): {notes[:9000]}
@@ -57,23 +64,27 @@ Write ~{budget} narration words. JSON: {{"scenes": [{{"line": "...", "pics": [..
         s["line"] = (s.get("line") or s.get("narration") or s.get("text") or s.get("voice") or "").strip()
         if not s["line"]: continue
         s["chapter"] = i; scenes.append(s)
+    st["scenes"] = scenes; st["chapters_done"] = i + 1; save()
 
-check = ask(BIBLE, f"""Check this narration against the creator notes and the facts. List every sentence with a number or claim that does not match or is unsupported,
+check = st.get("check")
+if check is None:
+  check = ask(BIBLE, f"""Check this narration against the creator notes and the facts. List every sentence with a number or claim that does not match or is unsupported,
 as markdown bullets "- scene N: problem -> fix". If all is fine say "No problems found."
 Notes: {notes[:9000]}
 Facts: {json.dumps(outline.get('facts', []))[:9000]}
 Narration: {json.dumps([f"{i}: {s['line']}" for i, s in enumerate(scenes)])[:30000]}""", max_tokens=6000)
-if "no problems found" not in check.lower():
-    fixed = ask_json(BIBLE + "\nReturn JSON only.", f"""Apply these fixes. Return {{"lines": {{"<scene number>": "corrected narration"}},
-"briefs": {{"<scene number>": ["corrected brief per pic, null to keep"]}}}} only for scenes that change. Fixes:\n{check}
-Scenes: {json.dumps([{"n": i, "line": s["line"], "pics": s.get("pics")} for i, s in enumerate(scenes)])[:45000]}""", max_tokens=10000)
-    for k, v in (fixed.get("lines") or {}).items():
-        if str(k).isdigit() and int(k) < len(scenes) and v: scenes[int(k)]["line"] = v
-    for k, v in (fixed.get("briefs") or {}).items():
-        if str(k).isdigit() and int(k) < len(scenes) and isinstance(v, list):
-            for j, b in enumerate(v):
-                if b and j < len(scenes[int(k)].get("pics", [])) and "brief" in scenes[int(k)]["pics"][j]: scenes[int(k)]["pics"][j]["brief"] = b
-    check += "\n\n**Fixes applied automatically before voicing.**"
+  if "no problems found" not in check.lower():
+      fixed = ask_json(BIBLE + "\nReturn JSON only.", f"""Apply these fixes. Return {{"lines": {{"<scene number>": "corrected narration"}},
+  "briefs": {{"<scene number>": ["corrected brief per pic, null to keep"]}}}} only for scenes that change. Fixes:\n{check}
+  Scenes: {json.dumps([{"n": i, "line": s["line"], "pics": s.get("pics")} for i, s in enumerate(scenes)])[:45000]}""", max_tokens=10000)
+      for k, v in (fixed.get("lines") or {}).items():
+          if str(k).isdigit() and int(k) < len(scenes) and v: scenes[int(k)]["line"] = v
+      for k, v in (fixed.get("briefs") or {}).items():
+          if str(k).isdigit() and int(k) < len(scenes) and isinstance(v, list):
+              for j, b in enumerate(v):
+                  if b and j < len(scenes[int(k)].get("pics", [])) and "brief" in scenes[int(k)]["pics"][j]: scenes[int(k)]["pics"][j]["brief"] = b
+      check += "\n\n**Fixes applied automatically before voicing.**"
+  st["check"] = check; st["scenes"] = scenes; save()
 
 # ---------------- draw every picture as SVG ----------------
 pics = [(si, pi, p) for si, s in enumerate(scenes) for pi, p in enumerate(s.get("pics") or []) if p.get("brief")]
@@ -97,13 +108,23 @@ def draw(batch):
     return out
 
 idx = list(enumerate(pics)); batches = [idx[i:i + 4] for i in range(0, len(idx), 4)]
-results = {}
+import threading
+results = {int(k): v for k, v in (st.get("svgs") or {}).items()}
+lock = threading.Lock()
+def draw_and_keep(batch):
+    r = draw(batch)
+    with lock:
+        results.update(r); st["svgs"] = results; save()
+    return r
+left = [(k, x) for k, x in idx if not valid(results.get(k, ""))]
+todo = [left[i:i + 4] for i in range(0, len(left), 4)]
+print(f"pictures: {len(idx)} total, {len(idx) - len(left)} already drawn", flush=True)
 with ThreadPoolExecutor(6) as ex:
-    for r in ex.map(draw, batches): results.update(r)
+    list(ex.map(draw_and_keep, todo))
 bad = [(k, x) for k, x in idx if not valid(results.get(k, ""))]
 if bad:  # one more try for broken drawings, one picture per call
     with ThreadPoolExecutor(4) as ex:
-        for r in ex.map(lambda b: draw([b]), bad): results.update(r)
+        list(ex.map(lambda b: draw_and_keep([b]), bad))
 nbad = 0
 for k, (si, pi, p) in idx:
     if valid(results.get(k, "")): p["svg"] = results[k]
