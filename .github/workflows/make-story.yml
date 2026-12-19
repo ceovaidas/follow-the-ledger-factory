@@ -115,8 +115,9 @@ jobs:
       - uses: actions/download-artifact@v4
         with: { name: job, path: public/job }
       - name: Render chunk ${{ matrix.chunk }}
-        env: { PARTS: "4" }
-        run: COMP=$(cat public/job/comp.txt) node factory/render_chunk.mjs ${{ matrix.chunk }}
+        run: |
+          C=$(cat public/job/comp.txt); P=4; [ "$C" = "Toon" ] && P=2   # toon timelines are big: fewer browsers, no memory crash
+          COMP=$C PARTS=$P node factory/render_chunk.mjs ${{ matrix.chunk }}
       - uses: actions/upload-artifact@v4
         with: { name: "chunk-${{ matrix.chunk }}", path: "out/chunk_*.mp4", retention-days: 3 }
 

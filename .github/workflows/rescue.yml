@@ -26,8 +26,10 @@ jobs:
       - run: npm ci
       - uses: actions/download-artifact@v4
         with: { name: job, path: public/job, run-id: "${{ inputs.run_id }}", github-token: "${{ github.token }}" }
-      - env: { PARTS: "4" }
-        run: node factory/render_chunk.mjs ${{ matrix.chunk }}
+      - name: Render chunk ${{ matrix.chunk }}
+        run: |
+          C=$(cat public/job/comp.txt 2>/dev/null || echo Story); P=4; [ "$C" = "Toon" ] && P=2
+          COMP=$C PARTS=$P node factory/render_chunk.mjs ${{ matrix.chunk }}
       - uses: actions/upload-artifact@v4
         with: { name: "chunk-${{ matrix.chunk }}", path: "out/chunk_*.mp4", retention-days: 3 }
   assemble:
@@ -51,4 +53,4 @@ jobs:
       - env: { GH_TOKEN: "${{ github.token }}" }
         run: |
           TAG="video-$(date +%Y%m%d-%H%M)"
-          gh release create "$TAG" "${{ steps.a.outputs.file }}" --title "$(basename "${{ steps.a.outputs.file }}" .mp4)" --notes "Gatavas video."
+          gh release create "$TAG" "${{ steps.a.outputs.file }}" --title "$(basename "${{ steps.a.outputs.file }}" .mp4)" --notes-file public/job/notes.md || gh release create "$TAG" "${{ steps.a.outputs.file }}" --title "$(basename "${{ steps.a.outputs.file }}" .mp4)" --notes "Gatavas video."
