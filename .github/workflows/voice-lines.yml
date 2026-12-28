@@ -1,0 +1,25 @@
+name: Voice lines (dialogue test)
+on:
+  workflow_dispatch:
+    inputs:
+      lines:
+        description: 'JSON: [{"voice":"id","text":"...","fallback":"id"}]'
+        required: true
+      tag:
+        description: "release tag"
+        required: true
+permissions:
+  contents: write
+jobs:
+  voice:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install requests
+      - env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          LINES: ${{ inputs.lines }}
+        run: printf '%s' "$LINES" > lines.json && python factory/voice_lines.py lines.json
+      - env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          cd out && zip -qr voice.zip voice && gh release create "${{ inputs.tag }}" voice.zip --title "${{ inputs.tag }}" --notes "dialogue voice files" --prerelease
